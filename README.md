@@ -12,7 +12,8 @@ agrismart-app/
 │   ├── app/main.py     Routes
 │   ├── app/schemas.py  Modèles de réponse
 │   ├── app/data.py     Données de démonstration
-│   ├── app/db.py       Parcelles enregistrées dans SQLite
+│   ├── app/db.py       Parcelles enregistrées en base (SQLite ou Postgres)
+│   ├── app/auth.py     Connexion par mot de passe
 │   └── tests/
 ├── frontend/           Application Next.js (TypeScript)
 │   ├── app/            Page, mise en page, styles
@@ -56,6 +57,8 @@ Application : http://localhost:3000
 | Variable | Service | Défaut |
 | --- | --- | --- |
 | `API_URL` | frontend (`.env.local`) | `http://127.0.0.1:8000` |
+| `ADMIN_PASSWORD` | backend, mot de passe de modification | aucun |
+| `DATABASE_URL` | backend, base Postgres | aucune : SQLite |
 | `AGRISMART_DB` | backend, fichier de la base SQLite | `backend/agrismart.db` |
 | `CORS_ORIGINS` | backend, origines séparées par des virgules | `http://localhost:3000` |
 
@@ -64,12 +67,26 @@ Application : http://localhost:3000
 - Ville, saison, utilisateur, alertes : `backend/app/data.py`
 - Couleurs : section `:root` de `frontend/app/globals.css`
 
+## Connexion
+
+Tout le monde peut consulter le tableau de bord. Les modifications demandent le mot de passe
+défini dans `ADMIN_PASSWORD` (12 caractères au moins). En local, sans cette variable ni
+`DATABASE_URL`, elles sont libres.
+
+## Mise en ligne sur Vercel
+
+`vercel.json` déclare deux services : `frontend`, public, et `backend`, joignable seulement
+par le frontend. Le projet Vercel a besoin de deux variables :
+
+- `DATABASE_URL` : créée automatiquement en ajoutant une base Postgres (Storage → Neon) ;
+- `ADMIN_PASSWORD` : à saisir dans Settings → Environment Variables, type « Sensitive ».
+
+Les tables et les quatre parcelles de démonstration sont créées au premier démarrage.
+
 ## État actuel
 
-Les parcelles sont enregistrées dans une base SQLite, créée au premier lancement avec quatre
-parcelles de démonstration ; on peut en ajouter, les modifier et les supprimer depuis la
-carte. Les autres données sont fictives. Les entrées du menu changent
-seulement de surbrillance, et les boutons « Exporter » et « Plein écran » n'ont pas encore
-d'action. L'API n'a pas d'authentification : ne pas l'exposer sur Internet en l'état.
+Les parcelles sont enregistrées en base ; on peut en ajouter, les modifier et les supprimer.
+Les autres données sont fictives. Les entrées du menu changent seulement de surbrillance, et
+les boutons « Exporter » et « Plein écran » n'ont pas encore d'action.
 
 © 2025 AgriSmart IA — El Hadji Malick Diop

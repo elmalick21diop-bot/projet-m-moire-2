@@ -107,7 +107,7 @@ body {
 .page-title  { font-size:28px; font-weight:800; letter-spacing:-.5px; }
 .page-title span { color:var(--accent); }
 .page-subtitle { font-size:13px; color:rgba(255,255,255,.5); margin-top:4px; }
-.header-actions { display:flex; gap:10px; align-items:center; }
+.header-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
 
 .btn {
   padding:10px 20px; border-radius:10px; font-size:13px; font-weight:600;
@@ -348,7 +348,8 @@ body {
 /* ── LISTE DES PARCELLES ── */
 .parcelles-liste { list-style:none; padding:8px; display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:4px; }
 .parcelles-liste button { width:100%; display:flex; align-items:center; gap:8px; padding:12px; border:none; border-radius:12px; background:none; color:var(--white); font:inherit; font-size:13px; text-align:left; cursor:pointer; transition:.2s; }
-.parcelles-liste button:hover { background:var(--glass); }
+.parcelles-liste button:disabled { cursor:default; }
+.parcelles-liste button:not(:disabled):hover { background:var(--glass); }
 .parcelles-liste .legend-dot { flex-shrink:0; margin:0; }
 .parcelle-nom { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .parcelle-culture { flex:1; min-width:0; color:rgba(255,255,255,.6); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }

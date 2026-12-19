@@ -2,11 +2,14 @@
 
 import os
 from contextlib import asynccontextmanager
+from typing import Annotated
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
-from . import data, db, schemas
+from . import auth, data, db, schemas
+
+PROTEGEE = [Depends(auth.exiger_connexion)]
 
 
 @asynccontextmanager
@@ -21,13 +24,23 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=os.getenv("CORS_ORIGINS", "http://localhost:3000").split(","),
     allow_methods=["GET", "POST", "PUT", "DELETE"],
-    allow_headers=["Content-Type"],
+    allow_headers=["Authorization", "Content-Type"],
 )
 
 
 @app.get("/api/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+@app.post("/api/connexion")
+def connexion(corps: schemas.MotDePasse) -> schemas.Jeton:
+    return schemas.Jeton(jeton=auth.ouvrir_session(corps.mot_de_passe))
+
+
+@app.get("/api/session")
+def session(connecte: Annotated[bool, Depends(auth.est_connecte)]) -> schemas.Session:
+    return schemas.Session(connexion_requise=auth.connexion_requise(), connecte=connecte)
 
 
 @app.get("/api/dashboard")
@@ -60,7 +73,7 @@ def parcelles() -> list[schemas.Parcelle]:
     return db.lister_parcelles()
 
 
-@app.post("/api/parcelles", status_code=201)
+@app.post("/api/parcelles", status_code=201, dependencies=PROTEGEE)
 def creer_parcelle(parcelle: schemas.ParcelleCreation) -> schemas.Parcelle:
     try:
         return db.creer_parcelle(parcelle)
@@ -68,7 +81,7 @@ def creer_parcelle(parcelle: schemas.ParcelleCreation) -> schemas.Parcelle:
         raise HTTPException(409, "Une parcelle porte déjà ce nom.")
 
 
-@app.put("/api/parcelles/{parcelle_id}")
+@app.put("/api/parcelles/{parcelle_id}", dependencies=PROTEGEE)
 def modifier_parcelle(
     parcelle_id: int, parcelle: schemas.ParcelleCreation
 ) -> schemas.Parcelle:
@@ -81,7 +94,7 @@ def modifier_parcelle(
     return modifiee
 
 
-@app.delete("/api/parcelles/{parcelle_id}", status_code=204)
+@app.delete("/api/parcelles/{parcelle_id}", status_code=204, dependencies=PROTEGEE)
 def supprimer_parcelle(parcelle_id: int) -> None:
     if not db.supprimer_parcelle(parcelle_id):
         raise HTTPException(404, "Parcelle introuvable.")

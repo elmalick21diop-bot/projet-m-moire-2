@@ -23,6 +23,19 @@ class TypeMois(str, Enum):
     repos = "repos"
 
 
+class MotDePasse(BaseModel):
+    mot_de_passe: str = Field(max_length=200)
+
+
+class Jeton(BaseModel):
+    jeton: str
+
+
+class Session(BaseModel):
+    connexion_requise: bool
+    connecte: bool
+
+
 class Exploitation(BaseModel):
     ville: str
     pays: str

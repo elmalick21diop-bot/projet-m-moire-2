@@ -2,9 +2,11 @@ import os
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
+from app import auth
 from app.main import app
 
 NOUVELLE = {"nom": " Parcelle E ", "culture": "Niébé", "carte_x": 25, "carte_y": 75}
@@ -27,7 +29,9 @@ class ApiTest(unittest.TestCase):
         # Chaque test part d'une base neuve, distincte de celle de l'application.
         dossier = tempfile.TemporaryDirectory()
         self.addCleanup(dossier.cleanup)
-        self.addCleanup(os.environ.pop, "AGRISMART_DB", None)
+        self.enterContext(patch.dict(os.environ))
+        for nom in ("ADMIN_PASSWORD", "DATABASE_URL", "VERCEL"):
+            os.environ.pop(nom, None)
         os.environ["AGRISMART_DB"] = str(Path(dossier.name) / "test.db")
         self.client = self.enterContext(TestClient(app))
 
@@ -109,6 +113,68 @@ class ApiTest(unittest.TestCase):
             self.client.delete(f"/api/parcelles/{p['id']}")
         with TestClient(app) as redemarre:
             self.assertEqual(redemarre.get("/api/parcelles").json(), [])
+
+    def modifications(self, **options):
+        """Statuts des trois routes de modification."""
+        url = "/api/parcelles/1"
+        return [
+            self.client.post("/api/parcelles", json=NOUVELLE, **options).status_code,
+            self.client.put(url, json={**NOUVELLE, "nom": "Autre"}, **options).status_code,
+            self.client.delete(url, **options).status_code,
+        ]
+
+    def connecter(self, mot_de_passe):
+        return self.client.post("/api/connexion", json={"mot_de_passe": mot_de_passe})
+
+    def test_local_sans_mot_de_passe(self):
+        self.assertEqual(
+            self.client.get("/api/session").json(),
+            {"connexion_requise": False, "connecte": True},
+        )
+
+    def test_connexion(self):
+        os.environ["ADMIN_PASSWORD"] = "mot-de-passe-de-test"
+        self.assertEqual(self.client.get("/api/dashboard").status_code, 200)
+        self.assertEqual(self.modifications(), [401] * 3)
+        self.assertEqual(self.connecter("mauvais").status_code, 401)
+
+        jeton = self.connecter("mot-de-passe-de-test").json()["jeton"]
+        entete = {"Authorization": f"Bearer {jeton}"}
+        self.assertEqual(
+            self.client.get("/api/session", headers=entete).json(),
+            {"connexion_requise": True, "connecte": True},
+        )
+        self.assertEqual(self.modifications(headers=entete), [201, 200, 204])
+
+    def test_jetons_refuses(self):
+        os.environ["ADMIN_PASSWORD"] = "mot-de-passe-de-test"
+        jeton = self.connecter("mot-de-passe-de-test").json()["jeton"]
+        expiration, signature = jeton.split(".")
+        prolonge = f"{int(expiration) + 1}.{signature}"
+        for faux in ("", "x", ".", "1.", prolonge, jeton[:-1], "\u00b2.x".encode().decode("latin-1")):
+            with self.subTest(faux):
+                entete = {"Authorization": f"Bearer {faux}".encode("latin-1")}
+                self.assertEqual(self.modifications(headers=entete), [401] * 3)
+
+        entete = {"Authorization": f"Bearer {jeton}"}
+        with patch.object(auth.time, "time", return_value=int(expiration) + 1):
+            self.assertEqual(self.modifications(headers=entete), [401] * 3)
+        os.environ["ADMIN_PASSWORD"] = "un-autre-mot-de-passe"
+        self.assertEqual(self.modifications(headers=entete), [401] * 3)
+
+    def test_heberge_sans_mot_de_passe_reste_ferme(self):
+        # La base est déjà ouverte : seul le contrôle d'accès change ici.
+        for mot_de_passe in ("", "court"):
+            with self.subTest(mot_de_passe), patch.object(
+                auth, "connexion_requise", return_value=True
+            ):
+                os.environ["ADMIN_PASSWORD"] = mot_de_passe
+                self.assertEqual(self.modifications(), [401] * 3)
+                self.assertEqual(self.connecter(mot_de_passe).status_code, 503)
+        os.environ["ADMIN_PASSWORD"] = ""
+        for nom in ("DATABASE_URL", "VERCEL"):
+            with self.subTest(nom), patch.dict(os.environ, {nom: "1"}):
+                self.assertTrue(auth.connexion_requise())
 
 
 if __name__ == "__main__":

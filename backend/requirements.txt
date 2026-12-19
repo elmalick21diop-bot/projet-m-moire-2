@@ -1,3 +1,5 @@
 fastapi>=0.115,<1
+sqlalchemy>=2.0,<3
+psycopg[binary]>=3.2,<4  # Postgres, en ligne seulement
 uvicorn>=0.34,<1
 httpx>=0.28,<1  # utilisé par les tests

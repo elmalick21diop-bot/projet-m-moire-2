@@ -1,104 +1,142 @@
-"""Stockage des parcelles dans SQLite."""
+"""Stockage des parcelles : Postgres si DATABASE_URL est définie, sinon SQLite."""
 
 import os
-import sqlite3
-from contextlib import closing
 from datetime import date
+from functools import lru_cache
 from pathlib import Path
+
+from sqlalchemy import (
+    Column,
+    Engine,
+    Float,
+    Index,
+    Integer,
+    MetaData,
+    NullPool,
+    String,
+    Table,
+    create_engine,
+    func,
+    insert,
+    inspect,
+    select,
+    text,
+)
+from sqlalchemy.exc import IntegrityError
 
 from .data import PARCELLES_INITIALES
 from .schemas import Parcelle, ParcelleCreation
 
 CHEMIN_PAR_DEFAUT = Path(__file__).resolve().parent.parent / "agrismart.db"
 
+metadata = MetaData()
+parcelles = Table(
+    "parcelles",
+    metadata,
+    Column("id", Integer, primary_key=True),
+    Column("nom", String, nullable=False),
+    Column("culture", String, nullable=False),
+    Column("niveau", String, nullable=False, server_default="succes"),
+    Column("carte_x", Float, nullable=False),
+    Column("carte_y", Float, nullable=False),
+    Column("cree_le", String),  # date ISO ; NULL pour les parcelles de démonstration
+    sqlite_autoincrement=True,
+)
+Index("parcelles_nom_unique", func.lower(parcelles.c.nom), unique=True)
+
+COLONNES = (
+    parcelles.c.id,
+    parcelles.c.nom,
+    parcelles.c.culture,
+    parcelles.c.niveau,
+    parcelles.c.carte_x,
+    parcelles.c.carte_y,
+)
+
 
 class NomDejaUtilise(Exception):
     pass
 
 
-def connexion() -> sqlite3.Connection:
-    conn = sqlite3.connect(os.getenv("AGRISMART_DB", CHEMIN_PAR_DEFAUT))
-    conn.row_factory = sqlite3.Row
-    return conn
+@lru_cache
+def _creer_moteur(url: str) -> Engine:
+    if url.startswith("sqlite"):
+        return create_engine(url, poolclass=NullPool)
+    # Les hébergeurs donnent postgres:// ou postgresql:// ; SQLAlchemy veut le pilote.
+    url = "postgresql+psycopg://" + url.split("://", 1)[1]
+    return create_engine(
+        url,
+        pool_size=2,
+        pool_pre_ping=True,
+        # Les requêtes préparées ne passent pas toujours à travers un pool de connexions.
+        connect_args={"prepare_threshold": None, "connect_timeout": 8},
+    )
+
+
+def moteur() -> Engine:
+    if url := os.getenv("DATABASE_URL"):
+        return _creer_moteur(url)
+    if os.getenv("VERCEL"):
+        raise RuntimeError("DATABASE_URL est obligatoire sur Vercel : SQLite n'y est pas conservé.")
+    return _creer_moteur(f"sqlite:///{os.getenv('AGRISMART_DB', CHEMIN_PAR_DEFAUT)}")
 
 
 def initialiser() -> None:
     """Crée la table au premier lancement, avec les parcelles de démonstration."""
-    with closing(connexion()) as conn, conn:
-        existe = conn.execute(
-            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'parcelles'"
-        ).fetchone()
-        if existe:
+    with moteur().begin() as conn:
+        if conn.dialect.name == "postgresql":
+            # Deux instances peuvent démarrer en même temps.
+            conn.execute(text("SELECT pg_advisory_xact_lock(727001)"))
+        if inspect(conn).has_table("parcelles"):
             return
-        conn.execute(
-            """
-            CREATE TABLE parcelles (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                nom TEXT NOT NULL UNIQUE COLLATE NOCASE,
-                culture TEXT NOT NULL,
-                niveau TEXT NOT NULL DEFAULT 'succes',
-                carte_x REAL NOT NULL,
-                carte_y REAL NOT NULL,
-                cree_le TEXT  -- date ISO ; NULL pour les parcelles de démonstration
-            )
-            """
-        )
-        conn.executemany(
-            "INSERT INTO parcelles (nom, culture, niveau, carte_x, carte_y) VALUES (?, ?, ?, ?, ?)",
-            PARCELLES_INITIALES,
-        )
+        metadata.create_all(conn)
+        noms = ("nom", "culture", "niveau", "carte_x", "carte_y")
+        conn.execute(insert(parcelles), [dict(zip(noms, p)) for p in PARCELLES_INITIALES])
 
 
 def lister_parcelles() -> list[Parcelle]:
-    with closing(connexion()) as conn:
-        lignes = conn.execute(
-            "SELECT id, nom, culture, niveau, carte_x, carte_y FROM parcelles ORDER BY id"
-        )
-        return [Parcelle(**dict(ligne)) for ligne in lignes]
+    with moteur().connect() as conn:
+        lignes = conn.execute(select(*COLONNES).order_by(parcelles.c.id)).mappings()
+        return [Parcelle(**ligne) for ligne in lignes]
 
 
 def compter_ajouts_du_mois() -> int:
     mois = date.today().strftime("%Y-%m")
-    with closing(connexion()) as conn:
-        return conn.execute(
-            "SELECT COUNT(*) FROM parcelles WHERE substr(cree_le, 1, 7) = ?", (mois,)
-        ).fetchone()[0]
+    requete = select(func.count()).where(func.substr(parcelles.c.cree_le, 1, 7) == mois)
+    with moteur().connect() as conn:
+        return conn.execute(requete).scalar_one()
 
 
 def creer_parcelle(p: ParcelleCreation) -> Parcelle:
-    with closing(connexion()) as conn, conn:
-        try:
-            ligne = conn.execute(
-                """
-                INSERT INTO parcelles (nom, culture, carte_x, carte_y, cree_le)
-                VALUES (?, ?, ?, ?, ?)
-                RETURNING id, nom, culture, niveau, carte_x, carte_y
-                """,
-                (p.nom, p.culture, p.carte_x, p.carte_y, date.today().isoformat()),
-            ).fetchone()
-        except sqlite3.IntegrityError as erreur:
-            raise NomDejaUtilise(p.nom) from erreur
-        return Parcelle(**dict(ligne))
+    requete = (
+        insert(parcelles)
+        .values(**p.model_dump(), cree_le=date.today().isoformat())
+        .returning(*COLONNES)
+    )
+    try:
+        with moteur().begin() as conn:
+            return Parcelle(**conn.execute(requete).mappings().one())
+    except IntegrityError as erreur:
+        raise NomDejaUtilise(p.nom) from erreur
 
 
 def modifier_parcelle(parcelle_id: int, p: ParcelleCreation) -> Parcelle | None:
     """Renvoie la parcelle modifiée, ou None si elle n'existe pas."""
-    with closing(connexion()) as conn, conn:
-        try:
-            ligne = conn.execute(
-                """
-                UPDATE parcelles SET nom = ?, culture = ?, carte_x = ?, carte_y = ?
-                WHERE id = ?
-                RETURNING id, nom, culture, niveau, carte_x, carte_y
-                """,
-                (p.nom, p.culture, p.carte_x, p.carte_y, parcelle_id),
-            ).fetchone()
-        except sqlite3.IntegrityError as erreur:
-            raise NomDejaUtilise(p.nom) from erreur
-        return Parcelle(**dict(ligne)) if ligne else None
+    requete = (
+        parcelles.update()
+        .where(parcelles.c.id == parcelle_id)
+        .values(**p.model_dump())
+        .returning(*COLONNES)
+    )
+    try:
+        with moteur().begin() as conn:
+            ligne = conn.execute(requete).mappings().one_or_none()
+    except IntegrityError as erreur:
+        raise NomDejaUtilise(p.nom) from erreur
+    return Parcelle(**ligne) if ligne else None
 
 
 def supprimer_parcelle(parcelle_id: int) -> bool:
     """Renvoie False si la parcelle n'existe pas."""
-    with closing(connexion()) as conn, conn:
-        return conn.execute("DELETE FROM parcelles WHERE id = ?", (parcelle_id,)).rowcount > 0
+    with moteur().begin() as conn:
+        return conn.execute(parcelles.delete().where(parcelles.c.id == parcelle_id)).rowcount > 0

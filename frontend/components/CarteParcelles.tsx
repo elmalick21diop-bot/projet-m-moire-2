@@ -11,7 +11,12 @@ const CLASSE_REPERE: Record<Niveau, string> = {
   danger: "alert",
 };
 
-export default function CarteParcelles({ parcelles }: { parcelles: Parcelle[] }) {
+interface Props {
+  parcelles: Parcelle[];
+  modifiable: boolean;
+}
+
+export default function CarteParcelles({ parcelles, modifiable }: Props) {
   const [selection, setSelection] = useState<Parcelle | null>(null);
 
   return (
@@ -39,7 +44,7 @@ export default function CarteParcelles({ parcelles }: { parcelles: Parcelle[] })
             className={`map-pin ${CLASSE_REPERE[p.niveau]}`}
             style={{ top: `${p.carte_y}%`, left: `${p.carte_x}%` }}
             title={`${p.nom} — ${p.culture}`}
-            onClick={() => setSelection(p)}
+            onClick={modifiable ? () => setSelection(p) : undefined}
           />
         ))}
         <div className="map-legend">
@@ -64,22 +69,23 @@ export default function CarteParcelles({ parcelles }: { parcelles: Parcelle[] })
             <li key={p.id}>
               <button
                 type="button"
-                aria-label={`Modifier ${p.nom}, ${p.culture}`}
+                aria-label={modifiable ? `Modifier ${p.nom}, ${p.culture}` : undefined}
+                disabled={!modifiable}
                 onClick={() => setSelection(p)}
               >
                 <span className="legend-dot" style={{ background: COULEUR[p.niveau] }} />
                 <span className="parcelle-nom">{p.nom}</span>
                 <span className="parcelle-culture">{p.culture}</span>
-                <span aria-hidden="true">✏️</span>
+                {modifiable && <span aria-hidden="true">✏️</span>}
               </button>
             </li>
           ))}
         </ul>
       ) : (
-        <p className="parcelles-vide">Aucune parcelle. Ajoutez-en une pour commencer.</p>
+        <p className="parcelles-vide">Aucune parcelle{modifiable ? ". Ajoutez-en une pour commencer." : " pour le moment."}</p>
       )}
 
-      {selection && (
+      {modifiable && selection && (
         <DialogueParcelle
           key={selection.id}
           parcelle={selection}

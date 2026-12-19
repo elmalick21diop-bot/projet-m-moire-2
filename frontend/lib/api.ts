@@ -9,6 +9,11 @@ export interface Exploitation {
   annee: number;
 }
 
+export interface Session {
+  connexion_requise: boolean;
+  connecte: boolean;
+}
+
 export interface Utilisateur {
   nom: string;
   role: string;
@@ -137,13 +142,13 @@ export const FOND: Record<Niveau, string> = {
 };
 
 /** Définie côté serveur seulement. */
-export const API_URL = process.env.API_URL ?? "http://127.0.0.1:8000";
+export const API_URL = (process.env.API_URL ?? "http://127.0.0.1:8000").replace(/\/+$/, "");
 
 /** Appelée uniquement depuis les composants serveur. */
 export async function getDashboard(): Promise<Dashboard> {
   const reponse = await fetch(`${API_URL}/api/dashboard`, {
     cache: "no-store",
-    signal: AbortSignal.timeout(10_000),
+    signal: AbortSignal.timeout(20_000),
   });
   if (!reponse.ok) {
     throw new Error(`L'API a répondu ${reponse.status}`);

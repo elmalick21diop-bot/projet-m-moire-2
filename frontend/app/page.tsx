@@ -11,16 +11,17 @@ import Navigation from "@/components/Navigation";
 import PageHeader from "@/components/PageHeader";
 import { AlertesWidget, CalendrierWidget } from "@/components/Suivi";
 import { COULEUR, getDashboard } from "@/lib/api";
+import { getSession } from "@/lib/session";
 
 export default async function Page() {
   await connection(); // données lues à chaque requête, jamais pendant le build
 
-  const d = await getDashboard().catch((erreur: unknown) => {
+  const donnees = await Promise.all([getDashboard(), getSession()]).catch((erreur: unknown) => {
     console.error("Chargement du tableau de bord impossible :", erreur);
     return null;
   });
 
-  if (!d) {
+  if (!donnees) {
     return (
       <div className="api-error" role="alert">
         <h1>Service indisponible</h1>
@@ -32,6 +33,7 @@ export default async function Page() {
     );
   }
 
+  const [d, session] = donnees;
   const nbAlertes = d.alertes.filter(
     (a) => a.niveau === "alerte" || a.niveau === "danger",
   ).length;
@@ -44,7 +46,7 @@ export default async function Page() {
         nbAlertes={nbAlertes}
       />
       <main className="main">
-        <PageHeader exploitation={d.exploitation} />
+        <PageHeader exploitation={d.exploitation} session={session} />
 
         <div className="stats-grid fade-in-delay-1">
           {d.stats.map((s) => (
@@ -65,7 +67,7 @@ export default async function Page() {
         <AgentsGrid agents={d.agents} />
 
         <div className="main-row fade-in-delay-2">
-          <CarteParcelles parcelles={d.parcelles} />
+          <CarteParcelles parcelles={d.parcelles} modifiable={session.connecte} />
           <MeteoWidget meteo={d.meteo} exploitation={d.exploitation} />
         </div>
 

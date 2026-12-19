@@ -1,10 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Connexion from "@/components/Connexion";
 import NouvelleParcelle from "@/components/NouvelleParcelle";
-import type { Exploitation } from "@/lib/api";
+import type { Exploitation, Session } from "@/lib/api";
 
-export default function PageHeader({ exploitation }: { exploitation: Exploitation }) {
+interface Props {
+  exploitation: Exploitation;
+  session: Session;
+}
+
+export default function PageHeader({ exploitation, session }: Props) {
   // L'heure est celle du navigateur : vide au rendu serveur, remplie ensuite.
   const [heure, setHeure] = useState<string | null>(null);
 
@@ -33,7 +39,8 @@ export default function PageHeader({ exploitation }: { exploitation: Exploitatio
       </div>
       <div className="header-actions">
         <button className="btn btn-ghost">📥 Exporter</button>
-        <NouvelleParcelle />
+        {session.connecte && <NouvelleParcelle />}
+        {session.connexion_requise && <Connexion connecte={session.connecte} />}
       </div>
     </div>
   );
