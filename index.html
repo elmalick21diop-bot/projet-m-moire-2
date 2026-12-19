@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AgriSmart IA — Plateforme d'Agriculture Intelligente avec Agents IA pour le Sénégal">
+<meta name="author" content="El Hadji Malick Diop">
+<title>AgriSmart IA — Agriculture Intelligente</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Background orbs -->
+<div class="bg">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+
+<!-- Mobile overlay -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- Mobile topbar -->
+<div class="topbar">
+  <button class="hamburger" onclick="toggleSidebar()">☰</button>
+  <div class="topbar-logo">Agri<span>Smart</span> IA</div>
+  <div class="notif-btn">🔔<div class="dot"></div></div>
+</div>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-hex">🌿</div>
+    <div class="logo-title">AgriSmart IA</div>
+    <div class="logo-sub">Agriculture Intelligente</div>
+  </div>
+
+  <div class="nav-section">Tableau de bord</div>
+  <div class="nav-item active" onclick="setPage('dashboard',this)">
+    <span class="icon">📊</span> Tableau de bord
+  </div>
+  <div class="nav-item" onclick="setPage('agents',this)">
+    <span class="icon">🤖</span> Agents IA
+    <span class="badge">5</span>
+  </div>
+  <div class="nav-item" onclick="setPage('parcelles',this)">
+    <span class="icon">🗺️</span> Mes Parcelles
+  </div>
+
+  <div class="nav-section">Analyse</div>
+  <div class="nav-item" onclick="setPage('risques',this)">
+    <span class="icon">⚠️</span> Risques
+    <span class="badge">3</span>
+  </div>
+  <div class="nav-item" onclick="setPage('calendrier',this)">
+    <span class="icon">📅</span> Calendrier Cultural
+  </div>
+  <div class="nav-item" onclick="setPage('sol',this)">
+    <span class="icon">🌱</span> Analyse du Sol
+  </div>
+  <div class="nav-item" onclick="setPage('meteo',this)">
+    <span class="icon">🌦️</span> Météo & Températures
+  </div>
+
+  <div class="nav-section">Gestion</div>
+  <div class="nav-item" onclick="setPage('rapports',this)">
+    <span class="icon">📄</span> Rapports
+  </div>
+  <div class="nav-item" onclick="setPage('parametres',this)">
+    <span class="icon">⚙️</span> Paramètres
+  </div>
+
+  <div class="sidebar-user">
+    <div class="user-avatar">MD</div>
+    <div>
+      <div class="user-name">El Hadji Malick Diop</div>
+      <div class="user-role">Porteur du Projet</div>
+    </div>
+  </div>
+</aside>
+
+<!-- Main content -->
+<main class="main">
+
+  <div class="page-header fade-in">
+    <div>
+      <div class="page-title">Tableau de <span>Bord</span></div>
+      <div class="page-subtitle">Kaolack, Sénégal · Mise à jour il y a 3 min · Hivernage 2025</div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-ghost">📥 Exporter</button>
+      <button class="btn btn-primary">➕ Nouvelle Parcelle</button>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-grid fade-in-delay-1">
+    <div class="stat-card">
+      <div class="stat-icon">🌾</div>
+      <div class="stat-value" style="color:var(--accent)">4</div>
+      <div class="stat-label">Parcelles actives</div>
+      <div class="stat-trend trend-up">↑ +1 ce mois</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🤖</div>
+      <div class="stat-value" style="color:var(--success)">5/5</div>
+      <div class="stat-label">Agents IA actifs</div>
+      <div class="stat-trend trend-up">✓ Tous opérationnels</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">⚠️</div>
+      <div class="stat-value" style="color:var(--warn)">3</div>
+      <div class="stat-label">Alertes en cours</div>
+      <div class="stat-trend trend-down">↑ +2 vs hier</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">📈</div>
+      <div class="stat-value" style="color:var(--success)">+28%</div>
+      <div class="stat-label">Rendement estimé</div>
+      <div class="stat-trend trend-up">↑ vs saison dernière</div>
+    </div>
+  </div>
+
+  <!-- Agents -->
+  <div class="section-title fade-in-delay-2">🤖 Agents IA — État en temps réel</div>
+  <div class="agents-grid fade-in-delay-2">
+    <div class="agent-card active" onclick="selectAgent(this,'Risques')">
+      <span class="agent-emoji">🔴</span>
+      <div class="agent-name">Risques</div>
+      <div class="agent-status status-warn">Score: 6/10</div>
+    </div>
+    <div class="agent-card" onclick="selectAgent(this,'Culture')">
+      <span class="agent-emoji">🟢</span>
+      <div class="agent-name">Culture</div>
+      <div class="agent-status status-ok">Semis recommandé</div>
+    </div>
+    <div class="agent-card" onclick="selectAgent(this,'Sol')">
+      <span class="agent-emoji">🟤</span>
+      <div class="agent-name">Sol</div>
+      <div class="agent-status status-ok">pH optimal</div>
+    </div>
+    <div class="agent-card" onclick="selectAgent(this,'Température')">
+      <span class="agent-emoji">🌡️</span>
+      <div class="agent-name">Température</div>
+      <div class="agent-status status-ok">32°C — Normal</div>
+    </div>
+    <div class="agent-card" onclick="selectAgent(this,'Météo')">
+      <span class="agent-emoji">🌧️</span>
+      <div class="agent-name">Météo</div>
+      <div class="agent-status status-warn">Pluie +48h</div>
+    </div>
+  </div>
+
+  <!-- Map + Weather -->
+  <div class="main-row fade-in-delay-2">
+    <div class="map-widget">
+      <div class="map-header">
+        <div class="widget-title">🗺️ Carte des Parcelles</div>
+        <button class="btn btn-ghost" style="padding:6px 12px;font-size:12px;">Plein écran</button>
+      </div>
+      <div class="map-body">
+        <svg class="map-grid" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <defs>
+            <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+              <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#2979ff" stroke-width=".3"/>
+            </pattern>
+          </defs>
+          <rect width="100" height="100" fill="url(#grid)"/>
+        </svg>
+        <div class="senegal-outline"></div>
+        <div class="map-pin" style="top:38%;left:44%" title="Parcelle A — Mil"></div>
+        <div class="map-pin warn" style="top:52%;left:38%" title="Parcelle B — Arachide"></div>
+        <div class="map-pin" style="top:30%;left:55%" title="Parcelle C — Sorgho"></div>
+        <div class="map-pin alert" style="top:60%;left:52%" title="Parcelle D — Maraîchage"></div>
+        <div class="map-legend">
+          <span><span class="legend-dot" style="background:var(--success)"></span>Normal</span>
+          <span><span class="legend-dot" style="background:var(--warn)"></span>Alerte</span>
+          <span><span class="legend-dot" style="background:var(--danger)"></span>Danger</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="weather-widget">
+      <div class="weather-header">
+        <div class="weather-icon">⛅</div>
+        <div class="weather-temp">32°</div>
+        <div class="weather-desc">Partiellement nuageux</div>
+        <div class="weather-city">📍 Kaolack, Sénégal</div>
+      </div>
+      <div class="weather-grid">
+        <div class="weather-cell"><div class="weather-cell-label">Humidité</div><div class="weather-cell-val">78%</div></div>
+        <div class="weather-cell"><div class="weather-cell-label">Vent</div><div class="weather-cell-val">14 km/h</div></div>
+        <div class="weather-cell"><div class="weather-cell-label">Pluie prévu</div><div class="weather-cell-val">12 mm</div></div>
+        <div class="weather-cell"><div class="weather-cell-label">UV Index</div><div class="weather-cell-val">8 — Élevé</div></div>
+      </div>
+      <div class="forecast-row">
+        <div class="section-title" style="font-size:12px;margin-bottom:10px;">Prévisions 5 jours</div>
+        <div class="forecast-days">
+          <div class="forecast-day"><div class="day">Mer</div><div class="ficon">⛅</div><div class="ftemp">34°</div></div>
+          <div class="forecast-day"><div class="day">Jeu</div><div class="ficon">🌧️</div><div class="ftemp">29°</div></div>
+          <div class="forecast-day"><div class="day">Ven</div><div class="ficon">🌩️</div><div class="ftemp">27°</div></div>
+          <div class="forecast-day"><div class="day">Sam</div><div class="ficon">🌤️</div><div class="ftemp">31°</div></div>
+          <div class="forecast-day"><div class="day">Dim</div><div class="ficon">☀️</div><div class="ftemp">35°</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alerts + Calendar -->
+  <div class="two-col fade-in-delay-3">
+    <div class="alerts-widget">
+      <div class="widget-header">
+        <div class="widget-title">🚨 Alertes Actives</div>
+        <span class="link-btn">Tout voir →</span>
+      </div>
+      <div class="alert-list">
+        <div class="alert-item">
+          <div class="alert-dot" style="background:var(--danger)"></div>
+          <div class="alert-text">
+            <div class="atitle">Risque d'inondation — Parcelle D</div>
+            <div class="adesc">Agent Météo : précipitations >80mm prévues vendredi</div>
+          </div>
+          <div class="alert-time">12 min</div>
+        </div>
+        <div class="alert-item">
+          <div class="alert-dot" style="background:var(--warn)"></div>
+          <div class="alert-text">
+            <div class="atitle">Striga détecté — Parcelle B</div>
+            <div class="adesc">Agent Risques : plante parasite identifiée (87%)</div>
+          </div>
+          <div class="alert-time">1h</div>
+        </div>
+        <div class="alert-item">
+          <div class="alert-dot" style="background:var(--warn)"></div>
+          <div class="alert-text">
+            <div class="atitle">Sol acide — Parcelle A</div>
+            <div class="adesc">Agent Sol : pH 5.1, amendement recommandé</div>
+          </div>
+          <div class="alert-time">3h</div>
+        </div>
+        <div class="alert-item">
+          <div class="alert-dot" style="background:var(--success)"></div>
+          <div class="alert-text">
+            <div class="atitle">Fenêtre de semis optimale</div>
+            <div class="adesc">Agent Culture : semis mil Parcelle C d'ici 72h</div>
+          </div>
+          <div class="alert-time">6h</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="calendar-widget">
+      <div class="cal-header">
+        <div class="widget-title">📅 Calendrier Cultural 2025</div>
+        <span class="link-btn">Détails →</span>
+      </div>
+      <div class="cal-months">
+        <div class="cal-month">Jan</div><div class="cal-month">Fév</div>
+        <div class="cal-month">Mar</div><div class="cal-month repos">Avr</div>
+        <div class="cal-month repos">Mai</div><div class="cal-month culture">Jun</div>
+        <div class="cal-month culture active">Jul</div><div class="cal-month culture">Aoû</div>
+        <div class="cal-month culture">Sep</div><div class="cal-month">Oct</div>
+        <div class="cal-month">Nov</div><div class="cal-month">Déc</div>
+      </div>
+      <div class="cal-phases">
+        <div class="cal-phase">
+          <span class="phase-label">🟢 Culture</span>
+          <div class="phase-bar"><div class="phase-fill" data-width="60" style="background:var(--success)"></div></div>
+          <span class="phase-dates">Juin–Sep</span>
+        </div>
+        <div class="cal-phase">
+          <span class="phase-label">🟡 Repos sol</span>
+          <div class="phase-bar"><div class="phase-fill" data-width="30" style="background:var(--warn)"></div></div>
+          <span class="phase-dates">Avr–Mai</span>
+        </div>
+        <div class="cal-phase">
+          <span class="phase-label">🔵 Récolte</span>
+          <div class="phase-bar"><div class="phase-fill" data-width="20" style="background:var(--accent)"></div></div>
+          <span class="phase-dates">Oct–Nov</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom row -->
+  <div class="section-title fade-in-delay-3">📊 Analyses Détaillées</div>
+  <div class="bottom-row fade-in-delay-3">
+
+    <!-- Risk -->
+    <div class="risk-meter">
+      <div class="widget-header">
+        <div class="widget-title">⚠️ Score de Risque Global</div>
+      </div>
+      <div class="risk-score-ring" style="--risk-color:#ffaa00;--risk-pct:216deg;">
+        <div><div class="risk-score-val" style="color:var(--warn)">6</div><div class="risk-score-lbl">/10</div></div>
+      </div>
+      <div style="text-align:center;font-size:12px;color:var(--warn);font-weight:700;margin-bottom:12px;">⚡ RISQUE MODÉRÉ</div>
+      <div class="risk-factors">
+        <div class="risk-factor"><span>Maladies fongiques</span><div class="rfbar"><div class="rfbar-fill" style="width:70%;background:var(--warn)"></div></div><span style="font-size:11px;color:var(--warn)">7/10</span></div>
+        <div class="risk-factor"><span>Ravageurs</span><div class="rfbar"><div class="rfbar-fill" style="width:50%;background:var(--accent)"></div></div><span style="font-size:11px;color:var(--accent)">5/10</span></div>
+        <div class="risk-factor"><span>Inondation</span><div class="rfbar"><div class="rfbar-fill" style="width:80%;background:var(--danger)"></div></div><span style="font-size:11px;color:var(--danger)">8/10</span></div>
+        <div class="risk-factor"><span>Sécheresse</span><div class="rfbar"><div class="rfbar-fill" style="width:20%;background:var(--success)"></div></div><span style="font-size:11px;color:var(--success)">2/10</span></div>
+      </div>
+    </div>
+
+    <!-- Temp chart + Soil -->
+    <div class="temp-chart">
+      <div class="widget-header">
+        <div class="widget-title">🌡️ Températures — 7 Jours</div>
+      </div>
+      <div class="chart-area">
+        <svg class="chart-svg" viewBox="0 0 300 160" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="tgrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2979ff" stop-opacity=".4"/>
+              <stop offset="100%" stop-color="#2979ff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <line x1="0" y1="40" x2="300" y2="40" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+          <line x1="0" y1="80" x2="300" y2="80" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+          <line x1="0" y1="120" x2="300" y2="120" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+          <text x="4" y="38" fill="rgba(255,255,255,.3)" font-size="9">38°</text>
+          <text x="4" y="78" fill="rgba(255,255,255,.3)" font-size="9">32°</text>
+          <text x="4" y="118" fill="rgba(255,255,255,.3)" font-size="9">26°</text>
+          <path d="M30,70 L75,55 L120,80 L165,60 L210,45 L255,65 L290,50 L290,155 L30,155 Z" fill="url(#tgrad)"/>
+          <polyline points="30,70 75,55 120,80 165,60 210,45 255,65 290,50" fill="none" stroke="#42a5f5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="30,105 75,100 120,110 165,98 210,92 255,103 290,96" fill="none" stroke="#2979ff" stroke-width="1.5" stroke-dasharray="4,3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="30" cy="70" r="3.5" fill="#42a5f5"/><circle cx="75" cy="55" r="3.5" fill="#42a5f5"/>
+          <circle cx="120" cy="80" r="3.5" fill="#42a5f5"/><circle cx="165" cy="60" r="3.5" fill="#42a5f5"/>
+          <circle cx="210" cy="45" r="3.5" fill="#42a5f5"/><circle cx="255" cy="65" r="3.5" fill="#42a5f5"/>
+          <circle cx="290" cy="50" r="3.5" fill="#42a5f5"/>
+          <text x="22" y="148" fill="rgba(255,255,255,.4)" font-size="9">Dim</text>
+          <text x="68" y="148" fill="rgba(255,255,255,.4)" font-size="9">Lun</text>
+          <text x="113" y="148" fill="rgba(255,255,255,.4)" font-size="9">Mar</text>
+          <text x="157" y="148" fill="rgba(255,255,255,.4)" font-size="9">Mer</text>
+          <text x="202" y="148" fill="rgba(255,255,255,.4)" font-size="9">Jeu</text>
+          <text x="247" y="148" fill="rgba(255,255,255,.4)" font-size="9">Ven</text>
+          <text x="282" y="148" fill="rgba(255,255,255,.4)" font-size="9">Sam</text>
+        </svg>
+      </div>
+      <div class="widget-header" style="border-top:1px solid var(--glassbr);">
+        <div class="widget-title">🌱 Analyse du Sol</div>
+      </div>
+      <div class="soil-gauges">
+        <div class="gauge-cell">
+          <div class="gauge-ring" style="--color:#42a5f5;--pct:190deg;"><span class="gauge-val">6.2</span></div>
+          <div class="gauge-label">pH</div>
+        </div>
+        <div class="gauge-cell">
+          <div class="gauge-ring" style="--color:#00c896;--pct:230deg;"><span class="gauge-val">64%</span></div>
+          <div class="gauge-label">Humidité</div>
+        </div>
+        <div class="gauge-cell">
+          <div class="gauge-ring" style="--color:#ffaa00;--pct:144deg;"><span class="gauge-val">40%</span></div>
+          <div class="gauge-label">Nutriments</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recommendations -->
+    <div class="reco-widget">
+      <div class="widget-header">
+        <div class="widget-title">💡 Recommandations IA</div>
+      </div>
+      <div class="reco-item">
+        <div class="reco-icon" style="background:rgba(0,200,150,.15);">🌾</div>
+        <div class="reco-body"><div class="rtitle">Semer le mil dans 48–72h</div><div class="rdesc">Agent Culture · Parcelle C · Conditions idéales</div></div>
+        <div class="reco-tag" style="background:rgba(0,200,150,.15);color:var(--success)">URGENT</div>
+      </div>
+      <div class="reco-item">
+        <div class="reco-icon" style="background:rgba(255,77,77,.15);">🚧</div>
+        <div class="reco-body"><div class="rtitle">Drainer Parcelle D avant vendredi</div><div class="rdesc">Agent Météo · Risque inondation élevé (84%)</div></div>
+        <div class="reco-tag" style="background:rgba(255,77,77,.15);color:var(--danger)">CRITIQUE</div>
+      </div>
+      <div class="reco-item">
+        <div class="reco-icon" style="background:rgba(255,170,0,.15);">⚗️</div>
+        <div class="reco-body"><div class="rtitle">Amender le sol — Parcelle A</div><div class="rdesc">Agent Sol · Chaux agricole 200 kg/ha recommandé</div></div>
+        <div class="reco-tag" style="background:rgba(255,170,0,.15);color:var(--warn)">MODÉRÉ</div>
+      </div>
+      <div class="reco-item">
+        <div class="reco-icon" style="background:rgba(41,121,255,.15);">🔄</div>
+        <div class="reco-body"><div class="rtitle">Rotation culturale — Parcelle B</div><div class="rdesc">Agent Sol · Jachère 6 semaines après récolte</div></div>
+        <div class="reco-tag" style="background:rgba(41,121,255,.15);color:var(--accent)">PLANIFIER</div>
+      </div>
+      <div class="reco-item">
+        <div class="reco-icon" style="background:rgba(0,200,150,.15);">💧</div>
+        <div class="reco-body"><div class="rtitle">Irrigation optimale — 6h du matin</div><div class="rdesc">Agent Température · Éviter stress thermique</div></div>
+        <div class="reco-tag" style="background:rgba(0,200,150,.15);color:var(--success)">INFO</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script src="js/app.js"></script>
+</body>
+</html>

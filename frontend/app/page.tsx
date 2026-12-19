@@ -1,0 +1,86 @@
+import { connection } from "next/server";
+import AgentsGrid from "@/components/AgentsGrid";
+import {
+  RecommandationsWidget,
+  RisquesWidget,
+  TemperaturesEtSol,
+} from "@/components/Analyses";
+import CarteParcelles from "@/components/CarteParcelles";
+import MeteoWidget from "@/components/MeteoWidget";
+import Navigation from "@/components/Navigation";
+import PageHeader from "@/components/PageHeader";
+import { AlertesWidget, CalendrierWidget } from "@/components/Suivi";
+import { COULEUR, getDashboard } from "@/lib/api";
+
+export default async function Page() {
+  await connection(); // données lues à chaque requête, jamais pendant le build
+
+  const d = await getDashboard().catch((erreur: unknown) => {
+    console.error("Chargement du tableau de bord impossible :", erreur);
+    return null;
+  });
+
+  if (!d) {
+    return (
+      <div className="api-error" role="alert">
+        <h1>Service indisponible</h1>
+        <p>Impossible de charger les données. Vérifiez que l&apos;API est démarrée.</p>
+        <a className="btn btn-primary" href="/">
+          Réessayer
+        </a>
+      </div>
+    );
+  }
+
+  const nbAlertes = d.alertes.filter(
+    (a) => a.niveau === "alerte" || a.niveau === "danger",
+  ).length;
+
+  return (
+    <>
+      <Navigation
+        utilisateur={d.utilisateur}
+        nbAgents={d.agents.length}
+        nbAlertes={nbAlertes}
+      />
+      <main className="main">
+        <PageHeader exploitation={d.exploitation} />
+
+        <div className="stats-grid fade-in-delay-1">
+          {d.stats.map((s) => (
+            <div className="stat-card" key={s.libelle}>
+              <div className="stat-icon">{s.icone}</div>
+              <div className="stat-value" style={{ color: COULEUR[s.niveau] }}>
+                {s.valeur}
+              </div>
+              <div className="stat-label">{s.libelle}</div>
+              <div className={`stat-trend ${s.tendance_positive ? "trend-up" : "trend-down"}`}>
+                {s.tendance}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="section-title fade-in-delay-2">🤖 Agents IA — État en temps réel</div>
+        <AgentsGrid agents={d.agents} />
+
+        <div className="main-row fade-in-delay-2">
+          <CarteParcelles parcelles={d.parcelles} />
+          <MeteoWidget meteo={d.meteo} exploitation={d.exploitation} />
+        </div>
+
+        <div className="two-col fade-in-delay-3">
+          <AlertesWidget alertes={d.alertes} />
+          <CalendrierWidget calendrier={d.calendrier} />
+        </div>
+
+        <div className="section-title fade-in-delay-3">📊 Analyses Détaillées</div>
+        <div className="bottom-row fade-in-delay-3">
+          <RisquesWidget risques={d.risques} />
+          <TemperaturesEtSol temperatures={d.temperatures} sol={d.sol} />
+          <RecommandationsWidget recommandations={d.recommandations} />
+        </div>
+      </main>
+    </>
+  );
+}

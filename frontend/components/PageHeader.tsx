@@ -1,0 +1,40 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import NouvelleParcelle from "@/components/NouvelleParcelle";
+import type { Exploitation } from "@/lib/api";
+
+export default function PageHeader({ exploitation }: { exploitation: Exploitation }) {
+  // L'heure est celle du navigateur : vide au rendu serveur, remplie ensuite.
+  const [heure, setHeure] = useState<string | null>(null);
+
+  useEffect(() => {
+    const actualiser = () =>
+      setHeure(
+        new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }),
+      );
+    actualiser();
+    const minuteur = setInterval(actualiser, 60_000);
+    return () => clearInterval(minuteur);
+  }, []);
+
+  const { ville, pays, saison, annee } = exploitation;
+  const sousTitre = [`${ville}, ${pays}`, heure, `${saison} ${annee}`]
+    .filter(Boolean)
+    .join(" · ");
+
+  return (
+    <div className="page-header fade-in">
+      <div>
+        <div className="page-title">
+          Tableau de <span>Bord</span>
+        </div>
+        <div className="page-subtitle">{sousTitre}</div>
+      </div>
+      <div className="header-actions">
+        <button className="btn btn-ghost">📥 Exporter</button>
+        <NouvelleParcelle />
+      </div>
+    </div>
+  );
+}
