@@ -385,6 +385,7 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
 .share-btn.wa{background:rgba(37,211,102,.18);border-color:rgba(37,211,102,.45);color:#7dffb0;}
 .btn.on{background:rgba(0,200,150,.2);border-color:var(--ok);color:#7ff0cf;}
 #live-map,#nat-map{background:#0a1530;}
+.tuiles-sombres{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6);}
 .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#0c2818;color:#f3f1ea;border:1px solid rgba(46,158,91,.35);}
 .leaflet-popup-content{font-family:'Inter',sans-serif;font-size:12px;line-height:1.6;}
 .leaflet-popup-content a{color:#7ff0cf;}
@@ -2279,8 +2280,8 @@ const PARCELS=[ // localités réelles du département de Kaolack (coordonnées 
   {id:'D',nom:'Champ de Ndoffane',lieu:'Ndoffane',culture:'Maraîchage',sup:0.9,ph:5.8,lat:13.9167,lon:-15.9333,etat:'danger',note:'Risque d\'inondation élevé'}
 ];
 const HEX={ok:'#00c896',warn:'#ffaa00',danger:'#ff4455',blue:'#f2c46d'};
-const TILE='https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
-const TILE_ATTR='&copy; OpenStreetMap &copy; CARTO';
+const TILE='https://tile.openstreetmap.org/{z}/{x}/{y}.png'; // sans clé ; assombri par .tuiles-sombres
+const TILE_ATTR='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 let dashMap=null,dashLayer=null,natMap=null,natLayer=null,NAT=null;
 
 /* ---------- carte des parcelles (tableau de bord) ---------- */
@@ -2291,7 +2292,7 @@ function renderDashMap(){
   if(!dashMap){
     el.innerHTML='';
     dashMap=L.map(el,{zoomControl:true,attributionControl:true,scrollWheelZoom:false});
-    L.tileLayer(TILE,{attribution:TILE_ATTR,maxZoom:18,subdomains:'abcd'}).addTo(dashMap);
+    L.tileLayer(TILE,{attribution:TILE_ATTR,maxZoom:18,className:'tuiles-sombres'}).addTo(dashMap);
     dashLayer=L.layerGroup().addTo(dashMap);
     const lg=L.control({position:'bottomleft'});lg.onAdd=()=>{const d=L.DomUtil.create('div','map-legend');d.innerHTML='<span><i style="background:#00c896"></i>Normal</span><span><i style="background:#ffaa00"></i>Alerte</span><span><i style="background:#ff4455"></i>Danger</span>';return d;};lg.addTo(dashMap);
     if('ResizeObserver' in window){dashRO=new ResizeObserver(()=>dashMap.invalidateSize());dashRO.observe(el);}
@@ -2335,7 +2336,7 @@ function renderNational(){
    ${sorted.map(r=>`<tr style="cursor:pointer" onclick="setRegion('${r.n}');showPage('dashboard',null)"><td><strong>${r.n}</strong></td><td>${fmt(r.p10)} mm</td><td>${fmt(r.p7)} mm</td><td>${fmt(r.mx)} mm</td><td>${fmt(r.tx)} °C</td><td style="color:${r.bil<0?'var(--warn)':'var(--ok)'}">${fmt(r.bil)} mm</td><td><span class="tag tag-${r.lvl}">${lab[r.lvl]}</span></td></tr>`).join('')}
    </tbody></table></div><div class="live-src" style="margin:0;padding:8px 14px;">Alerte : pluie ≥ 50 mm/24 h ou T. max ≥ 42 °C · Vigilance : T. max ≥ 40 °C ou déficit hydrique &gt; 25 mm · Cliquez une région pour l'analyser.</div></div></div>`;
   if(!window.L)return;
-  natMap&&natMap.remove();natMap=L.map('nat-map',{scrollWheelZoom:false}).setView([14.4,-14.6],6);L.tileLayer(TILE,{attribution:TILE_ATTR,subdomains:'abcd'}).addTo(natMap);
+  natMap&&natMap.remove();natMap=L.map('nat-map',{scrollWheelZoom:false}).setView([14.4,-14.6],6);L.tileLayer(TILE,{attribution:TILE_ATTR,className:'tuiles-sombres'}).addTo(natMap);
   NAT.forEach(r=>{const [la,lo]=REGIONS[r.n];L.circleMarker([la,lo],{radius:7+Math.min(14,r.p7/6),color:'#fff',weight:1.5,fillColor:HEX[r.lvl],fillOpacity:.85}).addTo(natMap)
     .bindPopup(`<b>${r.n}</b><br>Pluie 7 j : ${fmt(r.p7)} mm (max ${fmt(r.mx)} mm/24 h)<br>T. max : ${fmt(r.tx)} °C<br>Bilan : ${fmt(r.bil)} mm<br><a href="#" onclick="setRegion('${r.n}');showPage('dashboard',null);return false;">Analyser cette région →</a>`);});
   setTimeout(()=>natMap.invalidateSize(),200);
