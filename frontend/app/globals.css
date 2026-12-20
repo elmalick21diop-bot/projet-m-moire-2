@@ -121,7 +121,9 @@ body {
 .link-btn { font-size:11px; color:var(--accent); cursor:pointer; }
 
 /* ── STATS ── */
-.stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:28px; }
+.demo-note { margin-bottom:18px; padding:12px 16px; border-radius:12px; font-size:13px; line-height:1.5; background:rgba(255,170,0,.1); border:1px solid rgba(255,170,0,.3); }
+.demo-note a { color:inherit; text-decoration:underline; }
+.stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-bottom:28px; }
 .stat-card {
   background:var(--glass); border:1px solid var(--glassbr);
   border-radius:18px; padding:22px; position:relative; overflow:hidden;

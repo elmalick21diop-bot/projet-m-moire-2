@@ -38,6 +38,9 @@ export default async function Page() {
     (a) => a.niveau === "alerte" || a.niveau === "danger",
   ).length;
 
+  // Aucun rendement n'a été mesuré : une API plus ancienne peut encore envoyer cette valeur.
+  const stats = d.stats.filter((s) => !s.libelle.startsWith("Rendement"));
+
   return (
     <>
       <Navigation
@@ -48,8 +51,14 @@ export default async function Page() {
       <main className="main">
         <PageHeader exploitation={d.exploitation} session={session} />
 
+        <p className="demo-note">
+          🧪 <strong>Données de démonstration.</strong> Les valeurs de cette page sont des exemples,
+          pas des mesures. Les données météo réelles sont dans{" "}
+          <a href="/">l&apos;application</a>.
+        </p>
+
         <div className="stats-grid fade-in-delay-1">
-          {d.stats.map((s) => (
+          {stats.map((s) => (
             <div className="stat-card" key={s.libelle}>
               <div className="stat-icon">{s.icone}</div>
               <div className="stat-value" style={{ color: COULEUR[s.niveau] }}>
@@ -57,13 +66,13 @@ export default async function Page() {
               </div>
               <div className="stat-label">{s.libelle}</div>
               <div className={`stat-trend ${s.tendance_positive ? "trend-up" : "trend-down"}`}>
-                {s.tendance}
+                {s.tendance.includes("vs hier") ? "Exemple" : s.tendance}
               </div>
             </div>
           ))}
         </div>
 
-        <div className="section-title fade-in-delay-2">🤖 Agents IA — État en temps réel</div>
+        <div className="section-title fade-in-delay-2">🤖 Agents IA — Exemple d’état</div>
         <AgentsGrid agents={d.agents} />
 
         <div className="main-row fade-in-delay-2">

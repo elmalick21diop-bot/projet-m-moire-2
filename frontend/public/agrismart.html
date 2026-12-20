@@ -693,7 +693,7 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
       <div class="nav-item" onclick="showPage('calendrier',this)"><span class="ni">📅</span>Calendrier</div>
       <div class="nav-section">Analyse</div>
       <div class="nav-item" onclick="showPage('meteo',this)"><span class="ni">🌦️</span>Météo</div>
-      <div class="nav-item" onclick="showPage('risques',this)"><span class="ni">⚠️</span>Risques<span class="nbadge">3</span></div>
+      <div class="nav-item" onclick="showPage('risques',this)"><span class="ni">⚠️</span>Risques<span class="nbadge" style="display:none"></span></div>
       <div class="nav-item" onclick="showPage('sol',this)"><span class="ni">🌱</span>Sol</div>
       <div class="nav-section">🌾 Agricole</div>
       <div class="nav-item" onclick="showPage('solutions',this)"><span class="ni">✅</span>Solutions Alertes</div>
@@ -725,10 +725,10 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
         <div style="display:flex;gap:10px;"><button class="btn btn-ghost" onclick="exportDashboard()">📥 Exporter</button><button class="btn btn-blue" onclick="showPage('gestion-parcelles',null);openParcelleForm()">➕ Nouvelle Parcelle</button></div>
       </div>
       <div class="stats-grid">
-        <div class="stat-card"><div style="font-size:24px;margin-bottom:10px;">🌾</div><div style="font-size:30px;font-weight:800;color:var(--accent);">4</div><div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:3px;text-transform:uppercase;letter-spacing:.8px;">Parcelles actives</div><div style="font-size:11px;font-weight:600;margin-top:6px;color:var(--ok);">↑ +1 ce mois</div></div>
+        <div class="stat-card"><div style="font-size:24px;margin-bottom:10px;">🌾</div><div style="font-size:30px;font-weight:800;color:var(--accent);">4</div><div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:3px;text-transform:uppercase;letter-spacing:.8px;">Parcelles actives</div><div style="font-size:11px;font-weight:600;margin-top:6px;color:rgba(255,255,255,.45);">Enregistrées sur cet appareil</div></div>
         <div class="stat-card"><div style="font-size:24px;margin-bottom:10px;">🤖</div><div style="font-size:30px;font-weight:800;color:var(--ok);">3/3</div><div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:3px;text-transform:uppercase;letter-spacing:.8px;">Agents IA actifs + module Sol</div><div style="font-size:11px;font-weight:600;margin-top:6px;color:var(--ok);">✓ Opérationnels</div></div>
-        <div class="stat-card"><div style="font-size:24px;margin-bottom:10px;">⚠️</div><div style="font-size:30px;font-weight:800;color:var(--warn);"><span id="stat-alerts">3</span></div><div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:3px;text-transform:uppercase;letter-spacing:.8px;">Alertes en cours</div><div style="font-size:11px;font-weight:600;margin-top:6px;color:var(--danger);">↑ +2 vs hier</div></div>
-        <div class="stat-card"><div style="font-size:24px;margin-bottom:10px;">📈</div><div style="font-size:30px;font-weight:800;color:var(--ok);">+28%</div><div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:3px;text-transform:uppercase;letter-spacing:.8px;">Rendement estimé</div><div style="font-size:11px;font-weight:600;margin-top:6px;color:var(--ok);">↑ vs saison passée</div></div>
+        <div class="stat-card"><div style="font-size:24px;margin-bottom:10px;">⚠️</div><div style="font-size:30px;font-weight:800;color:var(--warn);"><span id="stat-alerts">—</span></div><div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:3px;text-transform:uppercase;letter-spacing:.8px;">Alertes en cours</div><div style="font-size:11px;font-weight:600;margin-top:6px;color:rgba(255,255,255,.45);">Calculées sur la météo du jour</div></div>
+        <div class="stat-card"><div style="font-size:24px;margin-bottom:10px;">🌧️</div><div style="font-size:30px;font-weight:800;color:var(--accent);"><span id="stat-pluie">—</span></div><div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:3px;text-transform:uppercase;letter-spacing:.8px;">Pluie prévue, 7 jours</div><div style="font-size:11px;font-weight:600;margin-top:6px;color:rgba(255,255,255,.45);">Prévision Open-Meteo</div></div>
       </div>
       <div class="live-bar"><span id="live-status" class="tag tag-blue">⏳ Chargement…</span><span>Zone analysée :</span><span class="js-region-select"></span><button class="btn btn-ghost" style="padding:6px 12px;font-size:11px;" onclick="loadLive(true)">↻ Actualiser</button><span style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-ghost" style="padding:6px 12px;font-size:11px;" onclick="listenBilan()">🔊 Écouter le bilan</button><button class="btn btn-ghost" style="padding:6px 12px;font-size:11px;" onclick="shareBilan()">📲 Partager</button><button class="btn btn-ghost" id="notif-btn" style="padding:6px 12px;font-size:11px;" onclick="toggleNotif(this)">🔔 Activer les alertes</button><button class="btn btn-ghost" style="padding:6px 12px;font-size:11px;" onclick="agroPDF()">📄 Rapport PDF</button><button class="btn btn-blue" style="padding:6px 12px;font-size:11px;" onclick="openVoice()">🎙️ Assistant vocal</button></span></div>
       <div class="section-head">🤖 Agents IA — État temps réel (données réelles)</div>
@@ -744,30 +744,16 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
           <div class="map-body" style="height:300px;"><div id="live-map" style="position:absolute;inset:0;"><div class="live-empty">🗺️ Chargement de la carte…</div></div></div>
         </div>
         <div class="widget">
-          <div id="dash-weather"><div class="weather-top"><div style="font-size:46px;margin-bottom:2px;">⛅</div><div style="font-size:44px;font-weight:800;letter-spacing:-2px;">32°</div><div style="font-size:12px;color:rgba(255,255,255,.65);">Partiellement nuageux</div><div style="font-size:13px;font-weight:600;margin-top:3px;">📍 Kaolack, Sénégal</div></div>
-          <div class="w-grid"><div class="wc"><div class="wcl">Humidité</div><div class="wcv">78%</div></div><div class="wc"><div class="wcl">Vent</div><div class="wcv">14 km/h</div></div><div class="wc"><div class="wcl">Pluie prévu</div><div class="wcv">12 mm</div></div><div class="wc"><div class="wcl">UV Index</div><div class="wcv">8 — Élevé</div></div></div>
-          <div style="padding:12px 14px;border-top:1px solid var(--glassbr);">
-            <div style="font-size:11px;font-weight:700;margin-bottom:8px;color:rgba(255,255,255,.5);">PRÉVISIONS 5 JOURS</div>
-            <div class="fdays"><div class="fd"><div class="day">Mer</div><div class="fi">⛅</div><div class="ft">34°</div></div><div class="fd"><div class="day">Jeu</div></div><div class="fi">🌧️</div><div class="ft">29°</div></div><div class="fd"><div class="day">Ven</div><div class="fi">🌩️</div><div class="ft">27°</div></div><div class="fd"><div class="day">Sam</div><div class="fi">🌤️</div><div class="ft">31°</div></div><div class="fd"><div class="day">Dim</div><div class="fi">☀️</div><div class="ft">35°</div></div></div>
-          </div>
+          <div id="dash-weather"><div class="live-empty">⛅ Chargement de la météo réelle…</div></div>
         </div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;" class="two-col">
         <div class="widget">
           <div class="whead"><div class="wtitle">🚨 Alertes Actives</div><span class="wlink" onclick="showPage('solutions',null)">Voir solutions →</span></div>
-          <div style="padding:8px;"><div id="live-alerts"></div>
-            <div class="alert-item"><div class="adot" style="background:var(--danger)"></div><div style="flex:1;"><div class="atitle">Risque inondation — Champ de Ndoffane</div><div class="adesc">Agent Météo-Climat : précipitations >80mm vendredi</div></div><div style="font-size:10px;color:rgba(255,255,255,.25);">12 min</div></div>
-            <div class="alert-item"><div class="adot" style="background:var(--warn)"></div><div style="flex:1;"><div class="atitle">Striga détecté — Champ de Kahone</div><div class="adesc">Agent Risques : plante parasite (87%)</div></div><div style="font-size:10px;color:rgba(255,255,255,.25);">1h</div></div>
-            <div class="alert-item"><div class="adot" style="background:var(--warn)"></div><div style="flex:1;"><div class="atitle">Sol acide — Champ de Gandiaye</div><div class="adesc">Module Sol : pH 5.1, amendement recommandé</div></div><div style="font-size:10px;color:rgba(255,255,255,.25);">3h</div></div>
-            <div class="alert-item"><div class="adot" style="background:var(--ok)"></div><div style="flex:1;"><div class="atitle">Fenêtre semis optimale</div><div class="adesc">Agent Culture : semis mil d'ici 72h</div></div><div style="font-size:10px;color:rgba(255,255,255,.25);">6h</div></div>
-          </div>
+          <div style="padding:8px;"><div id="live-alerts"></div></div>
         </div>
         <div class="widget">
           <div class="whead"><div class="wtitle">💡 Recommandations IA</div></div><div id="live-recos"></div>
-          <div class="reco-item"><div class="rico" style="background:rgba(0,200,150,.15)">🌾</div><div class="rbody"><div class="rt">Semer le mil dans 48–72h</div><div class="rd">Agent Culture · Champ de Latmingué</div></div><div class="tag tag-ok">URGENT</div></div>
-          <div class="reco-item"><div class="rico" style="background:rgba(255,68,85,.15)">🚧</div><div class="rbody"><div class="rt">Drainer Champ de Ndoffane avant vendredi</div><div class="rd">Agent Météo-Climat · Risque 84%</div></div><div class="tag tag-danger">CRITIQUE</div></div>
-          <div class="reco-item"><div class="rico" style="background:rgba(255,170,0,.15)">⚗️</div><div class="rbody"><div class="rt">Amender sol — Champ de Gandiaye</div><div class="rd">Module Sol · Chaux 200 kg/ha</div></div><div class="tag tag-warn">MODÉRÉ</div></div>
-          <div class="reco-item"><div class="rico" style="background:rgba(46,158,91,.15)">🔄</div><div class="rbody"><div class="rt">Rotation culturale — Champ de Kahone</div><div class="rd">Module Sol · Jachère 6 semaines</div></div><div class="tag tag-blue">PLANIFIER</div></div>
         </div>
       </div>
     </div>
@@ -775,13 +761,14 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
     <!-- ═══ SOLUTIONS ALERTES ═══ -->
     <div class="page-content" id="page-solutions">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
-        <div class="section-head" style="margin:0;">✅ Solutions aux Alertes Actives</div>
+        <div class="section-head" style="margin:0;">✅ Solutions types aux alertes</div>
         <button class="btn btn-ghost" onclick="exportSolutions()">📥 Exporter solutions</button>
       </div>
+      <div class="demo-note" style="margin:0 0 18px;padding:11px 14px;border-radius:10px;background:rgba(255,170,0,.1);border:1px solid rgba(255,170,0,.3);font-size:12.5px;line-height:1.5;">🧪 <strong>Exemples.</strong> Ces fiches illustrent des situations types et les gestes à suivre. Elles ne décrivent pas votre parcelle : les alertes réelles sont sur le tableau de bord et dans « Risques ».</div>
       <div class="solution-card critique">
         <div class="sol-head">
           <div class="sol-icon" style="background:rgba(255,68,85,.15);">🚨</div>
-          <div style="flex:1;"><div style="font-size:15px;font-weight:700;">Risque d'inondation — Champ de Ndoffane</div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:2px;">Agent Météo-Climat · Précipitations >80mm prévues vendredi · Il y a 12 min</div></div>
+          <div style="flex:1;"><div style="font-size:15px;font-weight:700;">Risque d'inondation — Champ de Ndoffane</div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:2px;">Agent Météo-Climat · Exemple : plus de 80 mm de pluie prévus</div></div>
           <span class="tag tag-danger">CRITIQUE</span>
         </div>
         <div class="sol-steps">
@@ -795,7 +782,7 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
       <div class="solution-card modere">
         <div class="sol-head">
           <div class="sol-icon" style="background:rgba(255,170,0,.15);">🌿</div>
-          <div style="flex:1;"><div style="font-size:15px;font-weight:700;">Striga détecté — Champ de Kahone (Arachide)</div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:2px;">Agent Risques · Confiance 87% · Il y a 1h</div></div>
+          <div style="flex:1;"><div style="font-size:15px;font-weight:700;">Striga détecté — Champ de Kahone (Arachide)</div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:2px;">Agent Risques · Exemple : plante parasite signalée au champ</div></div>
           <span class="tag tag-warn">MODÉRÉ</span>
         </div>
         <div class="sol-steps">
@@ -809,7 +796,7 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
       <div class="solution-card modere">
         <div class="sol-head">
           <div class="sol-icon" style="background:rgba(255,170,0,.15);">⚗️</div>
-          <div style="flex:1;"><div style="font-size:15px;font-weight:700;">Sol acide pH 5.1 — Champ de Gandiaye (Mil)</div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:2px;">Module Sol · Il y a 3h</div></div>
+          <div style="flex:1;"><div style="font-size:15px;font-weight:700;">Sol acide pH 5.1 — Champ de Gandiaye (Mil)</div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:2px;">Module Sol · Exemple</div></div>
           <span class="tag tag-warn">MODÉRÉ</span>
         </div>
         <div class="sol-steps">
@@ -822,7 +809,7 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
       <div class="solution-card positif">
         <div class="sol-head">
           <div class="sol-icon" style="background:rgba(0,200,150,.15);">🌾</div>
-          <div style="flex:1;"><div style="font-size:15px;font-weight:700;">Fenêtre de semis optimale — Champ de Latmingué (Sorgho)</div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:2px;">Agent Culture · Il y a 6h</div></div>
+          <div style="flex:1;"><div style="font-size:15px;font-weight:700;">Fenêtre de semis optimale — Champ de Latmingué (Sorgho)</div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:2px;">Agent Culture · Exemple</div></div>
           <span class="tag tag-ok">OPPORTUNITÉ</span>
         </div>
         <div class="sol-steps">
@@ -950,6 +937,7 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
 
     <!-- ═══ ANALYTICS ═══ -->
     <div class="page-content" id="page-analytics">
+      <div class="demo-note" style="margin:0 0 18px;padding:11px 14px;border-radius:10px;background:rgba(255,170,0,.1);border:1px solid rgba(255,170,0,.3);font-size:12.5px;line-height:1.5;">🧪 <strong>Exemples.</strong> Utilisateurs, parcelles, analyses et activité sont des chiffres fictifs, pour montrer l’écran. Seule la vue nationale utilise la météo réelle.</div>
       <div class="section-head">🇸🇳 Vue nationale temps réel — 14 régions</div><div id="national-live" style="margin-bottom:8px;"></div>
       <div class="section-head">📈 Analytiques Globales</div>
       <div class="stats-grid">
@@ -1531,7 +1519,7 @@ function generatePDF(type){
   let y=36;
   if(type==='finance'||type==='complet'){
     const txs=loadTx();const tin=txs.filter(t=>t.type==='entree').reduce((s,t)=>s+t.amount,0);const tout=txs.filter(t=>t.type==='sortie').reduce((s,t)=>s+t.amount,0);
-    kpi(8,y,47,'Revenus Totaux',tin.toLocaleString('fr-FR')+' F');kpi(60,y,47,'Dépenses',tout.toLocaleString('fr-FR')+' F');kpi(112,y,47,'Solde Net',(tin-tout).toLocaleString('fr-FR')+' F');kpi(164,y,38,'Abonnés','47');y+=24;
+    kpi(8,y,47,'Revenus Totaux',tin.toLocaleString('fr-FR')+' F');kpi(60,y,47,'Dépenses',tout.toLocaleString('fr-FR')+' F');kpi(112,y,47,'Solde Net',(tin-tout).toLocaleString('fr-FR')+' F');kpi(164,y,38,'Abonnés (exemple)','47');y+=24;
     y=row(['Date','Description','Catégorie','Type','Montant (FCFA)'],y,[22,70,30,18,0],true);
     txs.slice(0,25).forEach((t,i)=>{y=row([t.date,t.desc,t.cat,t.type==='entree'?'Entrée':'Sortie',t.amount.toLocaleString('fr-FR')],y,[22,70,30,18,0],false,i%2===0);if(y>275){doc.addPage();hdr('Rapport Financier (suite)');y=38;}});
   }
@@ -1543,9 +1531,9 @@ function generatePDF(type){
   }
   if(type==='agricole'||type==='complet'){
     if(type==='complet'){doc.addPage();hdr('Rapport Agricole');}y=36;
-    kpi(8,y,45,'Parcelles','4');kpi(58,y,45,'Agents IA','3/3');kpi(108,y,45,'Alertes','3');kpi(158,y,44,'Rendement','+28%');y+=24;
+    const ag=LIVE.ag;kpi(8,y,45,'Parcelles',PARCELS.length);kpi(58,y,45,'Agents IA','3/3');kpi(108,y,45,'Alertes',ag?ag.alerts.filter(a=>a.lvl!=='ok').length:'-');kpi(158,y,44,'Pluie prévue 7 j',ag?fmt(ag.p7f)+' mm':'-');y+=24;
     y=row(['Parcelle','Culture','Superficie','pH Sol','Statut'],y,[40,40,30,25,0],true);
-    [['Champ de Gandiaye','Mil','2.5 ha','5.1','⚠️ Alerte Sol'],['Champ de Kahone','Arachide','1.8 ha','6.4','⚠️ Striga'],['Champ de Latmingué','Sorgho','3.2 ha','6.8','✓ Normal'],['Champ de Ndoffane','Maraîchage','0.9 ha','5.8','🚨 Inondation']]
+    PARCELS.map(p=>[p.nom,p.culture,fmt(p.sup,1)+' ha',fmt(p.ph,1),ETAT_TAG[p.etat][1]])
     .forEach((r,i)=>y=row(r,y,[40,40,30,25,0],false,i%2===0));
   }
   ftr();currentPDF=doc;
@@ -1802,7 +1790,7 @@ function renderAll(){
   const ok=!!LIVE.w;
   setLiveStatus(ok?(LIVE.src.meteo.includes('cache')?'📦 Données en cache':'🟢 Données réelles'):'🔴 Hors ligne',ok?(LIVE.src.meteo.includes('cache')?'warn':'ok'):'danger');
   document.querySelectorAll('.js-region').forEach(e=>e.textContent=LIVE.region);
-  if(!ok){['dash-weather','meteo-live','risques-live','sol-live','cal-live'].forEach(id=>{const e=document.getElementById(id);if(e)e.innerHTML='<div class="live-empty">📡 Données réelles indisponibles. Vérifiez la connexion Internet puis cliquez sur ↻.</div>';});renderSrc();return;}
+  if(!ok){['dash-weather','live-alerts','live-recos','meteo-live','risques-live','sol-live','cal-live'].forEach(id=>{const e=document.getElementById(id);if(e)e.innerHTML='<div class="live-empty">📡 Données réelles indisponibles. Vérifiez la connexion Internet puis cliquez sur ↻.</div>';});renderSrc();return;}
   renderDash();renderMeteo();renderRisques();renderSol();renderCal();renderSrc();
 }
 
@@ -1821,9 +1809,11 @@ function renderDash(){
   document.querySelectorAll('#page-agents .agent-cfg-card').forEach((card,k)=>{const tags=card.querySelectorAll('.tag');const t=tags[tags.length-1];if(t&&cfg[k]){t.textContent=cfg[k][0];t.className='tag tag-'+cfg[k][1];}});
   const ac=document.getElementById('stat-alerts');if(ac)ac.textContent=A.alerts.filter(a=>a.lvl!=='ok').length;
   const la=document.getElementById('live-alerts');
-  if(la)la.innerHTML=A.alerts.map(a=>`<div class="alert-item"><div class="adot" style="background:${lvlColor[a.lvl]}"></div><div style="flex:1;"><div class="atitle">${a.t}</div><div class="adesc">${a.a}</div></div><span class="tag tag-ok" style="font-size:9px;padding:2px 7px;">LIVE</span></div>`).join('')||'<div class="alert-item"><div class="adot" style="background:var(--ok)"></div><div style="flex:1;"><div class="atitle">Aucune alerte météo active</div><div class="adesc">Agents Météo, Risques et Température · '+LIVE.region+'</div></div></div>';
+  if(la)la.innerHTML=A.alerts.map(a=>`<div class="alert-item"><div class="adot" style="background:${lvlColor[a.lvl]}"></div><div style="flex:1;"><div class="atitle">${a.t}</div><div class="adesc">${a.a}</div></div><span class="tag tag-ok" style="font-size:9px;padding:2px 7px;">LIVE</span></div>`).join('')||'<div class="alert-item"><div class="adot" style="background:var(--ok)"></div><div style="flex:1;"><div class="atitle">Aucune alerte météo active</div><div class="adesc">Agents Météo-Climat, Culture et Risques · '+LIVE.region+'</div></div></div>';
   const lr=document.getElementById('live-recos');
-  if(lr)lr.innerHTML=A.alerts.slice(0,3).map(a=>`<div class="reco-item"><div class="rico" style="background:rgba(0,200,150,.12)">⚡</div><div class="rbody"><div class="rt">${a.act}</div><div class="rd">${a.a.split('·')[0]}· données réelles</div></div><div class="tag tag-${a.lvl==='ok'?'ok':a.lvl}">${a.lvl==='danger'?'CRITIQUE':a.lvl==='warn'?'MODÉRÉ':'CONSEIL'}</div></div>`).join('');
+  if(lr)lr.innerHTML=A.alerts.slice(0,3).map(a=>`<div class="reco-item"><div class="rico" style="background:rgba(0,200,150,.12)">⚡</div><div class="rbody"><div class="rt">${a.act}</div><div class="rd">${a.a.split('·')[0]}· données réelles</div></div><div class="tag tag-${a.lvl==='ok'?'ok':a.lvl}">${a.lvl==='danger'?'CRITIQUE':a.lvl==='warn'?'MODÉRÉ':'CONSEIL'}</div></div>`).join('')||`<div class="reco-item"><div class="rico" style="background:rgba(46,158,91,.15)">🌱</div><div class="rbody"><div class="rt">${A.culture.txt}</div><div class="rd">Agent Culture · ${LIVE.region} · données réelles</div></div><div class="tag tag-${A.culture.lvl}">${A.culture.tag}</div></div>`;
+  const sp=document.getElementById('stat-pluie');if(sp)sp.textContent=fmt(A.p7f)+' mm';
+  document.querySelectorAll('.nav-item').forEach(it=>{if(/'risques'/.test(it.getAttribute('onclick')||'')){const b=it.querySelector('.nbadge');if(b){const n=A.alerts.filter(a=>a.lvl!=='ok').length;b.textContent=n;b.style.display=n?'':'none';}}});
 }
 
 function chartSVG(d,T,n){
@@ -2543,10 +2533,11 @@ addUser=()=>userForm();confirmDelete=()=>{};
 /* ══════════ 3. ALERTES ══════════ */
 const ALERTS_DEF=[
   {id:'a1',prio:'CRITIQUE',titre:"Risque d'inondation",agent:'Agent Météo-Climat',parcelle:'Champ de Ndoffane',date:new Date(Date.now()-12*6e4).toISOString(),statut:'En cours',desc:'Précipitations > 80 mm prévues'},
-  {id:'a2',prio:'MODÉRÉ',titre:'Striga détecté',agent:'Agent Risques',parcelle:'Champ de Kahone',date:new Date(Date.now()-36e5).toISOString(),statut:'En cours',desc:'Plante parasite, confiance 87 %'},
+  {id:'a2',prio:'MODÉRÉ',titre:'Striga détecté',agent:'Agent Risques',parcelle:'Champ de Kahone',date:new Date(Date.now()-36e5).toISOString(),statut:'En cours',desc:'Plante parasite, à confirmer au champ'},
   {id:'a3',prio:'MODÉRÉ',titre:'Sol acide (pH 5,1)',agent:'Module Sol',parcelle:'Champ de Gandiaye',date:new Date(Date.now()-3*36e5).toISOString(),statut:'En cours',desc:'Amendement calcaire recommandé'},
   {id:'a4',prio:'INFO',titre:'Fenêtre de semis optimale',agent:'Agent Culture',parcelle:'Champ de Latmingué',date:new Date(Date.now()-6*36e5).toISOString(),statut:'Traité',desc:'Semis mil sous 72 h'}
 ];
+const exAlerte=a=>/^a[1-4]$/.test(a.id)?' <span class="tag tag-blue" style="font-size:9px;padding:2px 7px;">Exemple</span>':''; // alertes de ALERTS_DEF
 const PRIO={CRITIQUE:'tag-danger','MODÉRÉ':'tag-warn',INFO:'tag-ok'};
 let ALERT_FILTER='tous';
 function since(iso){const m=(Date.now()-new Date(iso))/6e4;return m<60?`Il y a ${Math.max(1,Math.round(m))} min`:m<1440?`Il y a ${Math.round(m/60)} h`:frDate(iso);}
@@ -2558,7 +2549,7 @@ function renderAlertes(){
    ${['tous','En cours','Traité'].map(f=>`<button class="btn ${ALERT_FILTER===f?'btn-blue':'btn-ghost'}" style="padding:7px 12px;font-size:12px;" onclick="ALERT_FILTER='${f}';renderAlertes()">${f==='tous'?'Toutes':f==='Traité'?'Traitées':'En cours'}</button>`).join('')}
    <button class="btn btn-ghost" style="padding:7px 12px;font-size:12px;" onclick="importLiveAlerts()">📡 Importer les alertes temps réel</button><button class="btn btn-blue" style="padding:7px 12px;font-size:12px;" onclick="alertForm()">➕ Nouvelle alerte</button></div></div>
    <div class="widget"><div style="overflow-x:auto;"><table class="data-table"><thead><tr><th>Priorité</th><th>Alerte</th><th>Agent</th><th>Parcelle</th><th>Date</th><th>Statut</th><th>Actions</th></tr></thead><tbody>
-   ${list.map(a=>`<tr><td><span class="tag ${PRIO[a.prio]||'tag-blue'}">${esc(a.prio)}</span></td><td><strong>${esc(a.titre)}</strong>${a.desc?`<div style="font-size:11px;color:rgba(255,255,255,.4);">${esc(a.desc)}</div>`:''}</td><td>${esc(a.agent)}</td><td>${esc(a.parcelle)}</td><td>${since(a.date)}</td><td><span class="tag ${a.statut==='Traité'?'tag-ok':'tag-warn'}" style="cursor:pointer" title="Cliquer pour changer" onclick="toggleAlert('${a.id}')">${a.statut==='Traité'?'✓ Traité':'En cours'}</span></td><td><div class="row-acts"><button class="tbl-btn tbl-edit" onclick="showPage('solutions',null)" title="Solution">✅</button><button class="tbl-btn tbl-edit" onclick="alertForm('${a.id}')" title="Modifier">✏️</button><button class="tbl-btn tbl-del" onclick="delAlert('${a.id}')" title="Supprimer">🗑️</button></div></td></tr>`).join('')||'<tr><td colspan="7" class="live-empty">Aucune alerte.</td></tr>'}
+   ${list.map(a=>`<tr><td><span class="tag ${PRIO[a.prio]||'tag-blue'}">${esc(a.prio)}</span></td><td><strong>${esc(a.titre)}</strong>${exAlerte(a)}${a.desc?`<div style="font-size:11px;color:rgba(255,255,255,.4);">${esc(a.desc)}</div>`:''}</td><td>${esc(a.agent)}</td><td>${esc(a.parcelle)}</td><td>${since(a.date)}</td><td><span class="tag ${a.statut==='Traité'?'tag-ok':'tag-warn'}" style="cursor:pointer" title="Cliquer pour changer" onclick="toggleAlert('${a.id}')">${a.statut==='Traité'?'✓ Traité':'En cours'}</span></td><td><div class="row-acts"><button class="tbl-btn tbl-edit" onclick="showPage('solutions',null)" title="Solution">✅</button><button class="tbl-btn tbl-edit" onclick="alertForm('${a.id}')" title="Modifier">✏️</button><button class="tbl-btn tbl-del" onclick="delAlert('${a.id}')" title="Supprimer">🗑️</button></div></td></tr>`).join('')||'<tr><td colspan="7" class="live-empty">Aucune alerte.</td></tr>'}
    </tbody></table></div></div>`;
   updateAlertBadges();
 }

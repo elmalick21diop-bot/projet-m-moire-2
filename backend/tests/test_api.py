@@ -50,7 +50,7 @@ class ApiTest(unittest.TestCase):
 
     def test_stats(self):
         stats = self.client.get("/api/dashboard").json()["stats"]
-        self.assertEqual([s["valeur"] for s in stats], ["4", "3/3", "3", "+28%"])
+        self.assertEqual([s["valeur"] for s in stats], ["4", "3/3", "3"])
 
     def test_cors(self):
         origine = "http://localhost:3000"

@@ -211,15 +211,7 @@ def calculer_stats(nb_parcelles: int, ajouts_du_mois: int) -> list[Stat]:
             valeur=str(nb_alertes),
             libelle="Alertes en cours",
             niveau=Niveau.alerte,
-            tendance="↑ +2 vs hier",
+            tendance="Exemple",
             tendance_positive=False,
-        ),
-        Stat(
-            icone="📈",
-            valeur="+28%",
-            libelle="Rendement estimé",
-            niveau=Niveau.succes,
-            tendance="↑ vs saison dernière",
-            tendance_positive=True,
         ),
     ]
