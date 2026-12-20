@@ -41,13 +41,13 @@ export async function seConnecter(motDePasse: string): Promise<string | null> {
 
   const { jeton } = (await reponse.json()) as { jeton: string };
   await enregistrerJeton(jeton);
-  revalidatePath("/");
+  revalidatePath("/tableau-de-bord");
   return null;
 }
 
 export async function seDeconnecter(): Promise<void> {
   await effacerJeton();
-  revalidatePath("/");
+  revalidatePath("/tableau-de-bord");
 }
 
 async function appeler(
@@ -77,6 +77,6 @@ async function appeler(
   if (reponse.status === 422) return "Vérifiez le nom, la culture et la position.";
   if (!reponse.ok) return "L'opération a échoué. Réessayez.";
 
-  revalidatePath("/");
+  revalidatePath("/tableau-de-bord");
   return null;
 }

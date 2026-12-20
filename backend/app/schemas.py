@@ -1,7 +1,7 @@
 """Modèles de réponse de l'API AgriSmart."""
 
 from enum import Enum
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field, StringConstraints
 
@@ -174,3 +174,12 @@ class Dashboard(BaseModel):
     temperatures: list[TemperatureJour]
     sol: list[MesureSol]
     recommandations: list[Recommandation]
+
+
+class DemandeContact(BaseModel):
+    """Formulaire de contact du site vitrine."""
+
+    nom: Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=120)]
+    tel: Annotated[str, StringConstraints(strip_whitespace=True, min_length=6, max_length=30)]
+    type: Literal["Producteur", "Coopérative", "ONG ou projet", "Autre"] = "Producteur"
+    msg: Annotated[str, StringConstraints(strip_whitespace=True, max_length=2000)] = ""

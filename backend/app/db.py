@@ -1,7 +1,7 @@
 """Stockage des parcelles : Postgres si DATABASE_URL est définie, sinon SQLite."""
 
 import os
-from datetime import date
+from datetime import date, datetime, timezone
 from functools import lru_cache
 from pathlib import Path
 
@@ -43,6 +43,19 @@ parcelles = Table(
     sqlite_autoincrement=True,
 )
 Index("parcelles_nom_unique", func.lower(parcelles.c.nom), unique=True)
+
+# Demandes envoyées depuis le formulaire de contact du site vitrine
+contacts = Table(
+    "contacts",
+    metadata,
+    Column("id", Integer, primary_key=True),
+    Column("nom", String, nullable=False),
+    Column("tel", String, nullable=False),
+    Column("type", String, nullable=False),
+    Column("message", String, nullable=False, server_default=""),
+    Column("recu_le", String, nullable=False),  # date et heure ISO (UTC)
+    sqlite_autoincrement=True,
+)
 
 COLONNES = (
     parcelles.c.id,
@@ -87,6 +100,8 @@ def initialiser() -> None:
         if conn.dialect.name == "postgresql":
             # Deux instances peuvent démarrer en même temps.
             conn.execute(text("SELECT pg_advisory_xact_lock(727001)"))
+        # Ajoutée après la première mise en ligne : créée aussi dans une base existante.
+        contacts.create(conn, checkfirst=True)
         if inspect(conn).has_table("parcelles"):
             return
         metadata.create_all(conn)
@@ -140,3 +155,20 @@ def supprimer_parcelle(parcelle_id: int) -> bool:
     """Renvoie False si la parcelle n'existe pas."""
     with moteur().begin() as conn:
         return conn.execute(parcelles.delete().where(parcelles.c.id == parcelle_id)).rowcount > 0
+
+
+def enregistrer_contact(nom: str, tel: str, type_: str, message: str) -> int:
+    recu_le = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    requete = (
+        insert(contacts)
+        .values(nom=nom, tel=tel, type=type_, message=message, recu_le=recu_le)
+        .returning(contacts.c.id)
+    )
+    with moteur().begin() as conn:
+        return conn.execute(requete).scalar_one()
+
+
+def lister_contacts() -> list[dict]:
+    with moteur().connect() as conn:
+        lignes = conn.execute(select(contacts).order_by(contacts.c.id.desc())).mappings()
+        return [dict(ligne) for ligne in lignes]

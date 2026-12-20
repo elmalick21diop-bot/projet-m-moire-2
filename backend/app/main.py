@@ -1,9 +1,14 @@
 """API AgriSmart IA."""
 
+import json
 import os
+import time
 from contextlib import asynccontextmanager
 from typing import Annotated
 
+from pathlib import Path
+
+import httpx
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -133,3 +138,73 @@ def sol() -> list[schemas.MesureSol]:
 @app.get("/api/recommandations")
 def recommandations() -> list[schemas.Recommandation]:
     return data.RECOMMANDATIONS
+
+
+# --- Site vitrine et assistant : régions, météo réelle, base de connaissances, contacts ---
+
+REGIONS: dict[str, tuple[float, float]] = {
+    "Kaolack": (14.152, -16.073), "Thiès": (14.791, -16.926), "Saint-Louis": (16.026, -16.489),
+    "Ziguinchor": (12.583, -16.272), "Louga": (15.619, -16.226), "Fatick": (14.339, -16.411),
+    "Kaffrine": (14.106, -15.551), "Diourbel": (14.655, -16.231), "Tambacounda": (13.770, -13.667),
+    "Kolda": (12.883, -14.950), "Matam": (15.655, -13.255), "Sédhiou": (12.708, -15.557),
+    "Kédougou": (12.557, -12.174), "Dakar": (14.716, -17.467),
+}
+FICHES: list[dict] = json.loads((Path(__file__).parent / "fiches.json").read_text(encoding="utf-8"))
+_CACHE_METEO: dict[str, tuple[float, dict]] = {}
+
+
+@app.get("/api/regions")
+def regions() -> list[dict]:
+    return [{"nom": n, "lat": lat, "lon": lon} for n, (lat, lon) in REGIONS.items()]
+
+
+@app.get("/api/meteo/reelle")
+async def meteo_reelle(region: str = "Kaolack") -> dict:
+    """Prévisions réelles à 7 jours (Open-Meteo), mises en cache 30 minutes."""
+    if region not in REGIONS:
+        raise HTTPException(404, "Région inconnue.")
+    if (hit := _CACHE_METEO.get(region)) and time.time() - hit[0] < 1800:
+        return hit[1]
+    lat, lon = REGIONS[region]
+    params = {
+        "latitude": lat, "longitude": lon, "timezone": "Africa/Dakar", "forecast_days": 7,
+        "current": "temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code",
+        "daily": "temperature_2m_max,temperature_2m_min,precipitation_sum,"
+                 "precipitation_probability_max,et0_fao_evapotranspiration",
+    }
+    try:
+        async with httpx.AsyncClient(timeout=10) as client:
+            r = await client.get("https://api.open-meteo.com/v1/forecast", params=params)
+            r.raise_for_status()
+    except httpx.HTTPError as erreur:
+        raise HTTPException(503, "Service météo indisponible.") from erreur
+    resultat = {"region": region, "source": "Open-Meteo", **r.json()}
+    _CACHE_METEO[region] = (time.time(), resultat)
+    return resultat
+
+
+@app.get("/api/fiches")
+def fiches(q: str | None = None) -> list[dict]:
+    """Base de connaissances de l'assistant : 110 fiches (cultures, thèmes, application)."""
+    if not q:
+        return FICHES
+    q = q.lower()
+    return [f for f in FICHES if q in f["titre"].lower() or q in f["text"].lower()]
+
+
+@app.get("/api/fiches/{fiche_id}")
+def fiche(fiche_id: str) -> dict:
+    for f in FICHES:
+        if f["id"] == fiche_id:
+            return f
+    raise HTTPException(404, "Fiche introuvable.")
+
+
+@app.post("/api/contact", status_code=201)
+def contact(c: schemas.DemandeContact) -> dict:
+    return {"ok": True, "id": db.enregistrer_contact(c.nom, c.tel, c.type, c.msg)}
+
+
+@app.get("/api/contacts", dependencies=PROTEGEE)
+def contacts() -> list[dict]:
+    return db.lister_contacts()

@@ -38,6 +38,9 @@ export default function PageHeader({ exploitation, session }: Props) {
         <div className="page-subtitle">{sousTitre}</div>
       </div>
       <div className="header-actions">
+        <a className="btn btn-ghost" href="/" style={{ textDecoration: "none" }}>
+          ← Site AgriSmart
+        </a>
         <button className="btn btn-ghost">📥 Exporter</button>
         {session.connecte && <NouvelleParcelle />}
         {session.connexion_requise && <Connexion connecte={session.connecte} />}

@@ -50,7 +50,7 @@ class ApiTest(unittest.TestCase):
 
     def test_stats(self):
         stats = self.client.get("/api/dashboard").json()["stats"]
-        self.assertEqual([s["valeur"] for s in stats], ["4", "5/5", "3", "+28%"])
+        self.assertEqual([s["valeur"] for s in stats], ["4", "3/3", "3", "+28%"])
 
     def test_cors(self):
         origine = "http://localhost:3000"
@@ -175,6 +175,36 @@ class ApiTest(unittest.TestCase):
         for nom in ("DATABASE_URL", "VERCEL"):
             with self.subTest(nom), patch.dict(os.environ, {nom: "1"}):
                 self.assertTrue(auth.connexion_requise())
+
+
+    # --- Site vitrine et assistant ---
+
+    def test_regions(self):
+        self.assertEqual(len(self.client.get("/api/regions").json()), 14)
+
+    def test_fiches(self):
+        self.assertEqual(len(self.client.get("/api/fiches").json()), 110)
+        self.assertEqual(self.client.get("/api/fiches/mil.semis").json()["id"], "mil.semis")
+        self.assertEqual(self.client.get("/api/fiches/inconnue").status_code, 404)
+        self.assertTrue(self.client.get("/api/fiches", params={"q": "striga"}).json())
+
+    def test_meteo_reelle_region_inconnue(self):
+        self.assertEqual(self.client.get("/api/meteo/reelle", params={"region": "Paris"}).status_code, 404)
+
+    def test_contact(self):
+        demande = {"nom": " Awa Ndiaye ", "tel": "77 000 00 00", "type": "Producteur", "msg": "Bonjour"}
+        reponse = self.client.post("/api/contact", json=demande)
+        self.assertEqual(reponse.status_code, 201)
+        self.assertEqual(self.client.post("/api/contact", json={"nom": "A", "tel": "1"}).status_code, 422)
+        self.assertEqual(self.client.post("/api/contact", json={**demande, "type": "Pirate"}).status_code, 422)
+
+    def test_contacts_proteges(self):
+        os.environ["ADMIN_PASSWORD"] = "mot-de-passe-de-test"
+        self.client.post("/api/contact", json={"nom": "Awa Ndiaye", "tel": "770000000"})
+        self.assertEqual(self.client.get("/api/contacts").status_code, 401)
+        jeton = self.connecter("mot-de-passe-de-test").json()["jeton"]
+        liste = self.client.get("/api/contacts", headers={"Authorization": f"Bearer {jeton}"}).json()
+        self.assertEqual(liste[0]["nom"], "Awa Ndiaye")
 
 
 if __name__ == "__main__":

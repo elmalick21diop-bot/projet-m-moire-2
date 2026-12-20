@@ -1,0 +1,552 @@
+[
+ {
+  "id": "mil.resume",
+  "titre": "Mil (souna) — L'essentiel",
+  "text": "Céréale de base du Bassin arachidier et du Nord, très résistante à la sécheresse. Semis aux premières pluies utiles (au moins 20 mm), en général fin juin à juillet. Cycle de 75 à 95 jours selon la variété."
+ },
+ {
+  "id": "mil.semis",
+  "titre": "Mil (souna) — Semis et implantation",
+  "text": "Semez après une pluie utile d'au moins 20 mm, ou à sec juste avant les pluies dans le Nord. Écartement de 90 × 90 cm (ou 80 × 80 cm), 5 à 10 graines par poquet. Démariez 10 à 15 jours après la levée en gardant 3 plants par poquet. Premier sarclage dans les 15 jours après la levée, second 15 jours plus tard."
+ },
+ {
+  "id": "mil.engrais",
+  "titre": "Mil (souna) — Fertilisation",
+  "text": "Apportez du fumier ou du compost (2 à 5 t/ha) avant le semis si possible. NPK 15-15-15 : environ 150 kg/ha au semis ou au démariage. Urée : environ 50 kg/ha au démariage puis 50 kg/ha à la montaison, sur sol humide. Enfouissez l'engrais près des poquets, jamais au contact des graines."
+ },
+ {
+  "id": "mil.recolte",
+  "titre": "Mil (souna) — Récolte",
+  "text": "Récoltez quand les grains sont durs et que les épis sont secs, en général septembre à octobre. Séchez les épis au soleil avant le battage pour éviter les moisissures."
+ },
+ {
+  "id": "mil.maladies",
+  "titre": "Mil (souna) — Ravageurs et maladies",
+  "text": "Mildiou (plants jaunes et déformés) : semences traitées et arrachage des plants malades. Charbon et ergot : semences saines et rotation des cultures. Chenille mineuse de l'épi : surveillez à l'épiaison, la lutte biologique (Habrobracon) est diffusée par l'ISRA. Striga : rotation avec l'arachide ou le niébé et fumure organique."
+ },
+ {
+  "id": "mil.varietes",
+  "titre": "Mil (souna) — Variétés conseillées",
+  "text": "Souna 3 : environ 85 à 90 jours, la plus répandue. Thialack 2, ISMI 9507 et Gawane : variétés améliorées diffusées par l'ISRA. Utilisez des semences certifiées, renouvelées tous les 3 ans."
+ },
+ {
+  "id": "mil.rendement",
+  "titre": "Mil (souna) — Rendement",
+  "text": "En milieu paysan, souvent 0,6 à 1 t/ha. Avec semences certifiées, fumure et sarclages à temps, 1,5 à 2 t/ha sont atteignables."
+ },
+ {
+  "id": "mil.eau",
+  "titre": "Mil (souna) — Besoins en eau",
+  "text": "Besoin d'environ 350 à 500 mm de pluie bien répartie sur le cycle. Les phases les plus sensibles au manque d'eau sont la montaison et la floraison."
+ },
+ {
+  "id": "mil.stockage",
+  "titre": "Mil (souna) — Stockage",
+  "text": "Stockez les épis ou les grains bien secs dans un grenier aéré et surélevé. Protégez des rongeurs et des insectes, et ne stockez jamais un grain humide."
+ },
+ {
+  "id": "sorgho.resume",
+  "titre": "Sorgho — L'essentiel",
+  "text": "Céréale résistante à la sécheresse, adaptée au Centre, à l'Est et au Sud. Semis en juillet, cycle de 90 à 120 jours."
+ },
+ {
+  "id": "sorgho.semis",
+  "titre": "Sorgho — Semis et implantation",
+  "text": "Semez après une pluie utile d'au moins 20 mm, en juillet. Écartement de 80 × 40 cm, démariage à 2 plants par poquet. Sarclez 15 et 30 jours après la levée."
+ },
+ {
+  "id": "sorgho.engrais",
+  "titre": "Sorgho — Fertilisation",
+  "text": "Fumier ou compost : 2 à 5 t/ha avant le semis. NPK 15-15-15 : environ 150 kg/ha au semis. Urée : environ 100 kg/ha en deux apports (démariage et montaison)."
+ },
+ {
+  "id": "sorgho.recolte",
+  "titre": "Sorgho — Récolte",
+  "text": "Récoltez quand les grains sont durs, puis séchez les panicules au soleil."
+ },
+ {
+  "id": "sorgho.maladies",
+  "titre": "Sorgho — Ravageurs et maladies",
+  "text": "Chenille légionnaire : surveillez le cornet des jeunes plants. Moisissures des grains : choisissez des variétés à panicule lâche dans les zones humides. Oiseaux granivores : récoltez dès la maturité."
+ },
+ {
+  "id": "sorgho.varietes",
+  "titre": "Sorgho — Variétés conseillées",
+  "text": "CE 145-66 et CE 180-33 : variétés éprouvées. Darou, Faourou et Nguinthe : variétés plus récentes de l'ISRA."
+ },
+ {
+  "id": "sorgho.rendement",
+  "titre": "Sorgho — Rendement",
+  "text": "Souvent 0,8 à 1,2 t/ha en milieu paysan, jusqu'à 2 à 2,5 t/ha avec un bon itinéraire technique."
+ },
+ {
+  "id": "sorgho.eau",
+  "titre": "Sorgho — Besoins en eau",
+  "text": "Besoin d'environ 450 à 650 mm de pluie. Tolère mieux la sécheresse que le maïs."
+ },
+ {
+  "id": "sorgho.stockage",
+  "titre": "Sorgho — Stockage",
+  "text": "Grains bien secs, sacs propres, local aéré et surélevé."
+ },
+ {
+  "id": "mais.resume",
+  "titre": "Maïs — L'essentiel",
+  "text": "Céréale exigeante en eau et en engrais : zones Sud, Est ou cultures irriguées. Cycle de 85 à 110 jours selon la variété."
+ },
+ {
+  "id": "mais.semis",
+  "titre": "Maïs — Semis et implantation",
+  "text": "Semez dès l'installation des pluies (au moins 20 mm), en juin-juillet au Sud. Écartement de 80 × 40 cm avec 2 plants par poquet, ou 80 × 25 cm avec 1 plant. Sarclez et buttez vers 30 jours."
+ },
+ {
+  "id": "mais.engrais",
+  "titre": "Maïs — Fertilisation",
+  "text": "Le maïs est très exigeant : fumier ou compost 5 t/ha recommandés. NPK 15-15-15 : 200 à 300 kg/ha au semis. Urée : 150 à 200 kg/ha en deux apports (vers 30 jours et à la montaison)."
+ },
+ {
+  "id": "mais.recolte",
+  "titre": "Maïs — Récolte",
+  "text": "Récoltez quand les spathes sont sèches et que le grain est dur (point noir à la base du grain). Séchez les épis avant égrenage."
+ },
+ {
+  "id": "mais.maladies",
+  "titre": "Maïs — Ravageurs et maladies",
+  "text": "Chenille légionnaire d'automne : principal ravageur. Inspectez les cornets 2 fois par semaine dès la levée. Traitez tôt et localement, avec un produit homologué ou à base de Bt, sur conseil de la DPV. Striga : rotation avec une légumineuse et fumure organique."
+ },
+ {
+  "id": "mais.varietes",
+  "titre": "Maïs — Variétés conseillées",
+  "text": "Early Thaï : précoce (environ 80 à 85 jours). Obatanpa et Swan : cycle plus long, meilleur potentiel avec de l'eau."
+ },
+ {
+  "id": "mais.rendement",
+  "titre": "Maïs — Rendement",
+  "text": "1 à 2 t/ha en pluvial paysan, 4 à 6 t/ha avec irrigation et bonne fertilisation."
+ },
+ {
+  "id": "mais.eau",
+  "titre": "Maïs — Besoins en eau",
+  "text": "Besoin de 500 à 800 mm. Très sensible au manque d'eau à la floraison."
+ },
+ {
+  "id": "mais.stockage",
+  "titre": "Maïs — Stockage",
+  "text": "Grains secs (moins de 13 % d'humidité), sacs hermétiques contre les charançons."
+ },
+ {
+  "id": "arachide.resume",
+  "titre": "Arachide — L'essentiel",
+  "text": "Principale culture de rente du Bassin arachidier. Semis de fin juin à juillet, cycle de 90 à 120 jours selon la variété."
+ },
+ {
+  "id": "arachide.semis",
+  "titre": "Arachide — Semis et implantation",
+  "text": "Semez après une pluie utile d'au moins 20 mm, sur sol bien préparé. Écartement de 50 × 15 cm (ou 60 × 15 cm), 1 graine par poquet. Utilisez des semences décortiquées et traitées avec un fongicide-insecticide. Sarclez 15 et 30 jours après la levée, sans blesser les gynophores ensuite."
+ },
+ {
+  "id": "arachide.engrais",
+  "titre": "Arachide — Fertilisation",
+  "text": "Engrais arachide NPK 6-20-10 : environ 150 kg/ha au semis. L'arachide fixe l'azote de l'air : pas d'urée nécessaire. Sur sol acide, un apport de chaux ou de phosphate améliore le remplissage des gousses."
+ },
+ {
+  "id": "arachide.recolte",
+  "titre": "Arachide — Récolte",
+  "text": "Récoltez quand 70 à 80 % des gousses sont mûres (intérieur de la coque noirci, feuilles jaunissantes). Faites sécher en moyettes 2 à 3 semaines avant le battage."
+ },
+ {
+  "id": "arachide.maladies",
+  "titre": "Arachide — Ravageurs et maladies",
+  "text": "Cercosporiose (taches brunes sur les feuilles) : rotation et fongicide homologué si l'attaque est forte. Rosette (plants rabougris) : semis précoce et densité correcte. Termites et iules : semences traitées. Aflatoxines : récoltez à temps et séchez bien les gousses."
+ },
+ {
+  "id": "arachide.varietes",
+  "titre": "Arachide — Variétés conseillées",
+  "text": "55-437 et Fleur 11 : environ 90 jours, pour le Nord et le Centre-Nord. 73-33 : environ 105 à 110 jours, pour le Centre. GH 119-20 : environ 120 jours, pour le Sud."
+ },
+ {
+  "id": "arachide.rendement",
+  "titre": "Arachide — Rendement",
+  "text": "En moyenne 0,8 à 1,2 t/ha de gousses, jusqu'à 2 t/ha avec semences certifiées et bon entretien."
+ },
+ {
+  "id": "arachide.eau",
+  "titre": "Arachide — Besoins en eau",
+  "text": "Besoin de 400 à 600 mm. Phases sensibles : floraison et formation des gousses."
+ },
+ {
+  "id": "arachide.stockage",
+  "titre": "Arachide — Stockage",
+  "text": "Séchez jusqu'à moins de 10 % d'humidité pour limiter les aflatoxines. Stockez en coques dans des sacs propres, dans un magasin sec et aéré."
+ },
+ {
+  "id": "niebe.resume",
+  "titre": "Niébé — L'essentiel",
+  "text": "Légumineuse à cycle court qui enrichit le sol en azote. Idéal en rotation avec le mil ou le sorgho."
+ },
+ {
+  "id": "niebe.semis",
+  "titre": "Niébé — Semis et implantation",
+  "text": "Semez en juillet-août après une pluie utile. Écartement de 50 × 50 cm, 2 plants par poquet. Il peut être associé au mil (lignes alternées)."
+ },
+ {
+  "id": "niebe.engrais",
+  "titre": "Niébé — Fertilisation",
+  "text": "NPK 6-20-10 : environ 100 à 150 kg/ha au semis. Pas d'urée : le niébé fixe l'azote."
+ },
+ {
+  "id": "niebe.recolte",
+  "titre": "Niébé — Récolte",
+  "text": "Récoltez les gousses sèches au fur et à mesure (2 à 3 passages)."
+ },
+ {
+  "id": "niebe.maladies",
+  "titre": "Niébé — Ravageurs et maladies",
+  "text": "Thrips, pucerons et punaises : surveillez à la floraison, traitez avec un produit homologué si nécessaire. Striga gesnerioides : variétés tolérantes et rotation."
+ },
+ {
+  "id": "niebe.varietes",
+  "titre": "Niébé — Variétés conseillées",
+  "text": "Mélakh : très précoce (environ 60 jours). Yacine et Pakau : variétés diffusées par l'ISRA."
+ },
+ {
+  "id": "niebe.rendement",
+  "titre": "Niébé — Rendement",
+  "text": "0,4 à 0,8 t/ha de grains en milieu paysan, plus de 1 t/ha avec un bon entretien."
+ },
+ {
+  "id": "niebe.eau",
+  "titre": "Niébé — Besoins en eau",
+  "text": "Besoin de 300 à 450 mm : adapté aux zones sèches."
+ },
+ {
+  "id": "niebe.stockage",
+  "titre": "Niébé — Stockage",
+  "text": "Les bruches détruisent les grains stockés : utilisez des sacs hermétiques à triple fond (sacs PICS)."
+ },
+ {
+  "id": "riz.resume",
+  "titre": "Riz — L'essentiel",
+  "text": "Vallée du fleuve Sénégal (irrigué) et Casamance (pluvial et bas-fonds). Deux campagnes possibles dans la vallée : hivernage et contre-saison chaude."
+ },
+ {
+  "id": "riz.semis",
+  "titre": "Riz — Semis et implantation",
+  "text": "Irrigué : semis direct (environ 100 à 120 kg/ha de semences) ou repiquage de plants de 20 à 25 jours, à 20 × 20 cm. Contre-saison chaude : semis de février à mars ; hivernage : juillet à août. Pluvial (Casamance) : semis aux premières pluies."
+ },
+ {
+  "id": "riz.engrais",
+  "titre": "Riz — Fertilisation",
+  "text": "DAP (18-46-0) : 100 à 150 kg/ha au semis ou au repiquage. Urée : 250 à 300 kg/ha en 2 ou 3 apports (tallage, initiation paniculaire)."
+ },
+ {
+  "id": "riz.recolte",
+  "titre": "Riz — Récolte",
+  "text": "Récoltez quand 80 à 85 % des grains sont jaunes, avant l'égrenage spontané."
+ },
+ {
+  "id": "riz.maladies",
+  "titre": "Riz — Ravageurs et maladies",
+  "text": "Pyriculariose : variétés résistantes et urée fractionnée. Oiseaux (mange-mil) : gardiennage à la maturité. Mauvaises herbes : désherbage précoce indispensable."
+ },
+ {
+  "id": "riz.varietes",
+  "titre": "Riz — Variétés conseillées",
+  "text": "Sahel 108 : cycle court (environ 110 jours), très répandue dans la vallée. Sahel 201 et 202 : cycle plus long. NERICA : riz pluvial."
+ },
+ {
+  "id": "riz.rendement",
+  "titre": "Riz — Rendement",
+  "text": "5 à 7 t/ha en irrigué bien conduit, 1 à 2 t/ha en pluvial."
+ },
+ {
+  "id": "riz.eau",
+  "titre": "Riz — Besoins en eau",
+  "text": "Irrigué : maintenez une lame d'eau de 5 à 10 cm, et drainez 2 semaines avant la récolte."
+ },
+ {
+  "id": "riz.stockage",
+  "titre": "Riz — Stockage",
+  "text": "Séchez le paddy jusqu'à environ 14 % d'humidité avant stockage ou décorticage."
+ },
+ {
+  "id": "tomate.resume",
+  "titre": "Tomate — L'essentiel",
+  "text": "Culture maraîchère des Niayes et de la vallée, surtout en saison sèche fraîche (octobre à mars)."
+ },
+ {
+  "id": "tomate.semis",
+  "titre": "Tomate — Semis et implantation",
+  "text": "Pépinière de septembre à décembre, repiquage 25 à 30 jours après semis. Écartement d'environ 1 m entre lignes et 50 cm entre plants."
+ },
+ {
+  "id": "tomate.engrais",
+  "titre": "Tomate — Fertilisation",
+  "text": "Fumier bien décomposé : 20 à 30 t/ha. NPK 10-10-20 : 300 à 400 kg/ha fractionné, potassium important pour les fruits."
+ },
+ {
+  "id": "tomate.recolte",
+  "titre": "Tomate — Récolte",
+  "text": "Récoltez au stade tournant (fruits qui rougissent) pour le transport."
+ },
+ {
+  "id": "tomate.maladies",
+  "titre": "Tomate — Ravageurs et maladies",
+  "text": "Tuta absoluta (galeries dans les feuilles) : pièges à phéromones et produits homologués. Mouche blanche (virus des feuilles en cuillère) : filets en pépinière, variétés tolérantes. Nématodes : rotation avec des céréales. Au-dessus de 35 °C, les fleurs coulent : évitez la saison chaude."
+ },
+ {
+  "id": "tomate.varietes",
+  "titre": "Tomate — Variétés conseillées",
+  "text": "Mongal F1, Xina et Roma : variétés courantes."
+ },
+ {
+  "id": "tomate.rendement",
+  "titre": "Tomate — Rendement",
+  "text": "20 à 40 t/ha selon la saison et la maîtrise des ravageurs."
+ },
+ {
+  "id": "tomate.eau",
+  "titre": "Tomate — Besoins en eau",
+  "text": "Arrosage régulier, idéalement en goutte-à-goutte, tôt le matin."
+ },
+ {
+  "id": "tomate.stockage",
+  "titre": "Tomate — Stockage",
+  "text": "Fruit fragile : vendez rapidement, stockez à l'ombre et au frais."
+ },
+ {
+  "id": "oignon.resume",
+  "titre": "Oignon — L'essentiel",
+  "text": "Culture phare des Niayes et de la vallée, de saison sèche fraîche."
+ },
+ {
+  "id": "oignon.semis",
+  "titre": "Oignon — Semis et implantation",
+  "text": "Pépinière en octobre-novembre, repiquage après environ 45 jours. Écartement de 15 × 10 cm."
+ },
+ {
+  "id": "oignon.engrais",
+  "titre": "Oignon — Fertilisation",
+  "text": "Fumier : 20 à 30 t/ha. NPK 10-10-20 : environ 300 kg/ha, plus 100 kg/ha d'urée fractionnée."
+ },
+ {
+  "id": "oignon.recolte",
+  "titre": "Oignon — Récolte",
+  "text": "Arrêtez l'irrigation 2 à 3 semaines avant la récolte. Récoltez quand 70 % des feuilles sont couchées, puis séchez les bulbes à l'ombre."
+ },
+ {
+  "id": "oignon.maladies",
+  "titre": "Oignon — Ravageurs et maladies",
+  "text": "Thrips : surveillez la face interne des feuilles. Pourriture des bulbes : évitez l'excès d'eau et d'azote en fin de cycle."
+ },
+ {
+  "id": "oignon.varietes",
+  "titre": "Oignon — Variétés conseillées",
+  "text": "Violet de Galmi : bonne conservation. Orient F1 et autres hybrides : rendements plus élevés."
+ },
+ {
+  "id": "oignon.rendement",
+  "titre": "Oignon — Rendement",
+  "text": "20 à 30 t/ha en bonnes conditions."
+ },
+ {
+  "id": "oignon.eau",
+  "titre": "Oignon — Besoins en eau",
+  "text": "Arrosages réguliers et légers, réduits en fin de cycle."
+ },
+ {
+  "id": "oignon.stockage",
+  "titre": "Oignon — Stockage",
+  "text": "Bulbes bien secs, en couche mince dans un local aéré et ombragé."
+ },
+ {
+  "id": "manioc.resume",
+  "titre": "Manioc — L'essentiel",
+  "text": "Culture à cycle long (8 à 18 mois), surtout dans le Centre et les Niayes."
+ },
+ {
+  "id": "manioc.semis",
+  "titre": "Manioc — Semis et implantation",
+  "text": "Plantez des boutures saines de 20 à 25 cm en début de saison des pluies. Écartement de 1 × 1 m."
+ },
+ {
+  "id": "manioc.engrais",
+  "titre": "Manioc — Fertilisation",
+  "text": "Fumier ou compost, plus un NPK riche en potassium."
+ },
+ {
+  "id": "manioc.recolte",
+  "titre": "Manioc — Récolte",
+  "text": "Récoltez de 8 à 18 mois selon la variété et l'usage."
+ },
+ {
+  "id": "manioc.maladies",
+  "titre": "Manioc — Ravageurs et maladies",
+  "text": "Mosaïque (feuilles déformées) : n'utilisez que des boutures issues de plants sains. Cochenille : boutures saines et destruction des plants très atteints."
+ },
+ {
+  "id": "manioc.varietes",
+  "titre": "Manioc — Variétés conseillées",
+  "text": "Demandez des boutures saines à l'ISRA ou à un multiplicateur agréé."
+ },
+ {
+  "id": "manioc.rendement",
+  "titre": "Manioc — Rendement",
+  "text": "10 à 20 t/ha de racines fraîches."
+ },
+ {
+  "id": "manioc.eau",
+  "titre": "Manioc — Besoins en eau",
+  "text": "Tolère bien la sécheresse une fois installé."
+ },
+ {
+  "id": "manioc.stockage",
+  "titre": "Manioc — Stockage",
+  "text": "Racine périssable : transformez-la (gari, farine) ou vendez-la sous 2 à 3 jours."
+ },
+ {
+  "id": "pasteque.resume",
+  "titre": "Pastèque — L'essentiel",
+  "text": "Culture de rente rapide (70 à 90 jours), en hivernage ou en contre-saison avec irrigation."
+ },
+ {
+  "id": "pasteque.semis",
+  "titre": "Pastèque — Semis et implantation",
+  "text": "Semis direct de 2 à 3 graines par poquet, écartement de 2 × 1 m."
+ },
+ {
+  "id": "pasteque.engrais",
+  "titre": "Pastèque — Fertilisation",
+  "text": "Fumier : 10 à 20 t/ha, puis NPK 10-10-20 : environ 300 kg/ha."
+ },
+ {
+  "id": "pasteque.recolte",
+  "titre": "Pastèque — Récolte",
+  "text": "Récoltez quand la vrille près du fruit est sèche et que le dessous du fruit jaunit."
+ },
+ {
+  "id": "pasteque.maladies",
+  "titre": "Pastèque — Ravageurs et maladies",
+  "text": "Mouche des fruits : pièges et ramassage des fruits piqués. Oïdium : fongicide homologué si l'attaque est forte."
+ },
+ {
+  "id": "pasteque.varietes",
+  "titre": "Pastèque — Variétés conseillées",
+  "text": "Charleston Grey, Sugar Baby, Kaolack : variétés courantes."
+ },
+ {
+  "id": "pasteque.rendement",
+  "titre": "Pastèque — Rendement",
+  "text": "15 à 30 t/ha."
+ },
+ {
+  "id": "pasteque.eau",
+  "titre": "Pastèque — Besoins en eau",
+  "text": "Arrosages réguliers jusqu'à la formation des fruits, puis réduits."
+ },
+ {
+  "id": "pasteque.stockage",
+  "titre": "Pastèque — Stockage",
+  "text": "Se conserve 2 à 3 semaines à l'ombre."
+ },
+ {
+  "id": "t.striga",
+  "titre": "Lutte contre le Striga",
+  "text": "Le Striga est une plante parasite à fleurs violettes qui épuise le mil, le sorgho et le maïs. Arrachez-le avant la floraison, car un seul pied produit des dizaines de milliers de graines. Faites une rotation avec l'arachide ou le niébé, qui provoquent la germination du Striga sans le nourrir. Apportez de la fumure organique : le Striga recule sur les sols plus fertiles. Utilisez des variétés tolérantes quand elles existent pour votre zone."
+ },
+ {
+  "id": "t.chenille",
+  "titre": "Chenille légionnaire d'automne",
+  "text": "Ravageur principal du maïs, et aussi du sorgho et du mil. Signes : trous dans les feuilles, sciure dans le cornet des jeunes plants. Inspectez 2 fois par semaine dès la levée. Traitez tôt, localement dans le cornet, avec un produit homologué ou à base de Bt. Signalez les fortes attaques à la Direction de la protection des végétaux (DPV)."
+ },
+ {
+  "id": "t.criquets",
+  "titre": "Criquets et sauteriaux",
+  "text": "Les sauteriaux attaquent les jeunes semis en début d'hivernage. Labour ou grattage du sol en saison sèche pour détruire les œufs. Signalez immédiatement les essaims à la DPV : la lutte contre le criquet pèlerin est collective. Ne traitez pas seul de grandes surfaces sans encadrement."
+ },
+ {
+  "id": "t.mildiou",
+  "titre": "Mildiou et maladies fongiques",
+  "text": "Les champignons se développent quand l'humidité de l'air reste élevée plusieurs jours (souvent au-dessus de 85 %) avec 20 à 30 °C. Utilisez des semences traitées et des variétés résistantes. Arrachez et brûlez les plants très atteints. Évitez l'excès d'eau et d'azote, et espacez correctement les plants pour l'aération. Si un traitement est nécessaire, choisissez un fongicide homologué par le Comité sahélien des pesticides et respectez la dose."
+ },
+ {
+  "id": "t.compost",
+  "titre": "Fabriquer du compost",
+  "text": "Mélangez résidus de culture, fumier et cendres en couches dans une fosse ou un tas. Arrosez pour garder le tas humide, et retournez-le toutes les 2 à 3 semaines. Le compost est prêt en 2 à 3 mois : sombre, friable, sans odeur. Apportez 2 à 5 t/ha avant le semis : il retient l'eau et améliore l'effet des engrais."
+ },
+ {
+  "id": "t.rotation",
+  "titre": "Rotation des cultures",
+  "text": "Alternez une céréale (mil, sorgho, maïs) avec une légumineuse (arachide, niébé). La légumineuse enrichit le sol en azote et réduit le Striga. Évitez de cultiver la même plante plusieurs années de suite sur la même parcelle. Une jachère ou une culture fourragère aide à restaurer les sols épuisés."
+ },
+ {
+  "id": "t.zai",
+  "titre": "Récupérer les sols dégradés (zaï, demi-lunes)",
+  "text": "Zaï : petits trous de 20 à 30 cm remplis de fumier, où l'on sème. Ils concentrent l'eau et la fumure. Demi-lunes : creusées face à la pente, elles retiennent l'eau de ruissellement. Cordons pierreux et haies vives freinent l'érosion. Ces techniques conviennent aux sols durs et encroûtés du Nord et de l'Est."
+ },
+ {
+  "id": "t.salinite",
+  "titre": "Sols salés (tannes)",
+  "text": "Les sols salés sont fréquents dans les bas-fonds du Sine-Saloum et de Casamance. Des digues anti-sel empêchent la remontée de l'eau salée. Les variétés de riz tolérantes au sel et le lessivage par l'eau douce aident à récupérer les terres. Évitez d'irriguer avec une eau salée."
+ },
+ {
+  "id": "t.ph",
+  "titre": "Correction du pH (sols acides)",
+  "text": "Le pH idéal pour la plupart des cultures est compris entre 6 et 7. Sur sol acide (pH inférieur à 5,5), les engrais sont moins efficaces. Apportez de la chaux agricole (souvent 150 à 500 kg/ha selon l'acidité), 3 à 4 semaines avant le semis. Le compost et le fumier limitent aussi l'acidification. Une analyse de sol en laboratoire permet de fixer la dose exacte."
+ },
+ {
+  "id": "t.irrigation",
+  "titre": "Bien irriguer",
+  "text": "Arrosez tôt le matin ou en fin de journée pour limiter l'évaporation. Le goutte-à-goutte économise beaucoup d'eau par rapport à l'arrosage à la raie. Le paillage (résidus, paille) garde le sol humide plus longtemps. En saison sèche, une culture consomme souvent 5 à 7 mm d'eau par jour au Sénégal. Arrosez moins souvent mais en profondeur, pour que les racines descendent."
+ },
+ {
+  "id": "t.inondation",
+  "titre": "Fortes pluies et inondations",
+  "text": "Creusez des rigoles de drainage avant les grosses pluies. Récoltez en urgence les cultures déjà mûres. Après une inondation, surveillez les maladies fongiques sur les feuilles. Évitez de semer dans les bas-fonds inondables en début de saison."
+ },
+ {
+  "id": "t.engrais",
+  "titre": "Bien utiliser les engrais",
+  "text": "NPK au semis ou au démariage, urée en couverture pendant la croissance. Appliquez l'engrais sur sol humide, enfoui près des plants, jamais sur les feuilles. Ne surdosez pas l'urée : elle brûle les racines et se perd par lessivage. Les légumineuses (arachide, niébé) n'ont pas besoin d'urée. Associez toujours engrais minéraux et fumure organique."
+ },
+ {
+  "id": "t.stockage",
+  "titre": "Bien stocker les récoltes",
+  "text": "Séchez bien les grains avant stockage : un grain humide moisit. Les sacs hermétiques à triple fond (sacs PICS) protègent le niébé et les céréales des insectes sans produit chimique. Nettoyez le magasin, posez les sacs sur des palettes, loin des murs. Contrôlez le stock tous les mois."
+ },
+ {
+  "id": "t.rendement",
+  "titre": "Améliorer le rendement",
+  "text": "Semences certifiées, renouvelées tous les 3 ans. Semis au bon moment, après une pluie utile d'au moins 20 mm. Fumure organique et minérale adaptée à la culture. Sarclages à temps : les mauvaises herbes peuvent faire perdre une grande partie de la récolte. Rotation céréale-légumineuse et protection contre les ravageurs."
+ },
+ {
+  "id": "t.agroforesterie",
+  "titre": "Arbres dans les champs",
+  "text": "Le kad (Faidherbia albida) perd ses feuilles en hivernage et enrichit le sol sous sa couronne. Les haies vives et brise-vent protègent les cultures du vent et de l'érosion. La régénération naturelle assistée consiste à protéger les jeunes pousses d'arbres dans les champs."
+ },
+ {
+  "id": "t.calendrier",
+  "titre": "Calendrier agricole au Sénégal",
+  "text": "Hivernage (saison des pluies) : de juin au Sud jusqu'à juillet au Nord, et jusqu'à octobre. Cultures : mil, sorgho, maïs, arachide, niébé, riz pluvial. Contre-saison froide (novembre à février) : maraîchage, comme oignon, tomate et chou, dans les Niayes et la vallée. Contre-saison chaude (mars à juin) : riz irrigué dans la vallée, maraîchage avec beaucoup d'eau. Semez les cultures pluviales après une pluie utile d'au moins 20 mm."
+ },
+ {
+  "id": "t.faux_depart",
+  "titre": "Éviter les faux départs de semis",
+  "text": "Un faux départ, c'est une période sèche de 10 jours ou plus juste après le semis : les plantules meurent. Attendez une pluie utile d'au moins 20 mm, idéalement en 1 à 3 jours. Dans le Nord et le Centre, évitez de tout semer après la toute première pluie. L'agent Culture d'AgriSmart surveille ce risque à partir des prévisions."
+ },
+ {
+  "id": "f.tarifs",
+  "titre": "Offres AgriSmart IA",
+  "text": "Gratuit : 0 FCFA par mois, 1 parcelle et la météo de base. Pro : 15 000 FCFA par mois, jusqu'à 10 parcelles, les trois agents et les alertes SMS et e-mail. Premium : 35 000 FCFA par mois, parcelles illimitées, assistant vocal illimité et alertes WhatsApp. Paiement par Orange Money, Wave, MTN MoMo ou carte bancaire."
+ },
+ {
+  "id": "f.parcelle",
+  "titre": "Ajouter une parcelle",
+  "text": "Ouvrez « Mes parcelles » ou « Gestion parcelles » dans le menu. Cliquez sur « Nouvelle parcelle » et indiquez le nom, la culture, la surface et la région. Les agents analysent ensuite la météo et le sol de cette zone."
+ },
+ {
+  "id": "f.agents",
+  "titre": "Comment fonctionne AgriSmart IA",
+  "text": "AgriSmart IA s'appuie sur trois agents : Météo-Climat (pluie, chaleur), Culture (moment de semis, faux départs) et Risques (conditions favorables aux maladies). Un module Sol estime le pH et la texture à partir de SoilGrids. Je réponds avec les prévisions Open-Meteo et des fiches techniques ISRA et ANCAR, en indiquant toujours la source. Pour une décision importante, confirmez avec un conseiller agricole."
+ }
+]

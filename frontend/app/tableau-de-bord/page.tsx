@@ -26,7 +26,7 @@ export default async function Page() {
       <div className="api-error" role="alert">
         <h1>Service indisponible</h1>
         <p>Impossible de charger les données. Vérifiez que l&apos;API est démarrée.</p>
-        <a className="btn btn-primary" href="/">
+        <a className="btn btn-primary" href="/tableau-de-bord">
           Réessayer
         </a>
       </div>
@@ -42,7 +42,7 @@ export default async function Page() {
     <>
       <Navigation
         utilisateur={d.utilisateur}
-        nbAgents={d.agents.length}
+        nbAgents={d.agents.filter((a) => a.id !== "sol").length}
         nbAlertes={nbAlertes}
       />
       <main className="main">
