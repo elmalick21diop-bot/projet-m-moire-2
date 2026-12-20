@@ -1,6 +1,7 @@
 """Stockage des parcelles : Postgres si DATABASE_URL est définie, sinon SQLite."""
 
 import os
+import tempfile
 from datetime import date, datetime, timezone
 from functools import lru_cache
 from pathlib import Path
@@ -67,6 +68,15 @@ COLONNES = (
 )
 
 
+def est_heberge() -> bool:
+    return any(os.getenv(nom) for nom in ("VERCEL", "FASTAPICLOUD_DEPLOYMENT_ID"))
+
+
+def est_durable() -> bool:
+    """Faux si les modifications seraient perdues : SQLite chez un hébergeur."""
+    return bool(os.getenv("DATABASE_URL")) or not est_heberge()
+
+
 class NomDejaUtilise(Exception):
     pass
 
@@ -89,8 +99,9 @@ def _creer_moteur(url: str) -> Engine:
 def moteur() -> Engine:
     if url := os.getenv("DATABASE_URL"):
         return _creer_moteur(url)
-    if os.getenv("VERCEL"):
-        raise RuntimeError("DATABASE_URL est obligatoire sur Vercel : SQLite n'y est pas conservé.")
+    if est_heberge():
+        # Démonstration en lecture seule : auth.py refuse la connexion sans DATABASE_URL.
+        return _creer_moteur(f"sqlite:///{Path(tempfile.gettempdir(), 'agrismart.db').as_posix()}")
     return _creer_moteur(f"sqlite:///{os.getenv('AGRISMART_DB', CHEMIN_PAR_DEFAUT)}")
 
 

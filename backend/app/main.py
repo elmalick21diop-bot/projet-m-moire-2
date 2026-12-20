@@ -202,6 +202,8 @@ def fiche(fiche_id: str) -> dict:
 
 @app.post("/api/contact", status_code=201)
 def contact(c: schemas.DemandeContact) -> dict:
+    if not db.est_durable():
+        raise HTTPException(503, "Demandes indisponibles : aucune base de données configurée.")
     return {"ok": True, "id": db.enregistrer_contact(c.nom, c.tel, c.type, c.msg)}
 
 

@@ -85,15 +85,25 @@ Tout le monde peut consulter le tableau de bord. Les modifications demandent le 
 défini dans `ADMIN_PASSWORD` (12 caractères au moins). En local, sans cette variable ni
 `DATABASE_URL`, elles sont libres.
 
-## Mise en ligne sur Vercel
+## Mise en ligne
 
-`vercel.json` déclare deux services : `frontend`, public, et `backend`, joignable seulement
-par le frontend. Le projet Vercel a besoin de deux variables :
+**Backend, sur FastAPI Cloud**, depuis le dossier `backend` :
 
-- `DATABASE_URL` : créée automatiquement en ajoutant une base Postgres (Storage → Neon) ;
-- `ADMIN_PASSWORD` : à saisir dans Settings → Environment Variables, type « Sensitive ».
+```powershell
+.venv\Scripts\fastapi login
+.venv\Scripts\fastapi deploy
+```
 
+Puis, dans le tableau de bord de FastAPI Cloud, ajouter :
+
+- `DATABASE_URL` : base Postgres, créée par l'intégration Neon ;
+- `ADMIN_PASSWORD` : mot de passe de modification, marqué « Secret ».
+
+Sans `DATABASE_URL`, l'API en ligne est en lecture seule, avec les données de démonstration.
 Les tables et les quatre parcelles de démonstration sont créées au premier démarrage.
+
+**Frontend, sur Vercel** : définir `API_URL` avec l'adresse du backend
+(`https://….fastapicloud.dev`), puis redéployer.
 
 ## État actuel
 

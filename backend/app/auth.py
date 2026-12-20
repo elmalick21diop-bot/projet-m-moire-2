@@ -13,16 +13,20 @@ from typing import Annotated
 
 from fastapi import Header, HTTPException
 
+from . import db
+
 DUREE_SESSION = 7 * 24 * 3600  # même durée que le cookie du frontend
 LONGUEUR_MINIMALE = 12
 
 
 def connexion_requise() -> bool:
-    return any(os.getenv(nom) for nom in ("ADMIN_PASSWORD", "DATABASE_URL", "VERCEL"))
+    return db.est_heberge() or any(os.getenv(nom) for nom in ("ADMIN_PASSWORD", "DATABASE_URL"))
 
 
 def _mot_de_passe() -> str | None:
-    """Le mot de passe configuré, ou None s'il est absent ou trop court."""
+    """Le mot de passe configuré, ou None s'il est inutilisable ou la base non durable."""
+    if not db.est_durable():
+        return None
     valeur = os.getenv("ADMIN_PASSWORD", "")
     return valeur if len(valeur) >= LONGUEUR_MINIMALE else None
 

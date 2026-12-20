@@ -587,7 +587,8 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Vous êtes<select id="lp-type" style="padding: 14px; border: 1px solid #D6CCB8; border-radius: 12px; background: #FBF9F4"><option>Producteur</option><option>Coopérative</option><option>ONG ou projet</option><option>Autre</option></select></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Message<textarea id="lp-msg" rows="4" style="padding: 14px; border: 1px solid #D6CCB8; border-radius: 12px; background: #FBF9F4"></textarea></label>
 <button type="submit" style="background: #14532D; color: #FFFFFF; border: 0; padding: 16px; border-radius: 999px; font-weight: 600; font-size: 16px; cursor: pointer">Être rappelé</button>
-<p id="lp-ok" style="margin: 0; display: none; font-size: 15px; color: #14532D; font-weight: 600">Merci, votre demande est enregistrée. Elle apparaît dans Utilisateurs pour l'administrateur.</p>
+<p id="lp-ok" style="margin: 0; display: none; font-size: 15px; color: #14532D; font-weight: 600">Merci, votre demande est enregistrée.</p>
+<p id="lp-ko" role="alert" style="margin: 0; display: none; font-size: 15px; color: #B42318; font-weight: 600">Votre demande n'a pas pu être enregistrée. Réessayez plus tard.</p>
 </form>
 </div>
 </section>
@@ -2763,12 +2764,14 @@ function openApp(plan){
   window.scrollTo(0,0);
 }
 function showSite(){const l=document.getElementById('page-landing');l.classList.remove('hide');l.scrollTop=0;}
-function lpSubmit(e){
-  e.preventDefault();
+async function lpSubmit(e){
+  e.preventDefault();const f=e.target;
   const d={nom:document.getElementById('lp-nom').value.trim(),tel:document.getElementById('lp-tel').value.trim(),type:document.getElementById('lp-type').value,msg:document.getElementById('lp-msg').value.trim(),date:new Date().toISOString()};
   try{const k='agri_db_prospects';const l=JSON.parse(localStorage.getItem(k)||'[]');l.push(d);localStorage.setItem(k,JSON.stringify(l));}catch(err){}
-  if(location.protocol.startsWith('http'))fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nom:d.nom,tel:d.tel,type:d.type,msg:d.msg})}).catch(()=>{});
-  e.target.reset();document.getElementById('lp-ok').style.display='block';
+  let ok=false;
+  try{ok=(await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nom:d.nom,tel:d.tel,type:d.type,msg:d.msg})})).ok;}catch(err){}
+  if(ok)f.reset();
+  document.getElementById('lp-ok').style.display=ok?'block':'none';document.getElementById('lp-ko').style.display=ok?'none':'block';
 }
 function renderProspects(){
   const box=document.getElementById('prospects-box');if(!box)return;

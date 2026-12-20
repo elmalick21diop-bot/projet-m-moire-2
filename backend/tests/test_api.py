@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
-from app import auth
+from app import auth, db
 from app.main import app
 
 NOUVELLE = {"nom": " Parcelle E ", "culture": "Niébé", "carte_x": 25, "carte_y": 75}
@@ -30,7 +30,7 @@ class ApiTest(unittest.TestCase):
         dossier = tempfile.TemporaryDirectory()
         self.addCleanup(dossier.cleanup)
         self.enterContext(patch.dict(os.environ))
-        for nom in ("ADMIN_PASSWORD", "DATABASE_URL", "VERCEL"):
+        for nom in ("ADMIN_PASSWORD", "DATABASE_URL", "VERCEL", "FASTAPICLOUD_DEPLOYMENT_ID"):
             os.environ.pop(nom, None)
         os.environ["AGRISMART_DB"] = str(Path(dossier.name) / "test.db")
         self.client = self.enterContext(TestClient(app))
@@ -172,9 +172,22 @@ class ApiTest(unittest.TestCase):
                 self.assertEqual(self.modifications(), [401] * 3)
                 self.assertEqual(self.connecter(mot_de_passe).status_code, 503)
         os.environ["ADMIN_PASSWORD"] = ""
-        for nom in ("DATABASE_URL", "VERCEL"):
+        for nom in ("DATABASE_URL", "VERCEL", "FASTAPICLOUD_DEPLOYMENT_ID"):
             with self.subTest(nom), patch.dict(os.environ, {nom: "1"}):
                 self.assertTrue(auth.connexion_requise())
+
+    def test_heberge_sans_base_est_en_lecture_seule(self):
+        os.environ["FASTAPICLOUD_DEPLOYMENT_ID"] = "test"
+        os.environ["ADMIN_PASSWORD"] = "mot-de-passe-de-test"
+        with tempfile.TemporaryDirectory() as dossier, patch.object(
+            db.tempfile, "gettempdir", return_value=dossier
+        ), TestClient(app) as client:
+            self.assertEqual(len(client.get("/api/dashboard").json()["parcelles"]), 4)
+            self.assertEqual(self.connecter("mot-de-passe-de-test").status_code, 503)
+            self.assertEqual(self.modifications(), [401] * 3)
+            # Une demande qui serait perdue est refusée, jamais confirmée.
+            demande = {"nom": "Awa Ndiaye", "tel": "770000000"}
+            self.assertEqual(client.post("/api/contact", json=demande).status_code, 503)
 
 
     # --- Site vitrine et assistant ---
