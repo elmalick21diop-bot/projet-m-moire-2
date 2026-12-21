@@ -440,7 +440,7 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
 <a href="#cooperatives" style="text-decoration: none">Coopératives</a>
 <a href="/tableau-de-bord" style="text-decoration: none">Tableau de bord</a>
 <a href="#" onclick="openApp();return false;" style="text-decoration: none; border: 1.5px solid #14532D; padding: 11px 18px; border-radius: 999px">Se connecter</a>
-<a href="#" onclick="openApp('gratuit');return false;" style="text-decoration: none; background: #14532D; color: #FFFFFF; padding: 12px 20px; border-radius: 999px">Essayer gratuitement</a>
+<a href="#" onclick="openTrial();return false;" style="text-decoration: none; background: #14532D; color: #FFFFFF; padding: 12px 20px; border-radius: 999px">Essayer gratuitement</a>
 </div>
 </nav>
 </header>
@@ -543,7 +543,7 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
 <h3 style="margin: 0; font-size: 22px; color: #14532D">Gratuit</h3>
 <p style="margin: 0"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700">0</span> <span style="color: #57534E">FCFA / mois</span></p>
 <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5; color: #44403C"><li>1 parcelle</li><li>Agent Météo-Climat de base</li><li>Assistant par écrit</li></ul>
-<a href="#" onclick="openApp('gratuit');return false;" style="margin-top: auto; text-decoration: none; text-align: center; border: 1.5px solid #14532D; color: #14532D; padding: 14px; border-radius: 999px; font-weight: 600">Commencer</a>
+<a href="#" onclick="openTrial();return false;" style="margin-top: auto; text-decoration: none; text-align: center; border: 1.5px solid #14532D; color: #14532D; padding: 14px; border-radius: 999px; font-weight: 600">Commencer</a>
 </div>
 <div style="border: 2px solid #14532D; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 18px; background: #FFFFFF">
 <div style="display: flex; justify-content: space-between; align-items: center"><h3 style="margin: 0; font-size: 22px; color: #14532D">Pro</h3><span style="font-size: 13px; font-weight: 600; background: #F2C46D; color: #1C1917; padding: 6px 12px; border-radius: 999px">Le plus choisi</span></div>
@@ -1239,7 +1239,8 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
 ══════════════════════════════════════ */
 const ACCOUNTS={
   admin:{pass:'agri2025',role:'admin',name:'El Hadji Malick Diop',initials:'MD'},
-  malick:{pass:'user2025',role:'user',name:'El Hadji Malick Diop',initials:'MD'}
+  malick:{pass:'user2025',role:'user',name:'El Hadji Malick Diop',initials:'MD'},
+  visiteur:{pass:null,role:'user',name:'Visiteur (essai)',initials:'VI'}
 };
 let currentRole='admin';
 
@@ -2510,7 +2511,8 @@ const USERS_DEF=[
 const initials=n=>{const w=String(n||'').split(/\s+/).filter(Boolean);return (w.length>1?w[w.length-2][0]+w[w.length-1][0]:(w[0]||'??').slice(0,2)).toUpperCase();};
 function syncAccounts(){
   const us=DB.get('users',USERS_DEF);
-  Object.keys(ACCOUNTS).forEach(k=>{if(k!=='malick')delete ACCOUNTS[k];});
+  Object.keys(ACCOUNTS).forEach(k=>{if(k!=='malick'&&k!=='visiteur')delete ACCOUNTS[k];});
+  ACCOUNTS.visiteur={pass:null,role:'user',name:'Visiteur (essai)',initials:'VI'};
   const ov=DB.get('acc_override',{});if(ov.malick)Object.assign(ACCOUNTS.malick,ov.malick);
   us.filter(u=>u.statut==='Actif').forEach(u=>{ACCOUNTS[u.login]={pass:u.pass,role:u.role==='Admin'?'admin':'user',name:u.nom,initials:initials(u.nom)};});
   if(!Object.values(ACCOUNTS).some(a=>a.role==='admin'))ACCOUNTS.admin={pass:'agri2025',role:'admin',name:'Administrateur',initials:'AD'};
@@ -2762,6 +2764,19 @@ function openApp(plan){
   if(plan){try{localStorage.setItem('agri_plan_souhaite',plan);}catch(e){}
     if(typeof toast==='function')toast(plan==='gratuit'?'Bienvenue ! Connectez-vous pour commencer.':'Offre '+plan.charAt(0).toUpperCase()+plan.slice(1)+' sélectionnée : connectez-vous pour souscrire.');}
   window.scrollTo(0,0);
+}
+/* Essai gratuit : ouvre directement l'espace agriculteur, sans identifiant.
+   Une session déjà ouverte (admin ou agriculteur) est conservée. */
+function openTrial(){
+  let s=null;try{s=JSON.parse(localStorage.getItem('agri_session')||'null');}catch(e){}
+  const active=s&&ACCOUNTS[s.user]&&Date.now()-s.time<30*24*3600*1000;
+  if(!active){
+    const acc=ACCOUNTS.visiteur;
+    localStorage.setItem('agri_session',JSON.stringify({user:'visiteur',role:acc.role,name:acc.name,initials:acc.initials,time:Date.now()}));
+    launchApp(acc);
+  }
+  document.getElementById('page-landing').classList.add('hide');window.scrollTo(0,0);
+  if(typeof toast==='function')toast(active?'Vous êtes déjà connecté.':'Mode essai : découvrez l\'espace agriculteur. Vos données restent sur cet appareil.');
 }
 function showSite(){const l=document.getElementById('page-landing');l.classList.remove('hide');l.scrollTop=0;}
 async function lpSubmit(e){
