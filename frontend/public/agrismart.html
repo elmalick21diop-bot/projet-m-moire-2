@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#071a10">
 <meta name="description" content="AgriSmart IA — Agriculture Intelligente Sénégal">
 <title>AgriSmart IA – Conseil agricole intelligent</title>
-<meta name="claude:search" content="Site vitrine et application web d'une plateforme de conseil agricole par intelligence artificielle. La page d'accueil présente les agents, les sources de données, les tarifs et un formulaire de contact, puis ouvre un tableau de bord avec parcelles, alertes, météo et assistant. Thème vert sombre pour l'application, fond sable pour le site. Comparable à un SaaS agritech.">
+<meta name="claude:search" content="Site vitrine et application web d'une plateforme de conseil agricole par intelligence artificielle. La page d'accueil présente les agents, les sources de données, les tarifs et un formulaire de contact, puis ouvre un tableau de bord avec alertes, météo et assistant. Thème vert sombre pour l'application, fond sable pour le site. Comparable à un SaaS agritech.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -239,12 +239,6 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
 .setting-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.05);}
 .setting-row:last-child{border:none;}
 
-/* PARCELLES */
-.parcelle-card{background:var(--glass);border:1px solid var(--glassbr);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:.2s;cursor:pointer;}
-.parcelle-card:hover{transform:translateY(-3px);border-color:var(--accent);}
-.pc-info{font-size:11px;color:rgba(255,255,255,.4);}
-.pc-info strong{color:var(--white);display:block;font-size:13px;}
-
 /* ── SOLUTION ALERTES ── */
 .solution-card{background:var(--glass);border:1px solid var(--glassbr);border-radius:16px;padding:20px;margin-bottom:14px;}
 .solution-card.critique{border-color:rgba(255,68,85,.4);background:rgba(255,68,85,.04);}
@@ -272,16 +266,6 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
 .conseil-body.open{display:block;}
 .conseil-body ul{padding-left:18px;margin-top:8px;}
 .conseil-body li{margin-bottom:6px;}
-
-/* ── FORMULAIRE PARCELLES ── */
-.parc-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;}
-.parc-item{background:var(--glass);border:1px solid var(--glassbr);border-radius:14px;padding:16px;display:flex;align-items:center;gap:14px;transition:.2s;cursor:pointer;margin-bottom:10px;}
-.parc-item:hover{border-color:var(--accent);}
-.parc-item-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
-.parc-form{background:rgba(12,40,24,.7);border:1px solid var(--glassbr);border-radius:18px;padding:24px;}
-.soil-gauge-item{background:rgba(255,255,255,.04);border-radius:10px;padding:12px;text-align:center;}
-.soil-gauge-val{font-size:22px;font-weight:800;margin:6px 0;}
-.soil-gauge-bar{height:5px;border-radius:3px;background:var(--glassbr);overflow:hidden;margin-top:4px;}
 
 /* ── CHATBOT ── */
 #chatbot-panel{position:fixed;bottom:86px;right:20px;width:360px;height:520px;background:#061432;border:1px solid rgba(46,158,91,.35);border-radius:20px;z-index:450;display:none;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.7);overflow:hidden;}
@@ -313,7 +297,6 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
 @media(max-width:900px){
   .main-row-2{grid-template-columns:1fr!important;}
   .two-col{grid-template-columns:1fr!important;}
-  .parc-grid{grid-template-columns:1fr!important;}
 }
 @media(max-width:768px){
   .sidebar{transform:translateX(-240px);}
@@ -405,9 +388,6 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
 .crud-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;}
 @media(max-width:560px){.crud-grid{grid-template-columns:1fr;}}
 .row-acts{display:flex;gap:6px;flex-shrink:0;}
-.parc-item.sel{border-color:var(--sky)!important;background:rgba(46,158,91,.1)!important;}
-.add-card{align-items:center;justify-content:center;text-align:center;cursor:pointer;border-style:dashed!important;min-height:180px;color:rgba(255,255,255,.6);}
-.add-card:hover{background:rgba(46,158,91,.08);}
 .alert-item.done .atitle{text-decoration:line-through;opacity:.5;}
 .chk{width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:12px;flex-shrink:0;cursor:pointer;}
 .chk.on{background:var(--ok);border-color:var(--ok);}
@@ -438,7 +418,6 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
 <a href="#agents" style="text-decoration: none">Agents IA</a>
 <a href="#tarifs" style="text-decoration: none">Tarifs</a>
 <a href="#cooperatives" style="text-decoration: none">Coopératives</a>
-<a href="/tableau-de-bord" style="text-decoration: none">Tableau de bord</a>
 <a href="#" onclick="openApp();return false;" style="text-decoration: none; border: 1.5px solid #14532D; padding: 11px 18px; border-radius: 999px">Se connecter</a>
 <a href="#" onclick="openTrial();return false;" style="text-decoration: none; background: #14532D; color: #FFFFFF; padding: 12px 20px; border-radius: 999px">Essayer gratuitement</a>
 </div>
@@ -457,7 +436,7 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
 <p style="margin: 0; font-size: 14px; color: #57534E">Paiement Orange Money, Wave, MTN MoMo ou carte · Sans engagement</p>
 </div>
 <div style="background: #14532D; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 14px; color: #FFFFFF">
-<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 600">Parcelle de Gandiaye · Arachide</span><span style="font-size: 13px; background: #1F6B3D; padding: 6px 12px; border-radius: 999px">Aujourd'hui</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 600">Zone de Gandiaye · Arachide</span><span style="font-size: 13px; background: #1F6B3D; padding: 6px 12px; border-radius: 999px">Aujourd'hui</span></div>
 <div style="background: #F7F3EA; color: #1C1917; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
 <span style="font-size: 13px; font-weight: 600; color: #8A5A12; text-transform: uppercase; letter-spacing: .06em">Agent Culture</span>
 <span style="font-size: 18px; font-weight: 600; color: #14532D">Attendez avant de semer</span>
@@ -492,7 +471,7 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
 <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #44403C">Trois étapes, sans jargon. Vous posez la question comme à un conseiller agricole.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
-<div style="background: #FFFFFF; border: 1px solid #E4DCCB; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: #8A5A12">01</span><h3 style="margin: 0; font-size: 22px; color: #14532D">Enregistrez votre parcelle</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #44403C">Position GPS, surface et culture. La plateforme récupère la météo et les données de sol de votre zone.</p></div>
+<div style="background: #FFFFFF; border: 1px solid #E4DCCB; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: #8A5A12">01</span><h3 style="margin: 0; font-size: 22px; color: #14532D">Choisissez votre zone</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #44403C">Sélectionnez votre région. La plateforme récupère la météo et les données de sol de votre zone.</p></div>
 <div style="background: #FFFFFF; border: 1px solid #E4DCCB; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: #8A5A12">02</span><h3 style="margin: 0; font-size: 22px; color: #14532D">Les agents IA analysent</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #44403C">Chaque agent surveille un risque précis et compare toujours son avis à une règle agronomique simple.</p></div>
 <div style="background: #FFFFFF; border: 1px solid #E4DCCB; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: #8A5A12">03</span><h3 style="margin: 0; font-size: 22px; color: #14532D">Vous recevez un conseil clair</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #44403C">Alerte par SMS, WhatsApp ou dans l'application, avec la source de l'information et son niveau de confiance.</p></div>
 </div>
@@ -542,19 +521,19 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
 <div style="border: 1px solid #E4DCCB; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 18px; background: #F7F3EA">
 <h3 style="margin: 0; font-size: 22px; color: #14532D">Gratuit</h3>
 <p style="margin: 0"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700">0</span> <span style="color: #57534E">FCFA / mois</span></p>
-<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5; color: #44403C"><li>1 parcelle</li><li>Agent Météo-Climat de base</li><li>Assistant par écrit</li></ul>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5; color: #44403C"><li>Agent Météo-Climat de base</li><li>Assistant par écrit</li></ul>
 <a href="#" onclick="openTrial();return false;" style="margin-top: auto; text-decoration: none; text-align: center; border: 1.5px solid #14532D; color: #14532D; padding: 14px; border-radius: 999px; font-weight: 600">Commencer</a>
 </div>
 <div style="border: 2px solid #14532D; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 18px; background: #FFFFFF">
 <div style="display: flex; justify-content: space-between; align-items: center"><h3 style="margin: 0; font-size: 22px; color: #14532D">Pro</h3><span style="font-size: 13px; font-weight: 600; background: #F2C46D; color: #1C1917; padding: 6px 12px; border-radius: 999px">Le plus choisi</span></div>
 <p style="margin: 0"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700">15 000</span> <span style="color: #57534E">FCFA / mois</span></p>
-<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5; color: #44403C"><li>Jusqu'à 10 parcelles</li><li>Les trois agents IA complets</li><li>Alertes SMS et e-mail</li><li>Rapports PDF</li></ul>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5; color: #44403C"><li>Les trois agents IA complets</li><li>Alertes SMS et e-mail</li><li>Rapports PDF</li></ul>
 <a href="#" onclick="openApp('pro');return false;" style="margin-top: auto; text-decoration: none; text-align: center; background: #14532D; color: #FFFFFF; padding: 15px; border-radius: 999px; font-weight: 600">Choisir Pro</a>
 </div>
 <div style="border: 1px solid #E4DCCB; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 18px; background: #F7F3EA">
 <h3 style="margin: 0; font-size: 22px; color: #14532D">Premium</h3>
 <p style="margin: 0"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700">35 000</span> <span style="color: #57534E">FCFA / mois</span></p>
-<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5; color: #44403C"><li>Parcelles illimitées</li><li>Assistant vocal illimité</li><li>Alertes WhatsApp et notifications</li><li>Accès API personnalisé</li></ul>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5; color: #44403C"><li>Assistant vocal illimité</li><li>Alertes WhatsApp et notifications</li><li>Accès API personnalisé</li></ul>
 <a href="#" onclick="openApp('premium');return false;" style="margin-top: auto; text-decoration: none; text-align: center; border: 1.5px solid #14532D; color: #14532D; padding: 14px; border-radius: 999px; font-weight: 600">Choisir Premium</a>
 </div>
 </div>
@@ -565,7 +544,7 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
 <div style="background: #EADFC8; border-radius: 28px; padding: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h2 style="margin: 0; font-size: 36px; line-height: 1.15; color: #14532D">Coopératives, ONG et projets agricoles</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #44403C">Un tableau de bord commun pour suivre des dizaines de parcelles, envoyer des alertes groupées et mesurer l'impact d'une saison à l'autre.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #44403C">Un tableau de bord commun pour suivre plusieurs zones, envoyer des alertes groupées et mesurer l'impact d'une saison à l'autre.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
 <a href="#contact" style="text-decoration: none; background: #14532D; color: #FFFFFF; padding: 16px 26px; border-radius: 999px; font-weight: 600">Demander une démonstration</a>
@@ -578,7 +557,7 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
 <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 48px">
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h2 style="margin: 0; font-size: 40px; line-height: 1.15; color: #14532D">Parlons de votre exploitation</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #44403C">Laissez vos coordonnées, nous vous rappelons pour créer votre compte et enregistrer votre première parcelle.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #44403C">Laissez vos coordonnées, nous vous rappelons pour créer votre compte.</p>
 <p style="margin: 0; font-size: 16px; line-height: 1.8; color: #44403C">Dakar, Sénégal<br>[VOTRE E-MAIL]<br>[VOTRE NUMÉRO WHATSAPP]</p>
 </div>
 <form id="lp-form" onsubmit="lpSubmit(event)" style="display: flex; flex-direction: column; gap: 16px">
@@ -668,7 +647,6 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
       <div class="nav-section">Principal</div>
       <div class="nav-item active" onclick="showPage('dashboard',this)"><span class="ni">📊</span>Tableau de bord</div>
       <div class="nav-item" onclick="showPage('agents',this)"><span class="ni">🤖</span>Agents IA<span class="nbadge">3</span></div>
-      <div class="nav-item" onclick="showPage('parcelles',this)"><span class="ni">🗺️</span>Parcelles</div>
       <div class="nav-section">Administration</div>
       <div class="nav-item" onclick="showPage('users',this)"><span class="ni">👥</span>Utilisateurs</div>
       <div class="nav-item" onclick="showPage('analytics',this)"><span class="ni">📈</span>Analytiques</div>
@@ -682,7 +660,6 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
       <div class="nav-section">🌾 Agricole</div>
       <div class="nav-item" onclick="showPage('solutions',this)"><span class="ni">✅</span>Solutions Alertes</div>
       <div class="nav-item" onclick="showPage('conseils',this)"><span class="ni">📖</span>Conseils Agricoles</div>
-      <div class="nav-item" onclick="showPage('gestion-parcelles',this)"><span class="ni">📝</span>Gestion Parcelles</div>
       <div class="nav-section">Système</div>
       <div class="nav-item" onclick="showPage('settings',this)"><span class="ni">⚙️</span>Paramètres</div>
     </div>
@@ -691,7 +668,6 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
     <div id="nav-user" class="hide" style="overflow-y:auto;flex:1;">
       <div class="nav-section">Mon espace</div>
       <div class="nav-item active" onclick="showPage('dashboard',this)"><span class="ni">📊</span>Tableau de bord</div>
-      <div class="nav-item" onclick="showPage('mesparcelles',this)"><span class="ni">🌾</span>Mes Parcelles</div>
       <div class="nav-item" onclick="showPage('calendrier',this)"><span class="ni">📅</span>Calendrier</div>
       <div class="nav-section">Analyse</div>
       <div class="nav-item" onclick="showPage('meteo',this)"><span class="ni">🌦️</span>Météo</div>
@@ -700,7 +676,6 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
       <div class="nav-section">🌾 Agricole</div>
       <div class="nav-item" onclick="showPage('solutions',this)"><span class="ni">✅</span>Solutions Alertes</div>
       <div class="nav-item" onclick="showPage('conseils',this)"><span class="ni">📖</span>Conseils Agricoles</div>
-      <div class="nav-item" onclick="showPage('gestion-parcelles',this)"><span class="ni">📝</span>Mes Parcelles</div>
       <div class="nav-section">💰 Mon Compte</div>
       <div class="nav-item" onclick="showPage('monabonnement',this)"><span class="ni">⭐</span>Mon Abonnement</div>
       <div class="nav-item" onclick="showPage('mespaiements',this)"><span class="ni">💳</span>Mes Paiements</div>
@@ -724,10 +699,8 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
     <div class="page-content active" id="page-dashboard">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:14px;">
         <div><div style="font-size:26px;font-weight:800;">Tableau de <span style="color:var(--accent)">Bord</span></div><div style="font-size:13px;color:rgba(255,255,255,.45);margin-top:4px;"><span class="js-region">Kaolack</span>, Sénégal · <span id="live-time"></span> · Données Open-Meteo & SoilGrids</div></div>
-        <div style="display:flex;gap:10px;"><button class="btn btn-ghost" onclick="exportDashboard()">📥 Exporter</button><button class="btn btn-blue" onclick="showPage('gestion-parcelles',null);openParcelleForm()">➕ Nouvelle Parcelle</button></div>
       </div>
-      <div class="stats-grid">
-        <div class="stat-card"><div style="font-size:24px;margin-bottom:10px;">🌾</div><div style="font-size:30px;font-weight:800;color:var(--accent);">4</div><div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:3px;text-transform:uppercase;letter-spacing:.8px;">Parcelles actives</div><div style="font-size:11px;font-weight:600;margin-top:6px;color:rgba(255,255,255,.45);">Enregistrées sur cet appareil</div></div>
+      <div class="stats-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
         <div class="stat-card"><div style="font-size:24px;margin-bottom:10px;">🤖</div><div style="font-size:30px;font-weight:800;color:var(--ok);">3/3</div><div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:3px;text-transform:uppercase;letter-spacing:.8px;">Agents IA actifs + module Sol</div><div style="font-size:11px;font-weight:600;margin-top:6px;color:var(--ok);">✓ Opérationnels</div></div>
         <div class="stat-card"><div style="font-size:24px;margin-bottom:10px;">⚠️</div><div style="font-size:30px;font-weight:800;color:var(--warn);"><span id="stat-alerts">—</span></div><div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:3px;text-transform:uppercase;letter-spacing:.8px;">Alertes en cours</div><div style="font-size:11px;font-weight:600;margin-top:6px;color:rgba(255,255,255,.45);">Calculées sur la météo du jour</div></div>
         <div class="stat-card"><div style="font-size:24px;margin-bottom:10px;">🌧️</div><div style="font-size:30px;font-weight:800;color:var(--accent);"><span id="stat-pluie">—</span></div><div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:3px;text-transform:uppercase;letter-spacing:.8px;">Pluie prévue, 7 jours</div><div style="font-size:11px;font-weight:600;margin-top:6px;color:rgba(255,255,255,.45);">Prévision Open-Meteo</div></div>
@@ -742,7 +715,7 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
       </div>
       <div style="display:grid;grid-template-columns:1fr 320px;gap:16px;margin-bottom:20px;" class="main-row-2">
         <div class="widget">
-          <div class="whead"><div class="wtitle">🗺️ Carte des Parcelles <span class="tag tag-ok" style="font-size:9px;padding:2px 7px;">OpenStreetMap</span></div><span class="wlink" onclick="showPage('analytics',null)">Vue nationale →</span></div>
+          <div class="whead"><div class="wtitle">🗺️ Carte de la zone analysée <span class="tag tag-ok" style="font-size:9px;padding:2px 7px;">OpenStreetMap</span></div><span class="wlink" onclick="showPage('analytics',null)">Vue nationale →</span></div>
           <div class="map-body" style="height:300px;"><div id="live-map" style="position:absolute;inset:0;"><div class="live-empty">🗺️ Chargement de la carte…</div></div></div>
         </div>
         <div class="widget">
@@ -845,51 +818,6 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
       </div>
     </div>
 
-    <!-- ═══ GESTION PARCELLES ═══ -->
-    <div class="page-content" id="page-gestion-parcelles">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
-        <div class="section-head" style="margin:0;">📝 Gestion des Parcelles</div>
-        <button class="btn btn-blue" onclick="openParcelleForm()">➕ Nouvelle parcelle</button>
-      </div>
-      <div class="parc-grid">
-        <div id="parc-list">
-          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.35);margin-bottom:12px;">Mes parcelles (4)</div>
-          <div class="parc-item" onclick="editParcelle('A')"><div class="parc-item-icon" style="background:rgba(0,200,150,.12);">🌾</div><div style="flex:1;"><div style="font-size:14px;font-weight:700;">Champ de Gandiaye — Mil</div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:2px;">2.5 ha · Kaolack · pH 5.1</div></div><span class="tag tag-warn">Alerte</span></div>
-          <div class="parc-item" onclick="editParcelle('B')"><div class="parc-item-icon" style="background:rgba(255,170,0,.12);">🥜</div><div style="flex:1;"><div style="font-size:14px;font-weight:700;">Champ de Kahone — Arachide</div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:2px;">1.8 ha · Kaolack · pH 6.4</div></div><span class="tag tag-warn">Alerte</span></div>
-          <div class="parc-item" onclick="editParcelle('C')"><div class="parc-item-icon" style="background:rgba(46,158,91,.12);">🌿</div><div style="flex:1;"><div style="font-size:14px;font-weight:700;">Champ de Latmingué — Sorgho</div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:2px;">3.2 ha · Kaolack · pH 6.8</div></div><span class="tag tag-ok">Normal</span></div>
-          <div class="parc-item" onclick="editParcelle('D')"><div class="parc-item-icon" style="background:rgba(255,68,85,.12);">🥦</div><div style="flex:1;"><div style="font-size:14px;font-weight:700;">Champ de Ndoffane — Maraîchage</div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:2px;">0.9 ha · Kaolack · pH 5.8</div></div><span class="tag tag-danger">Danger</span></div>
-        </div>
-        <div class="parc-form">
-          <div style="font-size:16px;font-weight:700;margin-bottom:20px;" id="parc-form-title">➕ Nouvelle Parcelle</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-            <div class="form-group"><label class="form-label">Nom</label><input class="form-input" id="pf-nom" placeholder="Champ de Gandiaye"></div>
-            <div class="form-group"><label class="form-label">Culture</label><select class="form-input" id="pf-culture" style="background:rgba(255,255,255,.06);color:var(--white);"><option>Mil</option><option>Arachide</option><option>Sorgho</option><option>Maïs</option><option>Niébé</option><option>Maraîchage</option><option>Riz</option><option>Coton</option><option>Autre</option></select></div>
-            <div class="form-group"><label class="form-label">Superficie (ha)</label><input class="form-input" id="pf-sup" type="number" step="0.1" placeholder="2.5"></div>
-            <div class="form-group"><label class="form-label">Région</label><select class="form-input" id="pf-region" style="background:rgba(255,255,255,.06);color:var(--white);"><option>Kaolack</option><option>Thiès</option><option>Dakar</option><option>Saint-Louis</option><option>Ziguinchor</option><option>Tambacounda</option><option>Diourbel</option><option>Fatick</option></select></div>
-          </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;"><div class="form-group"><label class="form-label">Latitude (GPS)</label><input class="form-input" id="pf-lat" type="number" step="0.00001" placeholder="14.15200"></div><div class="form-group"><label class="form-label">Longitude (GPS)</label><input class="form-input" id="pf-lon" type="number" step="0.00001" placeholder="-16.07300"></div></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 12px;"><button type="button" class="btn btn-ghost" style="padding:6px 12px;font-size:11px;" onclick="parcGeo()">📍 Ma position actuelle</button><button type="button" class="btn btn-ghost" style="padding:6px 12px;font-size:11px;" onclick="parcRegionCoords()">🗺️ Centre de la région</button><select class="form-input" id="pf-etat" style="width:auto;padding:6px 10px;font-size:11px;background:rgba(255,255,255,.06);color:var(--white);"><option value="auto">État : automatique</option><option value="ok">État : Normal</option><option value="warn">État : Alerte</option><option value="danger">État : Danger</option></select></div><div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.35);margin:16px 0 10px;">🌱 Données du Sol</div>
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;">
-            <div class="soil-gauge-item"><div style="font-size:10px;text-transform:uppercase;color:rgba(255,255,255,.4);">pH Sol</div><div class="soil-gauge-val" id="ph-val" style="color:var(--warn);">6.5</div><input type="range" id="pf-ph" min="4" max="9" step="0.1" value="6.5" style="width:100%;accent-color:var(--sky);" oninput="updateSoilGauges()"><div class="soil-gauge-bar"><div id="ph-bar" style="height:100%;border-radius:3px;background:var(--ok);width:50%;transition:width .5s;"></div></div></div>
-            <div class="soil-gauge-item"><div style="font-size:10px;text-transform:uppercase;color:rgba(255,255,255,.4);">Humidité %</div><div class="soil-gauge-val" id="hum-val" style="color:var(--ok);">60%</div><input type="range" id="pf-hum" min="0" max="100" value="60" style="width:100%;accent-color:var(--sky);" oninput="updateSoilGauges()"><div class="soil-gauge-bar"><div id="hum-bar" style="height:100%;border-radius:3px;background:var(--ok);width:60%;transition:width .5s;"></div></div></div>
-            <div class="soil-gauge-item"><div style="font-size:10px;text-transform:uppercase;color:rgba(255,255,255,.4);">Nutriments %</div><div class="soil-gauge-val" id="nut-val" style="color:var(--accent);">50%</div><input type="range" id="pf-nut" min="0" max="100" value="50" style="width:100%;accent-color:var(--sky);" oninput="updateSoilGauges()"><div class="soil-gauge-bar"><div id="nut-bar" style="height:100%;border-radius:3px;background:var(--accent);width:50%;transition:width .5s;"></div></div></div>
-          </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-            <div class="form-group"><label class="form-label">Date de semis</label><input class="form-input" id="pf-semis" type="date"></div>
-            <div class="form-group"><label class="form-label">Récolte prévue</label><input class="form-input" id="pf-recolte" type="date"></div>
-          </div>
-          <div class="form-group"><label class="form-label">Observations</label><textarea class="form-input" id="pf-notes" rows="3" placeholder="Ex: Sol argileux, proche cours d'eau..." style="resize:vertical;"></textarea></div>
-          <div style="display:flex;gap:10px;margin-top:4px;">
-            <button class="btn btn-blue" onclick="saveParcelle()" style="flex:1;">💾 Enregistrer</button><button class="btn btn-ghost hide" id="pf-del" style="color:var(--danger);border-color:rgba(255,68,85,.35);" onclick="deleteParcelleCurrent()">🗑️ Supprimer</button>
-            <button class="btn btn-ghost" onclick="resetParcelleForm()">Réinitialiser</button>
-          </div>
-          <div id="parc-ia-result" style="display:none;margin-top:16px;padding:14px;border-radius:12px;background:rgba(46,158,91,.08);border:1px solid rgba(46,158,91,.2);">
-            <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:8px;">🤖 Analyse IA de votre parcelle</div>
-            <div id="parc-ia-text" style="font-size:12px;color:rgba(255,255,255,.7);line-height:1.7;"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <!-- ═══ AGENTS IA ═══ -->
     <div class="page-content" id="page-agents">
       <div class="section-head">🤖 Configuration des Agents IA</div><div id="src-status"></div>
@@ -926,7 +854,7 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
       <div class="section-head">⚠️ Toutes les Alertes</div>
       <div class="widget">
         <table class="data-table">
-          <thead><tr><th>Priorité</th><th>Alerte</th><th>Agent</th><th>Parcelle</th><th>Date</th><th>Statut</th><th>Solution</th></tr></thead>
+          <thead><tr><th>Priorité</th><th>Alerte</th><th>Agent</th><th>Lieu</th><th>Date</th><th>Statut</th><th>Solution</th></tr></thead>
           <tbody>
             <tr><td><span class="tag tag-danger">CRITIQUE</span></td><td>Risque d'inondation</td><td>Agent Météo-Climat</td><td>Champ de Ndoffane</td><td>Il y a 12 min</td><td><span class="tag tag-warn">En cours</span></td><td><button class="tbl-btn tbl-edit" onclick="showPage('solutions',null)">Voir solution</button></td></tr>
             <tr><td><span class="tag tag-warn">MODÉRÉ</span></td><td>Striga détecté</td><td>Agent Risques</td><td>Champ de Kahone</td><td>Il y a 1h</td><td><span class="tag tag-warn">En cours</span></td><td><button class="tbl-btn tbl-edit" onclick="showPage('solutions',null)">Voir solution</button></td></tr>
@@ -939,12 +867,11 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
 
     <!-- ═══ ANALYTICS ═══ -->
     <div class="page-content" id="page-analytics">
-      <div class="demo-note" style="margin:0 0 18px;padding:11px 14px;border-radius:10px;background:rgba(255,170,0,.1);border:1px solid rgba(255,170,0,.3);font-size:12.5px;line-height:1.5;">🧪 <strong>Exemples.</strong> Utilisateurs, parcelles, analyses et activité sont des chiffres fictifs, pour montrer l’écran. Seule la vue nationale utilise la météo réelle.</div>
+      <div class="demo-note" style="margin:0 0 18px;padding:11px 14px;border-radius:10px;background:rgba(255,170,0,.1);border:1px solid rgba(255,170,0,.3);font-size:12.5px;line-height:1.5;">🧪 <strong>Exemples.</strong> Utilisateurs, analyses et activité sont des chiffres fictifs, pour montrer l’écran. Seule la vue nationale utilise la météo réelle.</div>
       <div class="section-head">🇸🇳 Vue nationale temps réel — 14 régions</div><div id="national-live" style="margin-bottom:8px;"></div>
       <div class="section-head">📈 Analytiques Globales</div>
       <div class="stats-grid">
         <div class="stat-card"><div style="font-size:24px;margin-bottom:10px;">👥</div><div style="font-size:30px;font-weight:800;color:var(--accent);">47</div><div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:3px;text-transform:uppercase;letter-spacing:.8px;">Utilisateurs</div><div style="font-size:11px;font-weight:600;margin-top:6px;color:var(--ok);">↑ +8 ce mois</div></div>
-        <div class="stat-card"><div style="font-size:24px;margin-bottom:10px;">🌾</div><div style="font-size:30px;font-weight:800;color:var(--ok);">132</div><div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:3px;text-transform:uppercase;letter-spacing:.8px;">Parcelles suivies</div><div style="font-size:11px;font-weight:600;margin-top:6px;color:var(--ok);">↑ +12 ce mois</div></div>
         <div class="stat-card"><div style="font-size:24px;margin-bottom:10px;">🤖</div><div style="font-size:30px;font-weight:800;color:var(--accent);">4 280</div><div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:3px;text-transform:uppercase;letter-spacing:.8px;">Analyses IA</div><div style="font-size:11px;font-weight:600;margin-top:6px;color:var(--ok);">↑ +340 ce mois</div></div>
         <div class="stat-card"><div style="font-size:24px;margin-bottom:10px;">⚠️</div><div style="font-size:30px;font-weight:800;color:var(--warn);">28</div><div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:3px;text-transform:uppercase;letter-spacing:.8px;">Alertes émises</div><div style="font-size:11px;font-weight:600;margin-top:6px;color:var(--danger);">↓ -5 vs mois passé</div></div>
       </div>
@@ -994,8 +921,8 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
     <div class="page-content" id="page-paiements">
       <div class="section-head">💳 Plans & Paiements</div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px;" class="three-col-plans">
-        <div class="plan-card" onclick="selectPlan('gratuit',0,this)"><div style="font-size:18px;font-weight:800;">🌱 Gratuit</div><div class="plan-price">0 <span style="font-size:13px;font-weight:400;color:rgba(255,255,255,.4)">FCFA/mois</span></div><div style="display:flex;flex-direction:column;gap:6px;flex:1;"><div style="display:flex;gap:8px;font-size:12px;"><span style="color:var(--ok)">✓</span>1 parcelle</div><div style="display:flex;gap:8px;font-size:12px;"><span style="color:var(--ok)">✓</span>Agent Météo-Climat basique</div><div style="display:flex;gap:8px;font-size:12px;"><span style="color:rgba(255,255,255,.2)">✗</span>Agents IA avancés</div></div><button class="btn btn-ghost" style="width:100%;">Plan actuel</button></div>
-        <div class="plan-card popular" onclick="selectPlan('pro',15000,this)"><div class="plan-badge">⭐ POPULAIRE</div><div style="font-size:18px;font-weight:800;">🚀 Pro</div><div class="plan-price">15 000 <span style="font-size:13px;font-weight:400;color:rgba(255,255,255,.4)">FCFA/mois</span></div><div style="display:flex;flex-direction:column;gap:6px;flex:1;"><div style="display:flex;gap:8px;font-size:12px;"><span style="color:var(--ok)">✓</span>10 parcelles</div><div style="display:flex;gap:8px;font-size:12px;"><span style="color:var(--ok)">✓</span>3 agents IA complets + module Sol</div><div style="display:flex;gap:8px;font-size:12px;"><span style="color:var(--ok)">✓</span>Alertes SMS + email</div><div style="display:flex;gap:8px;font-size:12px;"><span style="color:var(--ok)">✓</span>Rapports PDF</div></div><button class="btn btn-blue" style="width:100%;">Souscrire →</button></div>
+        <div class="plan-card" onclick="selectPlan('gratuit',0,this)"><div style="font-size:18px;font-weight:800;">🌱 Gratuit</div><div class="plan-price">0 <span style="font-size:13px;font-weight:400;color:rgba(255,255,255,.4)">FCFA/mois</span></div><div style="display:flex;flex-direction:column;gap:6px;flex:1;"><div style="display:flex;gap:8px;font-size:12px;"><span style="color:var(--ok)">✓</span>Agent Météo-Climat basique</div><div style="display:flex;gap:8px;font-size:12px;"><span style="color:rgba(255,255,255,.2)">✗</span>Agents IA avancés</div></div><button class="btn btn-ghost" style="width:100%;">Plan actuel</button></div>
+        <div class="plan-card popular" onclick="selectPlan('pro',15000,this)"><div class="plan-badge">⭐ POPULAIRE</div><div style="font-size:18px;font-weight:800;">🚀 Pro</div><div class="plan-price">15 000 <span style="font-size:13px;font-weight:400;color:rgba(255,255,255,.4)">FCFA/mois</span></div><div style="display:flex;flex-direction:column;gap:6px;flex:1;"><div style="display:flex;gap:8px;font-size:12px;"><span style="color:var(--ok)">✓</span>3 agents IA complets + module Sol</div><div style="display:flex;gap:8px;font-size:12px;"><span style="color:var(--ok)">✓</span>Alertes SMS + email</div><div style="display:flex;gap:8px;font-size:12px;"><span style="color:var(--ok)">✓</span>Rapports PDF</div></div><button class="btn btn-blue" style="width:100%;">Souscrire →</button></div>
         <div class="plan-card" onclick="selectPlan('premium',35000,this)"><div style="font-size:18px;font-weight:800;">👑 Premium</div><div class="plan-price">35 000 <span style="font-size:13px;font-weight:400;color:rgba(255,255,255,.4)">FCFA/mois</span></div><div style="display:flex;flex-direction:column;gap:6px;flex:1;"><div style="display:flex;gap:8px;font-size:12px;"><span style="color:var(--ok)">✓</span>Illimité</div><div style="display:flex;gap:8px;font-size:12px;"><span style="color:var(--ok)">✓</span>IA + Prédictions</div><div style="display:flex;gap:8px;font-size:12px;"><span style="color:var(--ok)">✓</span>WhatsApp + Push</div><div style="display:flex;gap:8px;font-size:12px;"><span style="color:var(--ok)">✓</span>API personnalisée</div></div><button class="btn btn-blue" style="width:100%;background:linear-gradient(135deg,var(--warn),#ff8800);border:none;">Souscrire →</button></div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;" class="two-col" id="pay-form-area" style="display:none;">
@@ -1034,22 +961,11 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-bottom:24px;"><div class="glass-card" style="padding:24px;display:flex;flex-direction:column;gap:14px;text-align:center;border-color:rgba(0,200,150,.35);background:rgba(0,200,150,.05);"><div style="font-size:40px;">🛰️</div><div style="font-size:16px;font-weight:800;color:var(--ok);">Rapport Agronomique</div><div style="font-size:12px;color:rgba(255,255,255,.4);">3 agents + module Sol, prévisions 7 j, alertes — données réelles</div><button class="btn" style="width:100%;background:linear-gradient(135deg,#00c896,#00897b);color:#fff;font-weight:700;" onclick="agroPDF()">📥 Générer PDF</button></div>
         <div class="glass-card" style="padding:24px;display:flex;flex-direction:column;gap:14px;text-align:center;"><div style="font-size:40px;">💰</div><div style="font-size:16px;font-weight:800;">Rapport Financier</div><div style="font-size:12px;color:rgba(255,255,255,.4);">Revenus, dépenses, solde net</div><button class="btn btn-blue" style="width:100%;" onclick="generatePDF('finance')">📥 Générer PDF</button></div>
         <div class="glass-card" style="padding:24px;display:flex;flex-direction:column;gap:14px;text-align:center;"><div style="font-size:40px;">📦</div><div style="font-size:16px;font-weight:800;">Rapport de Stock</div><div style="font-size:12px;color:rgba(255,255,255,.4);">Inventaire complet produits</div><button class="btn btn-blue" style="width:100%;" onclick="generatePDF('stock')">📥 Générer PDF</button></div>
-        <div class="glass-card" style="padding:24px;display:flex;flex-direction:column;gap:14px;text-align:center;"><div style="font-size:40px;">🌾</div><div style="font-size:16px;font-weight:800;">Rapport Agricole</div><div style="font-size:12px;color:rgba(255,255,255,.4);">Parcelles, agents, alertes</div><button class="btn btn-blue" style="width:100%;" onclick="generatePDF('agricole')">📥 Générer PDF</button></div>
+        <div class="glass-card" style="padding:24px;display:flex;flex-direction:column;gap:14px;text-align:center;"><div style="font-size:40px;">🌾</div><div style="font-size:16px;font-weight:800;">Rapport Agricole</div><div style="font-size:12px;color:rgba(255,255,255,.4);">Zone, agents, alertes</div><button class="btn btn-blue" style="width:100%;" onclick="generatePDF('agricole')">📥 Générer PDF</button></div>
         <div class="glass-card" style="padding:24px;display:flex;flex-direction:column;gap:14px;text-align:center;border-color:rgba(255,170,0,.3);background:rgba(255,170,0,.04);"><div style="font-size:40px;">⭐</div><div style="font-size:16px;font-weight:800;color:var(--warn);">Rapport Complet</div><div style="font-size:12px;color:rgba(255,255,255,.4);">Toutes sections réunies</div><button class="btn" style="width:100%;background:linear-gradient(135deg,var(--warn),#ff8800);color:#fff;font-weight:700;" onclick="generatePDF('complet')">📥 Rapport Complet</button></div>
         <div class="glass-card" style="padding:24px;display:flex;flex-direction:column;gap:14px;text-align:center;"><div style="font-size:40px;">📊</div><div style="font-size:16px;font-weight:800;">Export CSV</div><div style="font-size:12px;color:rgba(255,255,255,.4);">Pour Excel / Google Sheets</div><button class="btn btn-ghost" style="width:100%;margin-bottom:6px;" onclick="exportFinance()">📥 Transactions CSV</button><button class="btn btn-ghost" style="width:100%;" onclick="exportStockCSV()">📥 Stock CSV</button></div>
       </div>
       <div class="widget" id="pdf-preview-zone"><div class="whead"><div class="wtitle">👁️ Aperçu</div><button class="btn btn-blue" onclick="downloadCurrentPDF()" style="padding:6px 14px;font-size:12px;">⬇️ Télécharger PDF</button></div><div id="pdf-preview-content" style="padding:20px;font-size:13px;line-height:1.8;"></div></div>
-    </div>
-
-    <!-- ═══ MES PARCELLES (USER) ═══ -->
-    <div class="page-content" id="page-mesparcelles">
-      <div class="section-head">🌾 Mes Parcelles</div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;">
-        <div class="parcelle-card"><div style="display:flex;align-items:center;justify-content:space-between;"><div style="font-size:15px;font-weight:700;">Champ de Gandiaye</div><span class="tag tag-warn">Alerte</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="pc-info"><strong>Mil</strong>Culture</div><div class="pc-info"><strong>2.5 ha</strong>Superficie</div><div class="pc-info"><strong>Kaolack</strong>Région</div><div class="pc-info"><strong>pH 5.1</strong>Sol</div></div><div style="display:flex;gap:6px;"><button class="btn btn-ghost" style="flex:1;padding:7px;font-size:11px;" onclick="showPage('gestion-parcelles',null);editParcelle('A')">Modifier</button><button class="btn btn-blue" style="flex:1;padding:7px;font-size:11px;" onclick="showPage('solutions',null)">Solutions</button></div></div>
-        <div class="parcelle-card"><div style="display:flex;align-items:center;justify-content:space-between;"><div style="font-size:15px;font-weight:700;">Champ de Kahone</div><span class="tag tag-warn">Alerte</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="pc-info"><strong>Arachide</strong>Culture</div><div class="pc-info"><strong>1.8 ha</strong>Superficie</div><div class="pc-info"><strong>Kaolack</strong>Région</div><div class="pc-info"><strong>pH 6.4</strong>Sol</div></div><div style="display:flex;gap:6px;"><button class="btn btn-ghost" style="flex:1;padding:7px;font-size:11px;" onclick="showPage('gestion-parcelles',null);editParcelle('B')">Modifier</button><button class="btn btn-blue" style="flex:1;padding:7px;font-size:11px;" onclick="showPage('solutions',null)">Solutions</button></div></div>
-        <div class="parcelle-card"><div style="display:flex;align-items:center;justify-content:space-between;"><div style="font-size:15px;font-weight:700;">Champ de Latmingué</div><span class="tag tag-ok">Normal</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="pc-info"><strong>Sorgho</strong>Culture</div><div class="pc-info"><strong>3.2 ha</strong>Superficie</div><div class="pc-info"><strong>Kaolack</strong>Région</div><div class="pc-info"><strong>pH 6.8</strong>Sol</div></div><div style="display:flex;gap:6px;"><button class="btn btn-ghost" style="flex:1;padding:7px;font-size:11px;" onclick="showPage('gestion-parcelles',null);editParcelle('C')">Modifier</button><button class="btn btn-blue" style="flex:1;padding:7px;font-size:11px;" onclick="showPage('solutions',null)">Solutions</button></div></div>
-        <div class="parcelle-card"><div style="display:flex;align-items:center;justify-content:space-between;"><div style="font-size:15px;font-weight:700;">Champ de Ndoffane</div><span class="tag tag-danger">Danger</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="pc-info"><strong>Maraîchage</strong>Culture</div><div class="pc-info"><strong>0.9 ha</strong>Superficie</div><div class="pc-info"><strong>Kaolack</strong>Région</div><div class="pc-info"><strong>pH 5.8</strong>Sol</div></div><div style="display:flex;gap:6px;"><button class="btn btn-ghost" style="flex:1;padding:7px;font-size:11px;" onclick="showPage('gestion-parcelles',null);editParcelle('D')">Modifier</button><button class="btn btn-danger" style="flex:1;padding:7px;font-size:11px;" onclick="showPage('solutions',null)">⚠️ Urgent</button></div></div>
-      </div>
     </div>
 
     <!-- ═══ CALENDRIER ═══ -->
@@ -1081,7 +997,7 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
     <div class="page-content" id="page-monabonnement">
       <div class="section-head">⭐ Mon Abonnement</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;" class="two-col">
-        <div class="widget"><div class="whead"><div class="wtitle">Plan Actuel</div></div><div style="padding:20px;"><div style="background:linear-gradient(135deg,rgba(46,158,91,.15),rgba(46,158,91,.04));border:1px solid rgba(46,158,91,.25);border-radius:14px;padding:20px;margin-bottom:16px;text-align:center;"><div style="font-size:32px;margin-bottom:8px;">🚀</div><div style="font-size:22px;font-weight:800;">Plan Pro</div><div style="font-size:28px;font-weight:800;color:var(--accent);margin:4px 0;">15 000 <span style="font-size:13px;font-weight:400;color:rgba(255,255,255,.4)">FCFA/mois</span></div><span class="tag tag-ok" style="margin-top:8px;">✓ Actif jusqu'au 28 Août 2025</span></div><div style="display:flex;flex-direction:column;gap:8px;font-size:13px;"><div style="display:flex;gap:8px;"><span style="color:var(--ok)">✓</span>10 parcelles actives</div><div style="display:flex;gap:8px;"><span style="color:var(--ok)">✓</span>5 Agents IA</div><div style="display:flex;gap:8px;"><span style="color:var(--ok)">✓</span>Alertes SMS + email</div><div style="display:flex;gap:8px;"><span style="color:var(--ok)">✓</span>Rapports PDF mensuels</div></div><button class="btn btn-ghost" style="width:100%;margin-top:16px;" onclick="showPage('mespaiements',null)">Renouveler / Changer →</button></div></div>
+        <div class="widget"><div class="whead"><div class="wtitle">Plan Actuel</div></div><div style="padding:20px;"><div style="background:linear-gradient(135deg,rgba(46,158,91,.15),rgba(46,158,91,.04));border:1px solid rgba(46,158,91,.25);border-radius:14px;padding:20px;margin-bottom:16px;text-align:center;"><div style="font-size:32px;margin-bottom:8px;">🚀</div><div style="font-size:22px;font-weight:800;">Plan Pro</div><div style="font-size:28px;font-weight:800;color:var(--accent);margin:4px 0;">15 000 <span style="font-size:13px;font-weight:400;color:rgba(255,255,255,.4)">FCFA/mois</span></div><span class="tag tag-ok" style="margin-top:8px;">✓ Actif jusqu'au 28 Août 2025</span></div><div style="display:flex;flex-direction:column;gap:8px;font-size:13px;"><div style="display:flex;gap:8px;"><span style="color:var(--ok)">✓</span>5 Agents IA</div><div style="display:flex;gap:8px;"><span style="color:var(--ok)">✓</span>Alertes SMS + email</div><div style="display:flex;gap:8px;"><span style="color:var(--ok)">✓</span>Rapports PDF mensuels</div></div><button class="btn btn-ghost" style="width:100%;margin-top:16px;" onclick="showPage('mespaiements',null)">Renouveler / Changer →</button></div></div>
         <div class="widget"><div class="whead"><div class="wtitle">🧾 Mes Factures</div></div><div class="tx-row"><div class="tx-icon" style="background:rgba(0,200,150,.15)">✅</div><div style="flex:1;"><div style="font-size:13px;font-weight:600;">Plan Pro — Juillet 2025</div><div style="font-size:11px;color:rgba(255,255,255,.4);">Orange Money · Confirmé</div></div><div style="font-weight:800;color:var(--ok);">15 000 F</div></div><div class="tx-row"><div class="tx-icon" style="background:rgba(0,200,150,.15)">✅</div><div style="flex:1;"><div style="font-size:13px;font-weight:600;">Plan Pro — Juin 2025</div><div style="font-size:11px;color:rgba(255,255,255,.4);">Wave · Confirmé</div></div><div style="font-weight:800;color:var(--ok);">15 000 F</div></div><div class="tx-row"><div class="tx-icon" style="background:rgba(0,200,150,.15)">✅</div><div style="flex:1;"><div style="font-size:13px;font-weight:600;">Plan Pro — Mai 2025</div><div style="font-size:11px;color:rgba(255,255,255,.4);">Wave · Confirmé</div></div><div style="font-weight:800;color:var(--ok);">15 000 F</div></div></div>
       </div>
     </div>
@@ -1110,17 +1026,6 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;" class="two-col">
         <div class="widget"><div class="whead"><div class="wtitle">🔐 Sécurité & Accès</div></div><div style="padding:16px;"><div class="setting-row"><div><div style="font-size:13px;font-weight:600;">Authentification 2FA</div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:2px;">Vérification en deux étapes</div></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div><div class="setting-row"><div><div style="font-size:13px;font-weight:600;">Sessions persistantes</div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:2px;">Rester connecté 30 jours</div></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div><div class="setting-row"><div><div style="font-size:13px;font-weight:600;">Journal d'audit</div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:2px;">Enregistrer toutes les actions</div></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div></div></div>
         <div class="widget"><div class="whead"><div class="wtitle">🔔 Notifications</div></div><div style="padding:16px;"><div class="setting-row"><div><div style="font-size:13px;font-weight:600;">Alertes SMS</div></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div><div class="setting-row"><div><div style="font-size:13px;font-weight:600;">Alertes email</div></div><button class="toggle" onclick="this.classList.toggle('on')"></button></div><div class="setting-row"><div><div style="font-size:13px;font-weight:600;">Alertes push</div></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div></div></div>
-      </div>
-    </div>
-
-    <!-- ═══ PARCELLES (ADMIN) ═══ -->
-    <div class="page-content" id="page-parcelles">
-      <div class="section-head">🗺️ Toutes les Parcelles</div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;">
-        <div class="parcelle-card"><div style="display:flex;justify-content:space-between;align-items:center;"><div style="font-size:15px;font-weight:700;">Champ de Gandiaye</div><span class="tag tag-warn">Alerte</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="pc-info"><strong>Mil</strong>Culture</div><div class="pc-info"><strong>2.5 ha</strong>Surface</div></div></div>
-        <div class="parcelle-card"><div style="display:flex;justify-content:space-between;align-items:center;"><div style="font-size:15px;font-weight:700;">Champ de Kahone</div><span class="tag tag-warn">Alerte</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="pc-info"><strong>Arachide</strong>Culture</div><div class="pc-info"><strong>1.8 ha</strong>Surface</div></div></div>
-        <div class="parcelle-card"><div style="display:flex;justify-content:space-between;align-items:center;"><div style="font-size:15px;font-weight:700;">Champ de Latmingué</div><span class="tag tag-ok">Normal</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="pc-info"><strong>Sorgho</strong>Culture</div><div class="pc-info"><strong>3.2 ha</strong>Surface</div></div></div>
-        <div class="parcelle-card"><div style="display:flex;justify-content:space-between;align-items:center;"><div style="font-size:15px;font-weight:700;">Champ de Ndoffane</div><span class="tag tag-danger">Danger</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="pc-info"><strong>Maraîchage</strong>Culture</div><div class="pc-info"><strong>0.9 ha</strong>Surface</div></div></div>
       </div>
     </div>
 
@@ -1226,7 +1131,7 @@ input,select,textarea{font-family:'Inter',sans-serif;outline:none;}
     <div style="background:rgba(46,158,91,.1);border-radius:8px;padding:10px;"><strong>🔐 Connexion</strong><br>Admin: admin / agri2025<br>User: malick / user2025</div>
     <div style="background:rgba(0,200,150,.08);border-radius:8px;padding:10px;"><strong>✅ Solutions</strong><br>Menu → Solutions Alertes<br>Actions concrètes pour chaque alerte</div>
     <div style="background:rgba(255,170,0,.08);border-radius:8px;padding:10px;"><strong>📖 Conseils</strong><br>Menu → Conseils Agricoles<br>Cliquez sur une carte pour l'ouvrir</div>
-    <div style="background:rgba(46,158,91,.08);border-radius:8px;padding:10px;"><strong>📝 Parcelles</strong><br>Menu → Gestion Parcelles<br>Formulaire avec analyse IA automatique</div>
+    <div style="background:rgba(46,158,91,.08);border-radius:8px;padding:10px;"><strong>📍 Zone analysée</strong><br>Tableau de bord → Zone analysée<br>Météo, sol et risques de votre région</div>
     <div style="background:rgba(0,200,150,.1);border-radius:8px;padding:10px;"><strong>🎙️ Assistant vocal</strong><br>Bouton vert 🎙️ en bas à droite<br>Parlez : météo, semis, risques, sol, irrigation</div>
     <div style="background:rgba(0,200,150,.06);border-radius:8px;padding:10px;"><strong>📡 Données réelles</strong><br>Météo Open-Meteo et sols SoilGrids<br>Choisissez la région dans le tableau de bord</div>
     <div style="background:rgba(255,68,85,.08);border-radius:8px;padding:10px;"><strong>🤖 ChatBot</strong><br>Bouton 🤖 en bas à droite<br>Questions agricoles en temps réel</div>
@@ -1293,7 +1198,7 @@ window.addEventListener('load',()=>{
 });
 
 /* ══ PAGE TITLES ══ */
-const pageTitles={dashboard:'Tableau de bord',agents:'Agents IA',parcelles:'Parcelles',users:'Utilisateurs',analytics:'Analytiques',alertes:'Alertes',finance:'Tableau Financier',stock:'Gestion du Stock',paiements:'Paiements & Plans',abonnements:'Abonnements',rapports:'Rapports PDF',settings:'Paramètres',mesparcelles:'Mes Parcelles',calendrier:'Calendrier Cultural',meteo:'Météo & Températures',risques:'Analyse des Risques',sol:'Analyse du Sol',monabonnement:'Mon Abonnement',mespaiements:'Mes Paiements',profil:'Mon Profil',solutions:'Solutions Alertes',conseils:'Conseils Agricoles','gestion-parcelles':'Gestion des Parcelles'};
+const pageTitles={dashboard:'Tableau de bord',agents:'Agents IA',users:'Utilisateurs',analytics:'Analytiques',alertes:'Alertes',finance:'Tableau Financier',stock:'Gestion du Stock',paiements:'Paiements & Plans',abonnements:'Abonnements',rapports:'Rapports PDF',settings:'Paramètres',calendrier:'Calendrier Cultural',meteo:'Météo & Températures',risques:'Analyse des Risques',sol:'Analyse du Sol',monabonnement:'Mon Abonnement',mespaiements:'Mes Paiements',profil:'Mon Profil',solutions:'Solutions Alertes',conseils:'Conseils Agricoles'};
 
 function showPage(page,navEl){
   if(page==='users'&&typeof renderProspects==='function')setTimeout(renderProspects,0);
@@ -1510,6 +1415,7 @@ function initAdminChart(){
 
 /* ══ PDF ══ */
 let currentPDF=null;
+const pdfTxt=t=>String(t==null?'-':t).replace(/<[^>]*>/g,'').replace(/[^\x20-\xFF]/g,'').trim();
 function generatePDF(type){
   const{jsPDF}=window.jspdf;const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});const W=210;
   const now=new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
@@ -1534,10 +1440,10 @@ function generatePDF(type){
   }
   if(type==='agricole'||type==='complet'){
     if(type==='complet'){doc.addPage();hdr('Rapport Agricole');}y=36;
-    const ag=LIVE.ag;kpi(8,y,45,'Parcelles',PARCELS.length);kpi(58,y,45,'Agents IA','3/3');kpi(108,y,45,'Alertes',ag?ag.alerts.filter(a=>a.lvl!=='ok').length:'-');kpi(158,y,44,'Pluie prévue 7 j',ag?fmt(ag.p7f)+' mm':'-');y+=24;
-    y=row(['Parcelle','Culture','Superficie','pH Sol','Statut'],y,[40,40,30,25,0],true);
-    PARCELS.map(p=>[p.nom,p.culture,fmt(p.sup,1)+' ha',fmt(p.ph,1),ETAT_TAG[p.etat][1]])
-    .forEach((r,i)=>y=row(r,y,[40,40,30,25,0],false,i%2===0));
+    const ag=LIVE.ag;kpi(8,y,45,'Zone',LIVE.region);kpi(58,y,45,'Agents IA','3/3');kpi(108,y,45,'Alertes',ag?ag.alerts.filter(a=>a.lvl!=='ok').length:'-');kpi(158,y,44,'Pluie prévue 7 j',ag?fmt(ag.p7f)+' mm':'-');y+=24;
+    y=row(['Alerte','Agent','Action recommandée'],y,[60,50,0],true);
+    const al=ag?ag.alerts.map(a=>[a.t,a.a.split('·')[0].trim(),a.act]):[['Données météo non chargées','-','-']];
+    al.forEach((r,i)=>y=row(r.map(c=>pdfTxt(c)),y,[60,50,0],false,i%2===0));
   }
   ftr();currentPDF=doc;
   const zone=document.getElementById('pdf-preview-zone');const cont=document.getElementById('pdf-preview-content');
@@ -1553,45 +1459,6 @@ function filterConseils(cat,el){
   document.querySelectorAll('.conseil-card').forEach(c=>{c.style.display=(cat==='tous'||c.dataset.cat===cat)?'block':'none';});
 }
 function toggleConseil(card){card.querySelector('.conseil-body').classList.toggle('open');}
-
-/* ══ FORMULAIRE PARCELLES ══ */
-function updateSoilGauges(){
-  const ph=parseFloat(document.getElementById('pf-ph').value);
-  const hum=parseFloat(document.getElementById('pf-hum').value);
-  const nut=parseFloat(document.getElementById('pf-nut').value);
-  document.getElementById('ph-val').textContent=ph.toFixed(1);
-  document.getElementById('hum-val').textContent=hum+'%';
-  document.getElementById('nut-val').textContent=nut+'%';
-  const phC=ph<5.5?'var(--danger)':ph<6?'var(--warn)':'var(--ok)';
-  document.getElementById('ph-bar').style.cssText=`height:100%;border-radius:3px;background:${phC};width:${((ph-4)/5)*100}%;transition:width .5s;`;
-  document.getElementById('hum-bar').style.cssText=`height:100%;border-radius:3px;background:${hum<30?'var(--danger)':hum>80?'var(--warn)':'var(--ok)'};width:${hum}%;transition:width .5s;`;
-  document.getElementById('nut-bar').style.cssText=`height:100%;border-radius:3px;background:${nut<30?'var(--danger)':nut<50?'var(--warn)':'var(--ok)'};width:${nut}%;transition:width .5s;`;
-  document.getElementById('ph-val').style.color=phC;
-}
-function openParcelleForm(){document.getElementById('parc-form-title').textContent='➕ Nouvelle Parcelle';resetParcelleForm();document.getElementById('pf-nom').focus();}
-function editParcelle(n){
-  const D={A:{nom:'Champ de Gandiaye',culture:'Mil',sup:2.5,region:'Kaolack',ph:5.1,hum:64,nut:40,notes:'Sol argileux, amendement calcaire urgent'},B:{nom:'Champ de Kahone',culture:'Arachide',sup:1.8,region:'Kaolack',ph:6.4,hum:70,nut:55,notes:'Striga détecté côté nord'},C:{nom:'Champ de Latmingué',culture:'Sorgho',sup:3.2,region:'Kaolack',ph:6.8,hum:68,nut:60,notes:'Excellentes conditions'},D:{nom:'Champ de Ndoffane',culture:'Maraîchage',sup:0.9,region:'Kaolack',ph:5.8,hum:80,nut:45,notes:'Risque inondation élevé'}};
-  const d=D[n];if(!d)return;
-  document.getElementById('parc-form-title').textContent=`✏️ Modifier — ${d.nom}`;
-  document.getElementById('pf-nom').value=d.nom;document.getElementById('pf-culture').value=d.culture;document.getElementById('pf-sup').value=d.sup;document.getElementById('pf-region').value=d.region;document.getElementById('pf-ph').value=d.ph;document.getElementById('pf-hum').value=d.hum;document.getElementById('pf-nut').value=d.nut;document.getElementById('pf-notes').value=d.notes;
-  updateSoilGauges();
-}
-function saveParcelle(){
-  const nom=document.getElementById('pf-nom').value.trim();if(!nom){toast('Nom de la parcelle obligatoire','err');return;}
-  const ph=parseFloat(document.getElementById('pf-ph').value);const hum=parseFloat(document.getElementById('pf-hum').value);const nut=parseFloat(document.getElementById('pf-nut').value);
-  let a=`<strong>📍 ${nom}</strong> · ${document.getElementById('pf-culture').value} · ${document.getElementById('pf-sup').value||'?'} ha · ${document.getElementById('pf-region').value}<br><br>`;
-  a+=ph<5.5?`⚠️ <strong>Sol très acide</strong> (pH ${ph}) : Apporter 300 kg/ha de chaux agricole avant semis.<br>`:ph<6?`🟡 <strong>Sol légèrement acide</strong> (pH ${ph}) : 150 kg/ha de chaux recommandé.<br>`:`✅ <strong>pH optimal</strong> (${ph}) : Conditions favorables.<br>`;
-  a+=hum>80?`⚠️ <strong>Excès d'humidité</strong> (${hum}%) : Drainage préventif urgent.<br>`:hum<30?`🔴 <strong>Sol sec</strong> (${hum}%) : Irrigation recommandée.<br>`:`✅ <strong>Humidité correcte</strong> (${hum}%).<br>`;
-  a+=nut<40?`📉 <strong>Nutriments insuffisants</strong> (${nut}%) : NPK 150 kg/ha requis.`:`✅ <strong>Nutriments acceptables</strong> (${nut}%).`;
-  document.getElementById('parc-ia-text').innerHTML=a;document.getElementById('parc-ia-result').style.display='block';
-  toast(`Parcelle "${nom}" enregistrée ! 🌾`);
-}
-function resetParcelleForm(){
-  ['pf-nom','pf-sup','pf-notes','pf-semis','pf-recolte'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
-  document.getElementById('pf-ph').value=6.5;document.getElementById('pf-hum').value=60;document.getElementById('pf-nut').value=50;
-  const r=document.getElementById('parc-ia-result');if(r)r.style.display='none';
-  updateSoilGauges();
-}
 
 /* ══ CHATBOT ══ */
 const KB={
@@ -2090,8 +1957,8 @@ const TOPICS=[
  {id:'faux_depart',t:'Éviter les faux départs de semis',i:'⏳',k:['faux depart','resemer','resemis','graines mortes','plants morts','sont morts','pas leve','levee rate','semis rate'],b:['Un faux départ, c\'est une période sèche de 10 jours ou plus juste après le semis : les plantules meurent.','Attendez une pluie utile d\'au moins 20 mm, idéalement en 1 à 3 jours.','Dans le Nord et le Centre, évitez de tout semer après la toute première pluie.','L\'agent Culture d\'AgriSmart surveille ce risque à partir des prévisions.']},
 ];
 const APP_FAQ=[
- {id:'tarifs',t:'Offres AgriSmart IA',i:'💳',k:['prix','tarif','abonnement','cout','combien','offre','payer','paiement','premium','pro','gratuit','orange money','wave'],b:['Gratuit : 0 FCFA par mois, 1 parcelle et la météo de base.','Pro : 15 000 FCFA par mois, jusqu\'à 10 parcelles, les trois agents et les alertes SMS et e-mail.','Premium : 35 000 FCFA par mois, parcelles illimitées, assistant vocal illimité et alertes WhatsApp.','Paiement par Orange Money, Wave, MTN MoMo ou carte bancaire.']},
- {id:'parcelle',t:'Ajouter une parcelle',i:'🗺️',k:['ajouter parcelle','nouvelle parcelle','enregistrer parcelle','creer parcelle','mes parcelles','enregistrer','ajouter','dans l application'],b:['Ouvrez « Mes parcelles » ou « Gestion parcelles » dans le menu.','Cliquez sur « Nouvelle parcelle » et indiquez le nom, la culture, la surface et la région.','Les agents analysent ensuite la météo et le sol de cette zone.']},
+ {id:'tarifs',t:'Offres AgriSmart IA',i:'💳',k:['prix','tarif','abonnement','cout','combien','offre','payer','paiement','premium','pro','gratuit','orange money','wave'],b:['Gratuit : 0 FCFA par mois, la météo de base et l\'assistant par écrit.','Pro : 15 000 FCFA par mois, les trois agents et les alertes SMS et e-mail.','Premium : 35 000 FCFA par mois, assistant vocal illimité et alertes WhatsApp.','Paiement par Orange Money, Wave, MTN MoMo ou carte bancaire.']},
+ {id:'parcelle',t:'Choisir la zone analysée',i:'🗺️',k:['choisir zone','changer zone','changer region','zone analysee','choisir region','dans l application'],b:['Ouvrez le « Tableau de bord » dans le menu.','Dans « Zone analysée », choisissez votre région.','Les agents analysent ensuite la météo et le sol de cette zone.']},
  {id:'agents',t:'Comment fonctionne AgriSmart IA',i:'🤖',k:['agrismart','comment ca marche','qui es tu','agent','agribot','fonctionne','application'],b:['AgriSmart IA s\'appuie sur trois agents : Météo-Climat (pluie, chaleur), Culture (moment de semis, faux départs) et Risques (conditions favorables aux maladies).','Un module Sol estime le pH et la texture à partir de SoilGrids.','Je réponds avec les prévisions Open-Meteo et des fiches techniques ISRA et ANCAR, en indiquant toujours la source.','Pour une décision importante, confirmez avec un conseiller agricole.']},
 ];
 const STOP=new Set('le la les un une des de du d l et ou a au aux en dans sur pour par avec sans est sont quel quelle quels quelles comment quand que qui quoi je tu il on nous vous mon ma mes ton ta tes son sa ses ce cet cette ces faut faire peux peut puis pouvez dois doit bien plus moins tres y ne pas me se si mais donc car est-ce estce cest c qu svp merci'.split(' '));
@@ -2272,21 +2139,15 @@ document.addEventListener('DOMContentLoaded',()=>{
 
 /* ══════════════════════════════════════════════════════════════════
    AGRISMART IA — AMÉLIORATIONS v2
-   Carte réelle des parcelles · Vue nationale 14 régions · Rapport PDF
+   Carte de la zone analysée · Vue nationale 14 régions · Rapport PDF
    agronomique · Partage WhatsApp · Notifications · Écoute du bilan
    ══════════════════════════════════════════════════════════════════ */
-const PARCELS=[ // localités réelles du département de Kaolack (coordonnées GeoNames)
-  {id:'A',nom:'Champ de Gandiaye',lieu:'Gandiaye',culture:'Mil',sup:2.5,ph:5.1,lat:14.2436,lon:-16.2723,etat:'warn',note:'Sol acide : chaulage recommandé'},
-  {id:'B',nom:'Champ de Kahone',lieu:'Kahone',culture:'Arachide',sup:1.8,ph:6.4,lat:14.1584,lon:-16.0357,etat:'warn',note:'Striga signalé côté nord'},
-  {id:'C',nom:'Champ de Latmingué',lieu:'Latmingué',culture:'Sorgho',sup:3.2,ph:6.8,lat:14.0697,lon:-15.9331,etat:'ok',note:'Bonnes conditions'},
-  {id:'D',nom:'Champ de Ndoffane',lieu:'Ndoffane',culture:'Maraîchage',sup:0.9,ph:5.8,lat:13.9167,lon:-15.9333,etat:'danger',note:'Risque d\'inondation élevé'}
-];
 const HEX={ok:'#00c896',warn:'#ffaa00',danger:'#ff4455',blue:'#f2c46d'};
 const TILE='https://tile.openstreetmap.org/{z}/{x}/{y}.png'; // sans clé ; assombri par .tuiles-sombres
 const TILE_ATTR='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 let dashMap=null,dashLayer=null,natMap=null,natLayer=null,NAT=null;
 
-/* ---------- carte des parcelles (tableau de bord) ---------- */
+/* ---------- carte de la zone analysée (tableau de bord) ---------- */
 let dashRO=null;
 function renderDashMap(){
   const el=document.getElementById('live-map');if(!el||!window.L)return;
@@ -2296,20 +2157,13 @@ function renderDashMap(){
     dashMap=L.map(el,{zoomControl:true,attributionControl:true,scrollWheelZoom:false});
     L.tileLayer(TILE,{attribution:TILE_ATTR,maxZoom:18,className:'tuiles-sombres'}).addTo(dashMap);
     dashLayer=L.layerGroup().addTo(dashMap);
-    const lg=L.control({position:'bottomleft'});lg.onAdd=()=>{const d=L.DomUtil.create('div','map-legend');d.innerHTML='<span><i style="background:#00c896"></i>Normal</span><span><i style="background:#ffaa00"></i>Alerte</span><span><i style="background:#ff4455"></i>Danger</span>';return d;};lg.addTo(dashMap);
     if('ResizeObserver' in window){dashRO=new ResizeObserver(()=>dashMap.invalidateSize());dashRO.observe(el);}
   }
-  dashLayer.clearLayers();const A=LIVE.ag;const pts=[];
-  L.circleMarker([14.152,-16.073],{radius:5,color:'#f2c46d',weight:2,fillColor:'#0c2818',fillOpacity:1}).addTo(dashLayer).bindTooltip('Kaolack',{permanent:true,direction:'left',offset:[-6,0],className:'map-city'});
-  PARCELS.forEach(p=>{
-    const m=L.circleMarker([p.lat,p.lon],{radius:10,color:'#fff',weight:2,fillColor:HEX[p.etat],fillOpacity:.95}).addTo(dashLayer);
-    m.bindTooltip(p.lieu,{permanent:true,direction:'right',offset:[10,0],className:'map-label'});
-    m.bindPopup(`<b>${p.nom}</b><br>${p.culture} · ${String(p.sup).replace('.',',')} ha · pH ${String(p.ph).replace('.',',')}<br><i>${p.note}</i>`+(A?`<hr style="border:none;border-top:1px solid rgba(255,255,255,.15);margin:6px 0">Semis : <b>${A.culture.tag}</b><br>Risque zone : <b>${A.score}/10</b><br>Pluie 7 j : ${fmt(A.p7f)} mm`:'')+`<br><a href="#" onclick="openVoice();vbAsk('bilan');return false;">🎙️ Bilan vocal</a>`);
-    pts.push([p.lat,p.lon]);
-  });
-  pts.push([14.152,-16.073]);
-  if(LIVE.region!=='Kaolack'){L.marker([LIVE.lat,LIVE.lon]).addTo(dashLayer).bindPopup(`<b>Zone analysée : ${LIVE.region}</b>`+(A?`<br>${A.culture.tag} · risque ${A.score}/10`:''));pts.push([LIVE.lat,LIVE.lon]);}
-  dashMap.invalidateSize();dashMap.fitBounds(pts,{padding:[40,40],maxZoom:12});
+  dashLayer.clearLayers();const A=LIVE.ag;
+  const m=L.circleMarker([LIVE.lat,LIVE.lon],{radius:11,color:'#fff',weight:2,fillColor:HEX.blue,fillOpacity:.95}).addTo(dashLayer);
+  m.bindTooltip(LIVE.region,{permanent:true,direction:'right',offset:[12,0],className:'map-label'});
+  m.bindPopup(`<b>Zone analysée : ${LIVE.region}</b>`+(A?`<br>Semis : <b>${A.culture.tag}</b><br>Risque : <b>${A.score}/10</b><br>Pluie 7 j : ${fmt(A.p7f)} mm`:'')+`<br><a href="#" onclick="openVoice();vbAsk('bilan');return false;">🎙️ Bilan vocal</a>`);
+  dashMap.invalidateSize();dashMap.setView([LIVE.lat,LIVE.lon],9);
 }
 /* ---------- vue nationale (admin) ---------- */
 async function loadNational(force){
@@ -2448,59 +2302,6 @@ function openForm({title,fields,values={},onSave,onDelete,saveLabel}){
 const actBtns=(edit,del)=>`<div class="row-acts"><button class="tbl-btn tbl-edit" onclick="event.stopPropagation();${edit}" title="Modifier">✏️</button><button class="tbl-btn tbl-del" onclick="event.stopPropagation();${del}" title="Supprimer">🗑️</button></div>`;
 function confirmDel(label,fn){if(confirm(`Supprimer « ${label} » ?`)){fn();toast('Supprimé 🗑️');}}
 
-/* ══════════ 1. PARCELLES ══════════ */
-const PARC_DEF=PARCELS.map(p=>({...p,region:'Kaolack',hum:{A:64,B:70,C:68,D:80}[p.id],nut:{A:40,B:55,C:60,D:45}[p.id],notes:p.note,semis:'',recolte:'',etatMode:p.id==='B'?'warn':'auto'}));
-let EDIT_PARC=null;
-function loadParcs(){const a=DB.get('parcelles',PARC_DEF);PARCELS.splice(0,PARCELS.length,...a.map(p=>({...p,etat:parcEtat(p),note:p.notes||''})));return a;}
-function saveParcs(a){DB.set('parcelles',a);loadParcs();renderParcViews();}
-function parcEtat(p){if(p.etatMode&&p.etatMode!=='auto')return p.etatMode;if(p.hum>=80||p.ph<5)return 'danger';if(p.ph<5.5||p.nut<40||p.hum<30)return 'warn';return 'ok';}
-const ETAT_TAG={ok:['tag-ok','Normal'],warn:['tag-warn','Alerte'],danger:['tag-danger','Danger']};
-const CROP_IC={Mil:'🌾',Arachide:'🥜',Sorgho:'🌿',Maïs:'🌽',Riz:'🍚',Niébé:'🫘','Maraîchage':'🥦',Oignon:'🧅',Tomate:'🍅',Manioc:'🍠',Coton:'☁️'};
-function renderParcViews(){
-  const list=PARCELS;
-  const pl=document.getElementById('parc-list');
-  if(pl)pl.innerHTML=`<div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.35);margin-bottom:12px;">Mes parcelles (${list.length})</div>`+
-    (list.map(p=>`<div class="parc-item${EDIT_PARC===p.id?' sel':''}" onclick="editParcelle('${p.id}')"><div class="parc-item-icon" style="background:${({ok:'rgba(0,200,150,.12)',warn:'rgba(255,170,0,.12)',danger:'rgba(255,68,85,.12)'})[p.etat]};">${CROP_IC[p.culture]||'🌱'}</div><div style="flex:1;min-width:0;"><div style="font-size:14px;font-weight:700;">${esc(p.nom)} — ${esc(p.culture)}</div><div style="font-size:11px;color:rgba(255,255,255,.4);">${fmt(p.sup,1)} ha · ${esc(p.region)} · pH ${fmt(p.ph,1)}</div></div><span class="tag ${ETAT_TAG[p.etat][0]}">${ETAT_TAG[p.etat][1]}</span>${actBtns(`editParcelle('${p.id}')`,`delParc('${p.id}')`)}</div>`).join('')||'<div class="live-empty">Aucune parcelle. Cliquez sur « ➕ Nouvelle parcelle ».</div>');
-  const card=p=>`<div class="parcelle-card"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;"><div style="font-size:15px;font-weight:700;">${CROP_IC[p.culture]||'🌱'} ${esc(p.nom)}</div><span class="tag ${ETAT_TAG[p.etat][0]}">${ETAT_TAG[p.etat][1]}</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="pc-info"><strong>${esc(p.culture)}</strong>Culture</div><div class="pc-info"><strong>${fmt(p.sup,1)} ha</strong>Superficie</div><div class="pc-info"><strong>${esc(p.region)}</strong>Région</div><div class="pc-info"><strong>pH ${fmt(p.ph,1)}</strong>Sol</div></div>${p.notes?`<div style="font-size:11px;color:rgba(255,255,255,.5);">📝 ${esc(p.notes)}</div>`:''}<div style="display:flex;gap:6px;"><button class="btn btn-ghost" style="flex:1;padding:7px;font-size:11px;" onclick="showPage('gestion-parcelles',null);editParcelle('${p.id}')">✏️ Modifier</button><button class="btn btn-ghost" style="padding:7px 10px;font-size:11px;color:var(--danger);" onclick="delParc('${p.id}')">🗑️</button><button class="btn btn-blue" style="flex:1;padding:7px;font-size:11px;" onclick="showPage('solutions',null)">Solutions</button></div></div>`;
-  const addCard=`<div class="parcelle-card add-card" onclick="showPage('gestion-parcelles',null);openParcelleForm()"><div style="font-size:30px;">➕</div><div style="font-weight:700;">Nouvelle parcelle</div></div>`;
-  ['page-mesparcelles','page-parcelles'].forEach(id=>{const g=document.querySelector('#'+id+' > div[style*="grid"]');if(g)g.innerHTML=list.map(card).join('')+addCard;});
-  document.querySelectorAll('.stat-card').forEach(c=>{if(/Parcelles actives/i.test(c.textContent)){const v=c.querySelector('div[style*="font-size:30px"]');if(v)v.textContent=list.length;}});
-  try{if(typeof renderDashMap==='function')renderDashMap();}catch{}
-}
-function delParc(id){const p=PARCELS.find(x=>x.id===id);if(!p)return;confirmDel(p.nom,()=>{saveParcs(DB.get('parcelles',PARC_DEF).filter(x=>x.id!==id));if(EDIT_PARC===id)openParcelleForm();});}
-function deleteParcelleCurrent(){if(EDIT_PARC)delParc(EDIT_PARC);}
-const _openParcelleForm=openParcelleForm;
-openParcelleForm=function(){EDIT_PARC=null;_openParcelleForm();const r=document.getElementById('pf-region').value;const c=REGIONS[r]||[14.152,-16.073];document.getElementById('pf-lat').value=c[0];document.getElementById('pf-lon').value=c[1];document.getElementById('pf-etat').value='auto';document.getElementById('pf-del').classList.add('hide');renderParcViews();};
-editParcelle=function(id){
-  const p=DB.get('parcelles',PARC_DEF).find(x=>x.id===id);if(!p)return;EDIT_PARC=id;
-  const set=(k,v)=>{const e=document.getElementById(k);if(e)e.value=v==null?'':v;};
-  document.getElementById('parc-form-title').textContent='✏️ Modifier — '+p.nom;
-  set('pf-nom',p.nom);set('pf-culture',p.culture);set('pf-sup',p.sup);
-  const rs=document.getElementById('pf-region');if(![...rs.options].some(o=>o.value===p.region)){const o=document.createElement('option');o.textContent=p.region;rs.appendChild(o);}set('pf-region',p.region);
-  set('pf-ph',p.ph);set('pf-hum',p.hum);set('pf-nut',p.nut);set('pf-notes',p.notes);set('pf-semis',p.semis);set('pf-recolte',p.recolte);set('pf-lat',p.lat);set('pf-lon',p.lon);set('pf-etat',p.etatMode||'auto');
-  document.getElementById('pf-del').classList.remove('hide');const r=document.getElementById('parc-ia-result');if(r)r.style.display='none';
-  updateSoilGauges();renderParcViews();document.querySelector('.parc-form')?.scrollIntoView({behavior:'smooth',block:'start'});
-};
-const _saveParcelle=saveParcelle;
-saveParcelle=function(){
-  const g=k=>document.getElementById(k).value;const nom=g('pf-nom').trim();if(!nom){toast('Nom de la parcelle obligatoire','err');return;}
-  const region=g('pf-region');const c=REGIONS[region]||[14.152,-16.073];
-  const lat=parseFloat(g('pf-lat')),lon=parseFloat(g('pf-lon'));
-  if((g('pf-lat')&&isNaN(lat))||(g('pf-lon')&&isNaN(lon))||(lat&&(lat<12||lat>17))||(lon&&(lon<-18||lon>-11))){toast('Coordonnées GPS hors du Sénégal','err');return;}
-  const rec={nom,culture:g('pf-culture'),sup:parseFloat(g('pf-sup'))||0,region,ph:parseFloat(g('pf-ph')),hum:parseFloat(g('pf-hum')),nut:parseFloat(g('pf-nut')),notes:g('pf-notes').trim(),semis:g('pf-semis'),recolte:g('pf-recolte'),lat:isNaN(lat)?c[0]:lat,lon:isNaN(lon)?c[1]:lon,etatMode:g('pf-etat'),lieu:nom.replace(/^Champ (de |d')/i,'')};
-  const all=DB.get('parcelles',PARC_DEF);
-  if(EDIT_PARC){const i=all.findIndex(x=>x.id===EDIT_PARC);if(i>=0)all[i]={...all[i],...rec};}
-  else{rec.id=uid();all.push(rec);EDIT_PARC=rec.id;document.getElementById('pf-del').classList.remove('hide');document.getElementById('parc-form-title').textContent='✏️ Modifier — '+nom;}
-  saveParcs(all);_saveParcelle();
-};
-function parcGeo(){if(!navigator.geolocation){toast('Géolocalisation indisponible','err');return;}toast('📍 Recherche de la position…');navigator.geolocation.getCurrentPosition(p=>{document.getElementById('pf-lat').value=p.coords.latitude.toFixed(5);document.getElementById('pf-lon').value=p.coords.longitude.toFixed(5);toast('Position enregistrée ✅');},()=>toast('Position refusée','err'),{enableHighAccuracy:true,timeout:10000});}
-function parcRegionCoords(){const c=REGIONS[document.getElementById('pf-region').value];if(c){document.getElementById('pf-lat').value=c[0];document.getElementById('pf-lon').value=c[1];}}
-function exportDashboard(){
-  const rows=[['Nom','Culture','Superficie (ha)','Région','Latitude','Longitude','pH','Humidité (%)','Nutriments (%)','État','Notes']].concat(PARCELS.map(p=>[p.nom,p.culture,p.sup,p.region,p.lat,p.lon,p.ph,p.hum,p.nut,ETAT_TAG[p.etat][1],p.notes||'']));
-  const csv='﻿'+rows.map(r=>r.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(';')).join('\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='AgriSmart_parcelles_'+new Date().toISOString().slice(0,10)+'.csv';a.click();toast('Export CSV téléchargé 📥');
-}
-
 /* ══════════ 2. UTILISATEURS ══════════ */
 const USERS_DEF=[
   {id:'u1',nom:'El Hadji Malick Diop',login:'admin',pass:'agri2025',role:'Admin',region:'Kaolack',tel:'',statut:'Actif',last:'Maintenant'},
@@ -2552,7 +2353,7 @@ function renderAlertes(){
   pg.innerHTML=`<div class="crud-head"><div class="section-head" style="margin:0;">⚠️ Toutes les Alertes <span class="tag tag-warn">${enc} en cours</span></div><div style="display:flex;gap:8px;flex-wrap:wrap;">
    ${['tous','En cours','Traité'].map(f=>`<button class="btn ${ALERT_FILTER===f?'btn-blue':'btn-ghost'}" style="padding:7px 12px;font-size:12px;" onclick="ALERT_FILTER='${f}';renderAlertes()">${f==='tous'?'Toutes':f==='Traité'?'Traitées':'En cours'}</button>`).join('')}
    <button class="btn btn-ghost" style="padding:7px 12px;font-size:12px;" onclick="importLiveAlerts()">📡 Importer les alertes temps réel</button><button class="btn btn-blue" style="padding:7px 12px;font-size:12px;" onclick="alertForm()">➕ Nouvelle alerte</button></div></div>
-   <div class="widget"><div style="overflow-x:auto;"><table class="data-table"><thead><tr><th>Priorité</th><th>Alerte</th><th>Agent</th><th>Parcelle</th><th>Date</th><th>Statut</th><th>Actions</th></tr></thead><tbody>
+   <div class="widget"><div style="overflow-x:auto;"><table class="data-table"><thead><tr><th>Priorité</th><th>Alerte</th><th>Agent</th><th>Lieu</th><th>Date</th><th>Statut</th><th>Actions</th></tr></thead><tbody>
    ${list.map(a=>`<tr><td><span class="tag ${PRIO[a.prio]||'tag-blue'}">${esc(a.prio)}</span></td><td><strong>${esc(a.titre)}</strong>${exAlerte(a)}${a.desc?`<div style="font-size:11px;color:rgba(255,255,255,.4);">${esc(a.desc)}</div>`:''}</td><td>${esc(a.agent)}</td><td>${esc(a.parcelle)}</td><td>${since(a.date)}</td><td><span class="tag ${a.statut==='Traité'?'tag-ok':'tag-warn'}" style="cursor:pointer" title="Cliquer pour changer" onclick="toggleAlert('${a.id}')">${a.statut==='Traité'?'✓ Traité':'En cours'}</span></td><td><div class="row-acts"><button class="tbl-btn tbl-edit" onclick="showPage('solutions',null)" title="Solution">✅</button><button class="tbl-btn tbl-edit" onclick="alertForm('${a.id}')" title="Modifier">✏️</button><button class="tbl-btn tbl-del" onclick="delAlert('${a.id}')" title="Supprimer">🗑️</button></div></td></tr>`).join('')||'<tr><td colspan="7" class="live-empty">Aucune alerte.</td></tr>'}
    </tbody></table></div></div>`;
   updateAlertBadges();
@@ -2560,8 +2361,8 @@ function renderAlertes(){
 function updateAlertBadges(){const n=DB.get('alertes',ALERTS_DEF).filter(a=>a.statut==='En cours').length;document.querySelectorAll('.nav-item').forEach(it=>{const oc=it.getAttribute('onclick')||'';if(/'alertes'/.test(oc)){const b=it.querySelector('.nbadge');if(b){b.textContent=n;b.style.display=n?'':'none';}}});}
 function alertForm(id){
   const all=DB.get('alertes',ALERTS_DEF);const a=id?all.find(x=>x.id===id):null;
-  openForm({title:a?'✏️ Modifier l\'alerte':'➕ Nouvelle alerte',values:a||{prio:'MODÉRÉ',statut:'En cours',agent:'Agent Risques',parcelle:PARCELS[0]&&PARCELS[0].nom},
-    fields:[{k:'titre',label:'Titre de l\'alerte',req:1,full:1},{k:'prio',label:'Priorité',type:'select',options:['CRITIQUE','MODÉRÉ','INFO']},{k:'statut',label:'Statut',type:'select',options:['En cours','Traité']},{k:'agent',label:'Agent',type:'select',options:['Agent Météo-Climat','Agent Risques','Module Sol','Agent Culture','Observation terrain']},{k:'parcelle',label:'Parcelle',type:'select',options:PARCELS.map(p=>p.nom).concat(['Toutes'])},{k:'desc',label:'Description / action',type:'textarea',rows:3}],
+  openForm({title:a?'✏️ Modifier l\'alerte':'➕ Nouvelle alerte',values:a||{prio:'MODÉRÉ',statut:'En cours',agent:'Agent Risques',parcelle:'Zone '+LIVE.region},
+    fields:[{k:'titre',label:'Titre de l\'alerte',req:1,full:1},{k:'prio',label:'Priorité',type:'select',options:['CRITIQUE','MODÉRÉ','INFO']},{k:'statut',label:'Statut',type:'select',options:['En cours','Traité']},{k:'agent',label:'Agent',type:'select',options:['Agent Météo-Climat','Agent Risques','Module Sol','Agent Culture','Observation terrain']},{k:'parcelle',label:'Lieu',type:'select',options:PARCELS.map(p=>p.nom).concat(['Toutes'])},{k:'desc',label:'Description / action',type:'textarea',rows:3}],
     onSave:v=>{if(a)Object.assign(a,v);else all.unshift({id:uid(),date:new Date().toISOString(),...v});DB.set('alertes',all);renderAlertes();toast(a?'Alerte modifiée ✅':'Alerte créée ✅');},
     onDelete:a?()=>{DB.set('alertes',all.filter(x=>x.id!==id));renderAlertes();toast('Supprimé 🗑️');}:null});
 }
@@ -2716,11 +2517,11 @@ function initSettings(){
 function resetData(){if(!confirm('Réinitialiser toutes les données de démonstration ? Vos créations et modifications seront perdues.'))return;Object.keys(localStorage).filter(k=>/^agri_(db_|tx|stock)/.test(k)).forEach(k=>localStorage.removeItem(k));location.reload();}
 
 /* ══════════ initialisation et branchements ══════════ */
-syncAccounts();loadParcs();
-function renderAllCrud(){renderParcViews();renderUsers();renderAlertes();renderConseils();renderActions();applyPlans();renderAbonnes();renderPayHistory();renderProfil();initSettings();initSolutions();document.querySelectorAll('.admin-only').forEach(e=>e.style.display=isAdmin()?'':'none');}
+syncAccounts();
+function renderAllCrud(){renderUsers();renderAlertes();renderConseils();renderActions();applyPlans();renderAbonnes();renderPayHistory();renderProfil();initSettings();initSolutions();document.querySelectorAll('.admin-only').forEach(e=>e.style.display=isAdmin()?'':'none');}
 const _showPage3=showPage;
 showPage=function(page,navEl){_showPage3(page,navEl);
-  const r={'gestion-parcelles':renderParcViews,mesparcelles:renderParcViews,parcelles:renderParcViews,users:renderUsers,alertes:renderAlertes,conseils:renderConseils,calendrier:renderActions,abonnements:renderAbonnes,paiements:()=>{applyPlans();renderPayHistory();document.querySelectorAll('.admin-only').forEach(e=>e.style.display=isAdmin()?'':'none');},profil:renderProfil,solutions:initSolutions}[page];if(r)r();};
+  const r={users:renderUsers,alertes:renderAlertes,conseils:renderConseils,calendrier:renderActions,abonnements:renderAbonnes,paiements:()=>{applyPlans();renderPayHistory();document.querySelectorAll('.admin-only').forEach(e=>e.style.display=isAdmin()?'':'none');},profil:renderProfil,solutions:initSolutions}[page];if(r)r();};
 const _launchApp2=launchApp;launchApp=function(acc){_launchApp2(acc);setTimeout(renderAllCrud,50);};
 document.addEventListener('DOMContentLoaded',()=>setTimeout(renderAllCrud,0));
 
